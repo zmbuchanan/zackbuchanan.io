@@ -1,0 +1,152 @@
+export const profile = {
+  name: "Zack Buchanan",
+  tagline: "Cloud & Enterprise Infrastructure | AI & Security Engineering",
+  location: "Houston, TX",
+  email: "zackmbuchanan@gmail.com",
+  linkedin: "https://www.linkedin.com/in/zackmbuchanan/",
+  linkedinLabel: "linkedin.com/in/zackmbuchanan",
+  service: "U.S. Army Veteran",
+  clearance: "Previously held Secret security clearance"
+};
+
+export const summary = "Client-focused IT and systems engineering professional with 7+ years of experience across managed services, AWS, Azure, Microsoft 365, and enterprise infrastructure. Experienced serving as a dedicated technical resource for enterprise clients, assessing environments for security, compliance, lifecycle, licensing, and infrastructure risks while translating findings into actionable recommendations for technical and business stakeholders. Combines hands-on systems engineering experience with strong documentation, cross-functional coordination, and executive-level communication to improve environment health, supportability, and long-term technology planning.";
+
+export const accomplishments = [
+  "Architected and deployed an AI-powered cloud security platform across 5 clusters (4 Amazon EKS + 1 Amazon ECS), remediating 5 vulnerabilities in real time and blocking repeat attacks automatically.",
+  "Led a zero-downtime migration of 6 servers into Azure during a corporate acquisition and cut infrastructure/licensing cost by 10% through licensing consolidation.",
+  "Led a SageMaker initiative that identified unlicensed, out-of-compliance geophysical data within a 20 PB fileshare, avoiding legal exposure from multiple partnered data vendors.",
+  "Managed $1.3M in U.S. Army communications equipment with zero loss over 2.5 years while directing 180 operators to 100% operational readiness."
+];
+
+export const education = {
+  institution: "University of Houston, Cullen College of Engineering",
+  period: "Dec 2025",
+  degree: "Bachelor of Science in Computer Information Systems",
+  location: "Houston, TX",
+  minor: "Minor in Business Administration"
+};
+
+export const certifications = [
+  "CompTIA Security+",
+  "CompTIA Network+",
+  "AWS Certified Cloud Practitioner",
+  "AWS Certified AI Practitioner"
+];
+
+export const achievements = [
+  "1st Place, UH Hacks AWS Skill Builder Competition (2025), an AWS-sponsored technical skills competition.",
+  "2nd Place, cloudathon@UH Cloud Computing Architecture and Implementation Competition (2025), designing, documenting, and defending an AWS architecture for a small-to-medium business scenario.",
+  "Completed DEF CON 2024 SOC Analyst 101 training."
+];
+
+export const skills = [
+  {
+    group: "Cloud Platforms",
+    detail: "AWS (EKS, ECS, Fargate, EC2, VPC, WAF, Kinesis, DynamoDB, Route 53, ACM, Secrets Manager, SageMaker, Bedrock); Microsoft Azure (Virtual Machines, File Servers)"
+  },
+  {
+    group: "Containers & IaC",
+    detail: "Kubernetes, Amazon EKS, Docker, Amazon ECS, Terraform, AWS CloudFormation"
+  },
+  {
+    group: "Databases & Data",
+    detail: "SQL, Amazon RDS, Amazon DynamoDB, Microsoft SQL Server, PostgreSQL, MySQL, MongoDB"
+  },
+  {
+    group: "Scripting & Dev Tools",
+    detail: "PowerShell, Python (foundational), Git, GitHub"
+  },
+  {
+    group: "Systems & Identity",
+    detail: "Windows Server, Linux, Active Directory, Entra ID, Group Policy, Microsoft 365"
+  },
+  {
+    group: "Security & Endpoint",
+    detail: "Intune, Microsoft Defender, Defender for Cloud, Wazuh, CrowdStrike, Microsoft Sentinel, Elastic, DUO, Microsoft Authenticator, Okta, FIDO, Vulnerability Management"
+  },
+  {
+    group: "Networking",
+    detail: "AWS networking, Windows networking, Meraki, TCP/IP, DNS, WAN/LAN, Load Balancing"
+  }
+];
+
+export const roles = [
+  {
+    organization: "Amazon Web Services (AWS)",
+    period: "May 2026 – Aug 2026",
+    title: "Cloud Support Engineer Intern, Containers Team",
+    location: "Dallas, TX",
+    overview: "I built a cloud security testing platform on the Containers Team and worked with engineers across several sites to improve the AWS Support Center workflow.",
+    bullets: [
+      "Architected and delivered an AI-powered cloud security testing platform on 5 purpose-built clusters (4 Amazon EKS for red-team, blue-team, AI automation, and target app; 1 Amazon ECS for load testing), remediating 5 seeded vulnerabilities in real time and blocking 100% of repeat attacks once automated controls were applied.",
+      "Automated recommendations and enforcement for Kubernetes NetworkPolicies, AWS WAF rules and regex patterns, and WAF IP blocks, streaming telemetry through Amazon Kinesis to replace a previously manual review process.",
+      "Delivered a highly available design across 2 Availability Zones with 2 pods per service, sustaining zero downtime during a live demo to 30 interns, engineers, and Operations managers.",
+      "Improved Cloud Support Engineer efficiency by 30+ minutes of hands-on work per ticket, potentially impacting thousands of daily support cases, by partnering with a 6-person multi-site team to redesign the AWS Support Center from both the customer and engineering sides of support."
+    ]
+  },
+  {
+    organization: "DYOPATH – Universal Plant Services",
+    period: "Jan 2026 – May 2026",
+    title: "Field Services Technician | Agentic AI Enterprise Support",
+    location: "Houston, TX",
+    overview: "I supported an enterprise of approximately 2,500 employees and contractors, from executive support to endpoint operations. I also worked with the VP of Application Development to evaluate the security of an enterprise AI platform.",
+    bullets: [
+      "Performed authorized adversarial security testing against a custom Claude-based enterprise AI platform with 7 integrated agents, evaluating prompt injection, jailbreak and guardrail bypass, system-prompt disclosure, data leakage, privilege escalation, malicious instruction handling, and cross-user context exposure.",
+      "Partnered with the VP of Application Development during AI security testing, documenting attempted attack paths and approval-boundary behavior; testing informed iterative changes to agent guardrails and human-in-the-loop approval workflows, with no unauthorized access successfully achieved.",
+      "Served as an on-site infrastructure resource supporting approximately 2,500 employees and contractors and 500 endpoints, maintaining hardware inventory, laptop provisioning, equipment assignment, replacements, and peripheral stock with same-day turnaround typically under 4 hours.",
+      "Delivered white-glove technical support for C-suite executives, private-equity stakeholders, plant managers, and site leadership across dozens of operating locations while supporting endpoint, server, and hybrid on-premises/Azure infrastructure.",
+      "Administered discretionary access controls across Active Directory groups, file shares, privileged accounts, and physical access while supporting DAC and infrastructure servers through outage validation, manual recovery, hardware replacement, and lifecycle planning."
+    ]
+  },
+  {
+    organization: "INEOS Energy Petroleum USA",
+    period: "May 2025 – Oct 2025",
+    title: "IT Systems Engineer",
+    location: "Houston, TX",
+    overview: "I coordinated a cloud migration during an acquisition, consolidated licensing, and helped a data scientist identify unlicensed geophysical data.",
+    bullets: [
+      "Led a SageMaker initiative, directing a hired Data Scientist, that correctly identified unlicensed, out-of-compliance geophysical data within a 20 PB fileshare, avoiding legal exposure from a partnered data vendor by scoping the training data required.",
+      "Migrated 6 on-premises servers, Teams telephony, and legacy services into Azure and AWS with zero downtime during a post-acquisition cutover for a 50-user subsidiary.",
+      "Reduced infrastructure and licensing cost by 10% by moving Azure VMs into the INEOS parent licensing structure and consolidating 70 endpoints under existing SLB contracts as a 1:1 replacement.",
+      "Integrated 20 TB of SharePoint data for 1 site into the INEOS parent tenant with UK-based teams, replicating permissions and reaching 100% Day 1 readiness.",
+      "Reduced recurring in-office issues such as Corporate/Guest WiFi tickets by 5 per week through business-facing training documentation and recorded guidance.",
+      "Delivered hands-on IT support for Houston trading operations with zero disruption while administering Windows Server and Windows 10/11, system imaging, and endpoint configuration."
+    ]
+  },
+  {
+    organization: "DYOPATH – CNOOC Petroleum USA",
+    period: "May 2022 – Apr 2025",
+    title: "Dedicated Strategic Account Systems Engineer",
+    location: "Houston, TX",
+    overview: "As the dedicated systems engineer for the Houston site, I managed endpoint security, identity policies, and infrastructure support. I raised device compliance from 15% to 80%.",
+    bullets: [
+      "Served as sole dedicated engineer for CNOOC Petroleum USA, supporting 70 endpoints and 50 users across 1 site and integrating with North American support centers in Calgary for SAP operations.",
+      "Raised device compliance from 15% to 80% by integrating Microsoft Intune and Defender with Entra ID and managing USB-access exceptions for approved stakeholders.",
+      "Redesigned Active Directory Group Policy across all 70 internal servers and user endpoints in a hybrid Entra ID environment, standardizing device policies and security controls.",
+      "Delivered quarterly NSA compliance reports from Q3 2021 through Q1 2025 with a 100% audit pass rate for international communications."
+    ]
+  },
+  {
+    organization: "DYOPATH – Service Desk",
+    period: "Apr 2021 – May 2022",
+    title: "Senior Analyst / Junior Systems Administrator",
+    location: "",
+    overview: "I patched more than 1,000 servers within a six-hour service window and helped reduce average handle time from four hours to two and a half through documentation and analyst training.",
+    bullets: [
+      "Patched over 1,000 servers for hundreds of MSP clients within a 6-hour SLA, monitoring failures and resolving post-deployment issues.",
+      "Reduced average handle time from 4 hours to 2.5 hours (~38%) by driving process improvements, knowledge documentation, and analyst training."
+    ]
+  },
+  {
+    organization: "United States Army",
+    period: "Nov 2017 – Jul 2020",
+    title: "Signal Support Systems Specialist / Company Communications Representative",
+    location: "Fort Polk, LA",
+    overview: "I led communications work in the field and introduced an equipment assignment process that improved accountability. I managed $1.3 million in equipment with zero loss or damage over 2.5 years.",
+    bullets: [
+      "Managed $1.3 million in communications equipment with zero loss or damage over a 2.5-year period and introduced an operator-assignment process that improved accountability.",
+      "Restored communications maintenance records from noncompliance to the most current status, the top unit among 5 companies.",
+      "Directed 180 soldiers during deployment and testing of radio systems for the Army's Leader-Follower autonomous vehicle program, achieving 100% operational readiness on vehicles with no pre-existing communications equipment."
+    ]
+  }
+];

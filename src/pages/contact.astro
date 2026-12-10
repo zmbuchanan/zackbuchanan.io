@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Contact" description="Get in touch with Houston-based systems engineer Zack Buchanan about cloud, infrastructure, AI, and cybersecurity opportunities.">
+  <div class="page-shell">
+    <h1 class="page-title">Contact</h1>
+    <p class="lead">If you’re hiring for a role in cloud infrastructure, cybersecurity, or applied AI, I’d like to hear about your team and the systems you’re building.</p>
+    <dl class="contact-list">
+      <div>
+        <dt class="eyebrow">Email</dt>
+        <dd><a href="mailto:zackmbuchanan@gmail.com">zackmbuchanan@gmail.com</a></dd>
+      </div>
+      <div>
+        <dt class="eyebrow">LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/zackmbuchanan/">linkedin.com/in/zackmbuchanan</a></dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Location</dt>
+        <dd>Houston, Texas</dd>
+      </div>
+    </dl>
+  </div>
+</Layout>
+
+<style>
+  .contact-list { margin-top: clamp(2rem, 6vw, 4rem); max-width: 52rem; }
+  .contact-list > div { border-top: 1px solid #c6c9c8; display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(0, 3.5fr); gap: 1rem; align-items: baseline; padding: 1.4rem 0; }
+  .contact-list dd { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.0625rem, 2.15vw, 1.45rem); }
+  .contact-list a { color: #233a58; text-decoration: underline; text-decoration-color: #8d99a7; text-underline-offset: .2em; }
+  .contact-list a:hover { text-decoration-color: currentColor; }
+  @media (max-width: 32rem) {
+    .contact-list > div { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  }
+</style>

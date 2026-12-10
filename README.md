@@ -1,43 +1,19 @@
-# Astro Starter Kit: Minimal
+# Zack Buchanan’s portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+An Astro and Tailwind CSS portfolio for zackbuchanan.io. Astro generates static pages and Cloudflare Workers serves the assets in `dist/`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Local development
 
-## 🚀 Project Structure
+Use Node.js 22.23.4 or later and run `npm ci` after cloning the repository. Start the development server with `npm run dev -- --background`. Use `npm run astro -- dev status` to check its address and `npm run astro -- dev stop` to stop it.
 
-Inside of your Astro project, you'll see the following folders and files:
+Run `npm run build` to generate the production site and `npm run preview` to view that build locally.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Editing the portfolio
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- `src/pages/index.astro` contains the homepage introduction and portrait.
+- `src/pages/work.astro` contains all four Selected Work stories.
+- `src/data/resume.ts` supplies the web résumé and Experience page. When updating the résumé, update this data alongside the LaTeX source in `resume/` and its compiled PDF at `public/Zack-Buchanan-Resume.pdf`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Cloudflare Workers
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Run `npm run build` followed by `npx wrangler deploy --dry-run` to validate the static asset package locally. After authenticating with Cloudflare, `npm run deploy` builds and publishes the site using the custom domain in `wrangler.jsonc`.

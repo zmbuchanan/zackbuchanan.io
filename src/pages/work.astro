@@ -1,0 +1,91 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const projects = [
+  {
+    id: "cloud-security",
+    navLabel: "AWS Cloud Security",
+    context: "Amazon Web Services · Containers Team",
+    title: "Testing Cloud Security Controls at AWS",
+    paragraphs: [
+      "During my Cloud Support Engineer internship, I designed and deployed an AI-powered security testing application across four Amazon EKS clusters and one Amazon ECS cluster. It automated a previously manual review process, from recommending controls to checking whether they worked.",
+      "The platform remediated five deliberately seeded vulnerabilities in the test environment. After it applied the controls, it blocked every repeat attempt in those tests. The system also stayed available throughout a live demonstration for 30 interns, engineers, and operations managers.",
+    ],
+  },
+  {
+    id: "sagemaker",
+    navLabel: "SageMaker and Data Licensing",
+    context: "INEOS Energy Petroleum USA · Systems Engineering",
+    title: "Finding Unlicensed Geophysical Data with SageMaker",
+    paragraphs: [
+      "Our team needed to identify geophysical data that fell outside vendor licensing agreements. The records were held in a 20 PB file share. As the systems engineer leading the initiative, I helped define which training data the project needed and guided our data scientist’s work with Amazon SageMaker.",
+      "The initiative identified unlicensed data in the share. That gave the business specific records to address in its licensing review.",
+    ],
+  },
+  {
+    id: "file-share",
+    navLabel: "PowerShell File Access",
+    context: "CNOOC Petroleum USA · PowerShell Automation",
+    title: "Restoring Access to Files After a Migration",
+    paragraphs: [
+      "After a file-share migration, users could no longer open some of their data. The combined folder and file names made the full paths too long. Thousands of files were affected across a 20 PB share.",
+      "I wrote a PowerShell script to search the share for paths over the limit and automatically shorten the affected filenames. As soon as their paths fell within the limit, users could reopen the files and continue their work.",
+    ],
+  },
+  {
+    id: "leader-follower",
+    navLabel: "Army Communications",
+    context: "United States Army · Communications Leadership",
+    title: "Bringing Radio Communications to the Leader-Follower Fleet",
+    paragraphs: [
+      "The Army’s Leader-Follower program was testing new autonomous trucks that arrived without communications equipment. As the company communications representative, I directed 180 soldiers through installation and testing of the radio systems.",
+      "All vehicles in the test group reached operational readiness with their new communications equipment.",
+    ],
+  },
+];
+---
+
+<Layout title="Selected Work" description="Four projects from Zack Buchanan’s work in cloud security, applied AI, Army communications, and enterprise infrastructure.">
+  <div class="page-shell">
+    <h1 class="page-title">Selected work</h1>
+    <div class="work-grid">
+      <nav class="project-index" aria-label="Projects on this page">
+        <p class="eyebrow">Projects</p>
+        <ul>
+          {projects.map((project) => <li><a href={`#${project.id}`}>{project.navLabel}</a></li>)}
+        </ul>
+      </nav>
+      <div class="studies">
+        {projects.map((project) => (
+          <article id={project.id} aria-labelledby={`${project.id}-title`}>
+            <p class="eyebrow">{project.context}</p>
+            <h2 class="section-title" id={`${project.id}-title`}>{project.title}</h2>
+            {project.paragraphs.map((paragraph) => <p class="study-copy">{paragraph}</p>)}
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .work-grid { margin-top: clamp(2rem, 6vw, 4rem); display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr); align-items: start; }
+  .project-index { position: sticky; top: 7.5rem; }
+  .project-index ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .project-index li + li { margin-top: .65rem; }
+  .project-index a { color: #233a58; text-decoration: underline; text-decoration-color: #8d99a7; text-underline-offset: .21em; }
+  .project-index a:hover { text-decoration-color: currentColor; }
+  .studies article { border-top: 1px solid #c6c9c8; padding: clamp(1.6rem, 4vw, 2.8rem) 0; scroll-margin-top: 7rem; }
+  .studies .section-title { margin: .65rem 0 1rem; max-width: 32ch; }
+  .study-copy { line-height: 1.7; max-width: 68ch; }
+  .study-copy + .study-copy { margin-top: .8rem; }
+  @media (max-width: 60rem) {
+    .work-grid { grid-template-columns: minmax(0, 1fr); }
+    .project-index { position: static; }
+    .project-index ul { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; }
+    .project-index li + li { margin-top: 0; }
+  }
+  @media (max-width: 47.999rem) {
+    .studies article { scroll-margin-top: 1rem; }
+  }
+</style>

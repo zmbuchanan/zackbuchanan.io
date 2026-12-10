@@ -1,0 +1,143 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=0.5in,bottom=0.5in,left=0.5in,right=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.94]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\definecolor{sectioncolor}{HTML}{1F4E79}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage{hyphenat}
+\usepackage{ragged2e}
+\usepackage{iftex}
+\ifPDFTeX\input{glyphtounicode}\pdfgentounicode=1\fi
+\hypersetup{
+  colorlinks=true,
+  urlcolor=sectioncolor,
+  linkcolor=sectioncolor,
+  pdfauthor={Zack Buchanan},
+  pdftitle={Zack Buchanan Resume - Cloud, Enterprise Infrastructure, AI & Security Engineering},
+  pdfsubject={Cloud and Enterprise Infrastructure, AI Security, Systems Engineering, and Technical Operations Resume},
+  pdfkeywords={Cloud Infrastructure, Enterprise Infrastructure, Systems Engineering, Cloud Support Engineering, AWS, Azure, Kubernetes, EKS, ECS, Terraform, Agentic AI, Claude, AI Security, Prompt Injection, Jailbreak Testing, Guardrails, Human-in-the-Loop, Cybersecurity, Microsoft 365, Entra ID, Intune, Active Directory, Windows Server, Linux, PowerShell, Networking, Infrastructure Automation, Endpoint Management, Vulnerability Management, Technical Support}
+}
+\urlstyle{same}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\linespread{1.025}
+
+\titleformat{\section}
+  {\needspace{3\baselineskip}\color{sectioncolor}\bfseries\large}{}{0pt}{}
+  [\vspace{-0.35em}\color{sectioncolor}\titlerule]
+\titlespacing*{\section}{0pt}{0.50em}{0.38em}
+
+\setlist[itemize]{leftmargin=1.15em,label=\textbullet,topsep=0.08em,itemsep=0.14em,parsep=0pt,partopsep=0pt}
+
+\newcommand{\resumeEntry}[4]{%
+  \needspace{4\baselineskip}%
+  \textbf{#1}\hfill\textbf{#2}\\[-0.05em]
+  \textit{#3}\hfill\textit{#4}\\[-0.30em]}
+
+\newcommand{\resumeRole}[2]{%
+  \needspace{3\baselineskip}%
+  \textit{#1}\hfill\textbf{#2}\\[-0.30em]}
+
+\newcommand{\skillrow}[2]{\textbf{#1:} #2\par\vspace{-0.02em}}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{20}{22}\selectfont\bfseries ZACK BUCHANAN}\\[0.14em]
+{\color{sectioncolor}\bfseries CLOUD \& ENTERPRISE INFRASTRUCTURE \textbar{} AI \& SECURITY ENGINEERING}\\[0.18em]
+Houston, TX \textbar{} zackmbuchanan@gmail.com \textbar{} linkedin.com/in/zackmbuchanan\\[0.10em]
+U.S. Army Veteran \textbar{} Previously held Secret security clearance
+\end{center}
+
+\section{Professional Summary}
+Client-focused IT and systems engineering professional with 7+ years of experience across managed services, AWS, Azure, Microsoft 365, and enterprise infrastructure. Experienced serving as a dedicated technical resource for enterprise clients, assessing environments for security, compliance, lifecycle, licensing, and infrastructure risks while translating findings into actionable recommendations for technical and business stakeholders. Combines hands-on systems engineering experience with strong documentation, cross-functional coordination, and executive-level communication to improve environment health, supportability, and long-term technology planning.
+
+\section{Key Accomplishments}
+\begin{itemize}
+\item Architected and deployed an AI-powered cloud security platform across 5 clusters (4 Amazon EKS + 1 Amazon ECS), remediating 5 vulnerabilities in real time and blocking repeat attacks automatically.
+\item Led a zero-downtime migration of 6 servers into Azure during a corporate acquisition and cut infrastructure/licensing cost by 10\% through licensing consolidation.
+\item Led a SageMaker initiative that identified unlicensed, out-of-compliance geophysical data within a 20 PB fileshare, avoiding legal exposure from multiple partnered data vendors.
+\item Managed \$1.3M in U.S. Army communications equipment with zero loss over 2.5 years while directing 180 operators to 100\% operational readiness.
+\end{itemize}
+
+\section{Education}
+\resumeEntry{University of Houston, Cullen College of Engineering}{Dec 2025}{Bachelor of Science in Computer Information Systems}{Houston, TX}
+Minor in Business Administration
+
+\section{Certifications \& Achievements}
+\textbf{Certifications:} CompTIA Security+; CompTIA Network+; AWS Certified Cloud Practitioner; AWS Certified AI Practitioner\\[0.10em]
+\textbf{Selected Achievements}
+\begin{itemize}
+\item 1st Place, UH Hacks AWS Skill Builder Competition (2025), an AWS-sponsored technical skills competition.
+\item 2nd Place, cloudathon@UH Cloud Computing Architecture and Implementation Competition (2025), designing, documenting, and defending an AWS architecture for a small-to-medium business scenario.
+\item Completed DEF CON 2024 SOC Analyst 101 training.
+\end{itemize}
+
+\section{Technical Skills}
+\skillrow{Cloud Platforms}{AWS (EKS, ECS, Fargate, EC2, VPC, WAF, Kinesis, DynamoDB, Route 53, ACM, Secrets Manager, SageMaker, Bedrock); Microsoft Azure (Virtual Machines, File Servers)}
+\skillrow{Containers \& IaC}{Kubernetes, Amazon EKS, Docker, Amazon ECS, Terraform, AWS CloudFormation}
+\skillrow{Databases \& Data}{SQL, Amazon RDS, Amazon DynamoDB, Microsoft SQL Server, PostgreSQL, MySQL, MongoDB}
+\skillrow{Scripting \& Dev Tools}{PowerShell, Python (foundational), Git, GitHub}
+\skillrow{Systems \& Identity}{Windows Server, Linux, Active Directory, Entra ID, Group Policy, Microsoft 365}
+\skillrow{Security \& Endpoint}{Intune, Microsoft Defender, Defender for Cloud, Wazuh, CrowdStrike, Microsoft Sentinel, Elastic, DUO, Microsoft Authenticator, Okta, FIDO, Vulnerability Management}
+\skillrow{Networking}{AWS networking, Windows networking, Meraki, TCP/IP, DNS, WAN/LAN, Load Balancing}
+
+\section{Professional Experience}
+\resumeEntry{Amazon Web Services (AWS)}{May 2026 - Aug 2026}{Cloud Support Engineer Intern, Containers Team}{Dallas, TX}
+\begin{itemize}
+\item Architected and delivered an AI-powered cloud security testing platform on 5 purpose-built clusters (4 Amazon EKS for red-team, blue-team, AI automation, and target app; 1 Amazon ECS for load testing), remediating 5 seeded vulnerabilities in real time and blocking 100\% of repeat attacks once automated controls were applied.
+\item Automated recommendations and enforcement for Kubernetes NetworkPolicies, AWS WAF rules and regex patterns, and WAF IP blocks, streaming telemetry through Amazon Kinesis to replace a previously manual review process.
+\item Delivered a highly available design across 2 Availability Zones with 2 pods per service, sustaining zero downtime during a live demo to 30 interns, engineers, and Operations managers.
+\item Improved Cloud Support Engineer efficiency by 30+ minutes of hands-on work per ticket, potentially impacting thousands of daily support cases, by partnering with a 6-person multi-site team to redesign the AWS Support Center from both the customer and engineering sides of support.
+\end{itemize}
+
+\resumeEntry{DYOPATH -- Universal Plant Services}{Jan 2026 - May 2026}{Field Services Technician \textbar{} Agentic AI Enterprise Support}{Houston, TX}
+\begin{itemize}
+\item Performed authorized adversarial security testing against a custom Claude-based enterprise AI platform with 7 integrated agents, evaluating prompt injection, jailbreak and guardrail bypass, system-prompt disclosure, data leakage, privilege escalation, malicious instruction handling, and cross-user context exposure.
+\item Partnered with the VP of Application Development during AI security testing, documenting attempted attack paths and approval-boundary behavior; testing informed iterative changes to agent guardrails and human-in-the-loop approval workflows, with no unauthorized access successfully achieved.
+\item Served as an on-site infrastructure resource supporting approximately 2,500 employees and contractors and 500 endpoints, maintaining hardware inventory, laptop provisioning, equipment assignment, replacements, and peripheral stock with same-day turnaround typically under 4 hours.
+\item Delivered white-glove technical support for C-suite executives, private-equity stakeholders, plant managers, and site leadership across dozens of operating locations while supporting endpoint, server, and hybrid on-premises/Azure infrastructure.
+\item Administered discretionary access controls across Active Directory groups, file shares, privileged accounts, and physical access while supporting DAC and infrastructure servers through outage validation, manual recovery, hardware replacement, and lifecycle planning.
+\end{itemize}
+
+\resumeEntry{INEOS Energy Petroleum USA}{May 2025 - Oct 2025}{IT Systems Engineer}{Houston, TX}
+\begin{itemize}
+\item Led a SageMaker initiative, directing a hired Data Scientist, that correctly identified unlicensed, out-of-compliance geophysical data within a 20 PB fileshare, avoiding legal exposure from a partnered data vendor by scoping the training data required.
+\item Migrated 6 on-premises servers, Teams telephony, and legacy services into Azure and AWS with zero downtime during a post-acquisition cutover for a 50-user subsidiary.
+\item Reduced infrastructure and licensing cost by 10\% by moving Azure VMs into the INEOS parent licensing structure and consolidating 70 endpoints under existing SLB contracts as a 1:1 replacement.
+\item Integrated 20 TB of SharePoint data for 1 site into the INEOS parent tenant with UK-based teams, replicating permissions and reaching 100\% Day 1 readiness.
+\item Reduced recurring in-office issues such as Corporate/Guest WiFi tickets by 5 per week through business-facing training documentation and recorded guidance.
+\item Delivered hands-on IT support for Houston trading operations with zero disruption while administering Windows Server and Windows 10/11, system imaging, and endpoint configuration.
+\end{itemize}
+
+\resumeEntry{DYOPATH -- CNOOC Petroleum USA}{May 2022 - Apr 2025}{Dedicated Strategic Account Systems Engineer}{Houston, TX}
+\begin{itemize}
+\item Served as sole dedicated engineer for CNOOC Petroleum USA, supporting 70 endpoints and 50 users across 1 site and integrating with North American support centers in Calgary for SAP operations.
+\item Raised device compliance from 15\% to 80\% by integrating Microsoft Intune and Defender with Entra ID and managing USB-access exceptions for approved stakeholders.
+\item Redesigned Active Directory Group Policy across all 70 internal servers and user endpoints in a hybrid Entra ID environment, standardizing device policies and security controls.
+\item Delivered quarterly NSA compliance reports from Q3 2021 through Q1 2025 with a 100\% audit pass rate for international communications.
+\end{itemize}
+
+\resumeRole{Senior Analyst / Junior Systems Administrator}{Apr 2021 - May 2022}
+\begin{itemize}
+\item Patched over 1,000 servers for hundreds of MSP clients within a 6-hour SLA, monitoring failures and resolving post-deployment issues.
+\item Reduced average handle time from 4 hours to 2.5 hours (~38\%) by driving process improvements, knowledge documentation, and analyst training.
+\end{itemize}
+
+\resumeEntry{United States Army}{Nov 2017 - Jul 2020}{Signal Support Systems Specialist / Company Communications Representative}{Fort Polk, LA}
+\begin{itemize}
+\item Managed \$1.3 million in communications equipment with zero loss or damage over a 2.5-year period and introduced an operator-assignment process that improved accountability.
+\item Restored communications maintenance records from noncompliance to the most current status, the top unit among 5 companies.
+\item Directed 180 soldiers during deployment and testing of radio systems for the Army's Leader-Follower autonomous vehicle program, achieving 100\% operational readiness on vehicles with no pre-existing communications equipment.
+\end{itemize}
+
+\end{document}

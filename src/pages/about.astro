@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="About" description="Meet Zack Buchanan, a Houston systems engineer whose background spans enterprise infrastructure, cloud engineering, and U.S. Army communications.">
+  <div class="page-shell">
+    <h1 class="page-title">About me</h1>
+    <p class="lead">I’m a systems engineer based in Houston, Texas. My career has taken me from Army communications to enterprise IT, cloud infrastructure, and AI security.</p>
+
+    <div class="chapters">
+      <section id="background" aria-labelledby="background-title">
+        <h2 class="section-title" id="background-title">Personal background</h2>
+        <div>
+          <p>I earned a bachelor’s degree in Computer Information Systems from the University of Houston, with a minor in Business Administration. In Houston I’ve supported people with very different needs, from trading teams and plant managers to executives working through an acquisition.</p>
+          <p>Working directly with the people who rely on a system shapes how I approach it. A migration matters to the person who needs to open a file or take a call the next morning.</p>
+        </div>
+      </section>
+      <section id="service" aria-labelledby="service-title">
+        <h2 class="section-title" id="service-title">Military service</h2>
+        <div>
+          <p>I served in the U.S. Army from November 2017 to July 2020 as a Signal Support Systems Specialist and company communications representative at Fort Polk, Louisiana. I was responsible for equipment accountability, maintenance records, and preparing soldiers to operate new communications systems.</p>
+          <a class="text-link" href="/work/#leader-follower">Read about the Leader-Follower project</a>
+        </div>
+      </section>
+      <section id="leadership" aria-labelledby="leadership-title">
+        <h2 class="section-title" id="leadership-title">Leadership philosophy</h2>
+        <div>
+          <p>I believe people do better work when they know what they own and how to tell whether it’s ready. In the Army, I introduced a process that assigned communications equipment to individual operators. We accounted for $1.3 million in equipment with zero loss or damage over 2.5 years.</p>
+          <p>In technical teams, I apply the same principle through documentation, training, and clear handoffs. I want the next person responsible for a system to understand how it works and what to do when it needs attention.</p>
+        </div>
+      </section>
+      <section id="interests" aria-labelledby="interests-title">
+        <h2 class="section-title" id="interests-title">Professional interests</h2>
+        <div>
+          <p>I’m interested in secure cloud infrastructure, container platforms, and practical uses of AI. I especially enjoy work where I can build something, test how it behaves, and explain the engineering decisions behind it.</p>
+          <p>At the University of Houston, I put those interests to work in cloud architecture competitions. I placed first in the 2025 UH Hacks AWS Skill Builder competition and second in cloudathon@UH, where I designed and defended an AWS architecture for a small-to-medium business scenario.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .chapters { margin-top: clamp(2.25rem, 5.5vw, 4rem); }
+  .chapters section { border-top: 1px solid #c6c9c8; display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr); gap: clamp(1.25rem, 5vw, 5rem); padding: clamp(1.6rem, 4vw, 2.7rem) 0; }
+  .chapters .section-title { margin: 0; }
+  .chapters p { line-height: 1.7; max-width: 65ch; }
+  .chapters p + p { margin-top: .85rem; }
+  .chapters a { display: inline-block; margin-top: 1rem; }
+  @media (max-width: 44rem) {
+    .chapters section { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  }
+</style>

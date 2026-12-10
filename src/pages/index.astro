@@ -1,16 +1,18 @@
 ---
+import Layout from '../layouts/Layout.astro';
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Home" description="Zack Buchanan is a Houston systems engineer working across cloud and enterprise infrastructure, security testing, automation, and applied AI.">
+  <div class="site-width hero">
+    <div class="hero-intro">
+      <h1>I build and secure cloud and enterprise infrastructure.</h1>
+      <p>I’m Zack Buchanan, a systems engineer with experience across AWS, Azure, and enterprise IT on-premises and cloud infrastructure. My work spans cloud security testing, infrastructure automation, and applied AI.</p>
+      <div class="hero-actions flex flex-wrap items-center">
+        <a class="button" href="/work/">View selected work</a>
+        <a class="button button-secondary" href="/resume/">View résumé</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="/zack-buchanan.png" width="400" height="400" alt="Portrait of Zack Buchanan" fetchpriority="high" />
+    </div>
+  </div>
+</Layout>
