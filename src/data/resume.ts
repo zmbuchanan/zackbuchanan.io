@@ -121,7 +121,7 @@ export const roles = [
     period: "May 2022 – Apr 2025",
     title: "Dedicated Strategic Account Systems Engineer",
     location: "Houston, TX",
-    overview: "As the dedicated systems engineer for the Houston site, I managed endpoint security, identity policies, and infrastructure support. I raised device compliance from 15% to 80%.",
+    overview: "As the dedicated systems engineer for the Houston site, I managed endpoint security, identity policies, and infrastructure support.",
     bullets: [
       "Served as sole dedicated engineer for CNOOC Petroleum USA, supporting 70 endpoints and 50 users across 1 site and integrating with North American support centers in Calgary for SAP operations.",
       "Raised device compliance from 15% to 80% by integrating Microsoft Intune and Defender with Entra ID and managing USB-access exceptions for approved stakeholders.",
@@ -134,7 +134,7 @@ export const roles = [
     period: "Apr 2021 – May 2022",
     title: "Senior Analyst / Junior Systems Administrator",
     location: "Houston, TX",
-    overview: "I patched more than 1,000 servers within a six-hour service window and helped reduce average handle time from four hours to two and a half through documentation and analyst training.",
+    overview: "I patched hundreds of servers inside a 6-hour SLA requirement and helped reduce average handle time from four hours to two and a half through documentation and analyst training.",
     bullets: [
       "Patched over 1,000 servers for hundreds of MSP clients within a 6-hour SLA, monitoring failures and resolving post-deployment issues.",
       "Reduced average handle time from 4 hours to 2.5 hours (~38%) by driving process improvements, knowledge documentation, and analyst training."
