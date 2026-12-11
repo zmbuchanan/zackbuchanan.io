@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ResumeRoleLink from '../components/ResumeRoleLink.astro';
 import { roles } from '../data/resume';
 ---
 
@@ -19,10 +20,12 @@ import { roles } from '../data/resume';
               {role.location && <p>{role.location}</p>}
             </div>
             <div>
-              <h3>{role.title}</h3>
-              <p class="employer">{role.organization}</p>
+              <ResumeRoleLink class="text-link role-link" roleId={role.id} aria-label={`${role.title} at ${role.organization}, view role on résumé`}>
+                <h3>{role.title}</h3>
+                <p class="employer">{role.organization}</p>
+              </ResumeRoleLink>
               <p class="overview">{role.overview}</p>
-              {role.caseStudy && <a class="text-link case-link" href={`/work/#${role.caseStudy.id}`}>{role.caseStudy.label}</a>}
+              {role.caseStudyLabel && <a class="text-link case-link" href={`/work/#${role.id}`}>{role.caseStudyLabel}</a>}
             </div>
           </li>
         ))}
@@ -42,6 +45,8 @@ import { roles } from '../data/resume';
   .role-meta { color: #485360; font-size: .96rem; font-variant-numeric: tabular-nums; }
   .role-meta p + p { margin-top: .3rem; }
   h3 { font-size: clamp(1.16rem, 2vw, 1.45rem); line-height: 1.35; font-weight: 620; letter-spacing: -.015em; }
+  .role-link { display: block; width: fit-content; max-width: 100%; text-decoration-color: #8d99a7; text-decoration-thickness: 1px; }
+  .role-link:hover { text-decoration-color: currentColor; }
   .employer { color: #233a58; margin-top: .2rem; font-weight: 550; }
   .overview { max-width: 70ch; margin-top: .6rem; line-height: 1.65; }
   .case-link { display: inline-block; margin-top: .6rem; }

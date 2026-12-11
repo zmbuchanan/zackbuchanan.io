@@ -72,8 +72,9 @@ export const skills = [
 
 export const roles = [
   {
+    id: "cloud-security",
     organization: "Amazon Web Services (AWS)",
-    caseStudy: { id: "cloud-security", label: "Read the cloud security testing case study" },
+    caseStudyLabel: "Read the cloud security testing case study",
     period: "May 2026 – Aug 2026",
     title: "Cloud Support Engineer Intern, Containers Team",
     location: "Dallas, TX",
@@ -86,6 +87,7 @@ export const roles = [
     ]
   },
   {
+    id: "universal-plant-services",
     organization: "DYOPATH – Universal Plant Services",
     period: "Jan 2026 – May 2026",
     title: "Field Services Technician | Agentic AI Enterprise Support",
@@ -100,8 +102,9 @@ export const roles = [
     ]
   },
   {
+    id: "sagemaker",
     organization: "INEOS Energy Petroleum USA",
-    caseStudy: { id: "sagemaker", label: "Read the SageMaker data licensing case study" },
+    caseStudyLabel: "Read the SageMaker data licensing case study",
     period: "May 2025 – Oct 2025",
     title: "IT Systems Engineer",
     location: "Houston, TX",
@@ -116,8 +119,9 @@ export const roles = [
     ]
   },
   {
+    id: "file-share",
     organization: "DYOPATH – CNOOC Petroleum USA",
-    caseStudy: { id: "file-share", label: "Read the file-access case study" },
+    caseStudyLabel: "Read the file-access case study",
     period: "May 2022 – Apr 2025",
     title: "Dedicated Strategic Account Systems Engineer",
     location: "Houston, TX",
@@ -130,6 +134,7 @@ export const roles = [
     ]
   },
   {
+    id: "service-desk",
     organization: "DYOPATH – Service Desk",
     period: "Apr 2021 – May 2022",
     title: "Senior Analyst / Junior Systems Administrator",
@@ -141,8 +146,9 @@ export const roles = [
     ]
   },
   {
+    id: "leader-follower",
     organization: "United States Army",
-    caseStudy: { id: "leader-follower", label: "Read the Leader-Follower communications case study" },
+    caseStudyLabel: "Read the Leader-Follower communications case study",
     period: "Nov 2017 – Jul 2020",
     title: "Signal Support Systems Specialist / Company Communications Representative",
     location: "Fort Polk, LA",

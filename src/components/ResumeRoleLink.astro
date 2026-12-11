@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  roleId: string;
+}
+
+const { roleId, ...attributes } = Astro.props;
+---
+<a {...attributes} data-resume-role href={`/resume/#role-${roleId}`}><slot /></a>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-resume-role]")) {
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      // A cross-document fragment can jump before the résumé gets its first paint.
+      const destination = new URL(link.href);
+      destination.searchParams.set("role", destination.hash.slice(1));
+      destination.hash = "";
+      event.preventDefault();
+      location.assign(destination.href);
+    });
+  }
+</script>
