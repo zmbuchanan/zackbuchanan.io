@@ -62,11 +62,11 @@ export const skills = [
   },
   {
     group: "Security & Endpoint",
-    detail: "Intune, Microsoft Defender, Defender for Cloud, Wazuh, CrowdStrike, Microsoft Sentinel, Elastic, DUO, Microsoft Authenticator, Okta, FIDO, vulnerability management"
+    detail: "Intune, Microsoft Defender, Defender for Cloud, Wazuh, CrowdStrike, Microsoft Sentinel, Elastic, Duo, Microsoft Authenticator, Okta, FIDO, Vulnerability Management"
   },
   {
     group: "Networking",
-    detail: "AWS networking, Windows networking, Meraki, TCP/IP, DNS, WAN/LAN, load balancing"
+    detail: "AWS Networking, Windows Networking, Meraki, TCP/IP, DNS, WAN/LAN, Load Balancing"
   }
 ];
 
