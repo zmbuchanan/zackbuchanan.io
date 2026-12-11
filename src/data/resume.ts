@@ -2,7 +2,7 @@ export const profile = {
   name: "Zack Buchanan",
   tagline: "Cloud & Enterprise Infrastructure | AI & Security Engineering",
   location: "Houston, TX",
-  email: "zackmbuchanan@gmail.com",
+  email: "zack@zackbuchanan.io",
   linkedin: "https://www.linkedin.com/in/zackmbuchanan/",
   linkedinLabel: "linkedin.com/in/zackmbuchanan",
   service: "U.S. Army Veteran",
@@ -62,11 +62,11 @@ export const skills = [
   },
   {
     group: "Security & Endpoint",
-    detail: "Intune, Microsoft Defender, Defender for Cloud, Wazuh, CrowdStrike, Microsoft Sentinel, Elastic, DUO, Microsoft Authenticator, Okta, FIDO, Vulnerability Management"
+    detail: "Intune, Microsoft Defender, Defender for Cloud, Wazuh, CrowdStrike, Microsoft Sentinel, Elastic, DUO, Microsoft Authenticator, Okta, FIDO, vulnerability management"
   },
   {
     group: "Networking",
-    detail: "AWS networking, Windows networking, Meraki, TCP/IP, DNS, WAN/LAN, Load Balancing"
+    detail: "AWS networking, Windows networking, Meraki, TCP/IP, DNS, WAN/LAN, load balancing"
   }
 ];
 
@@ -133,7 +133,7 @@ export const roles = [
     organization: "DYOPATH – Service Desk",
     period: "Apr 2021 – May 2022",
     title: "Senior Analyst / Junior Systems Administrator",
-    location: "",
+    location: "Houston, TX",
     overview: "I patched more than 1,000 servers within a six-hour service window and helped reduce average handle time from four hours to two and a half through documentation and analyst training.",
     bullets: [
       "Patched over 1,000 servers for hundreds of MSP clients within a 6-hour SLA, monitoring failures and resolving post-deployment issues.",

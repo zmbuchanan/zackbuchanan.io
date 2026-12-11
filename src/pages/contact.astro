@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { profile } from "../data/resume";
 ---
 
 <Layout title="Contact" description="Get in touch with Houston-based systems engineer Zack Buchanan about cloud, infrastructure, AI, and cybersecurity opportunities.">
@@ -9,7 +10,7 @@ import Layout from "../layouts/Layout.astro";
     <dl class="contact-list">
       <div>
         <dt class="eyebrow">Email</dt>
-        <dd><a href="mailto:zackmbuchanan@gmail.com">zackmbuchanan@gmail.com</a></dd>
+        <dd><a href={'mailto:' + profile.email}>{profile.email}</a></dd>
       </div>
       <div>
         <dt class="eyebrow">LinkedIn</dt>
