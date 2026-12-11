@@ -9,18 +9,17 @@ export const profile = {
   clearance: "Previously held Secret security clearance"
 };
 
-export const summary = "Client-focused IT and systems engineering professional with 7+ years of experience across managed services, AWS, Azure, Microsoft 365, and enterprise infrastructure. Experienced serving as a dedicated technical resource for enterprise clients, assessing environments for security, compliance, lifecycle, licensing, and infrastructure risks while translating findings into actionable recommendations for technical and business stakeholders. Combines hands-on systems engineering experience with strong documentation, cross-functional coordination, and executive-level communication to improve environment health, supportability, and long-term technology planning.";
+export const summary = "Cloud and security engineer with experience across AWS, Azure, and on-premises infrastructure. My work includes AI red-team testing, validating cloud security controls, and automating enterprise IT. Experienced in managed service support, serving as a dedicated technical resource for enterprise clients, assessing environments for security, compliance, lifecycle, licensing, and infrastructure risks while translating findings into actionable recommendations for technical and business stakeholders. Combines hands-on systems engineering experience with strong documentation, cross-functional coordination, and executive-level communication to improve environment health, supportability, and long-term technology planning.";
 
 export const accomplishments = [
-  "Architected and deployed an AI-powered cloud security platform across 5 clusters (4 Amazon EKS + 1 Amazon ECS), remediating 5 vulnerabilities in real time and blocking repeat attacks automatically.",
-  "Led a zero-downtime migration of 6 servers into Azure during a corporate acquisition and cut infrastructure/licensing cost by 10% through licensing consolidation.",
-  "Led a SageMaker initiative that identified unlicensed, out-of-compliance geophysical data within a 20 PB fileshare, avoiding legal exposure from multiple partnered data vendors.",
-  "Managed $1.3M in U.S. Army communications equipment with zero loss over 2.5 years while directing 180 operators to 100% operational readiness."
+  "Remediated five intentionally seeded vulnerabilities in an AWS test environment.",
+  "Guided a SageMaker initiative to identify unlicensed geophysical records across a 20 PB file share.",
+  "Restored access to thousands of files by automating fixes for overlong paths with PowerShell."
 ];
 
 export const education = {
   institution: "University of Houston, Cullen College of Engineering",
-  period: "Dec 2025",
+  period: "Aug 2021 – Dec 2025",
   degree: "Bachelor of Science in Computer Information Systems",
   location: "Houston, TX",
   minor: "Minor in Business Administration"
@@ -54,7 +53,7 @@ export const skills = [
   },
   {
     group: "Scripting & Dev Tools",
-    detail: "PowerShell, Python (foundational), Git, GitHub"
+    detail: "PowerShell, Python, Git, GitHub"
   },
   {
     group: "Systems & Identity",
@@ -90,7 +89,7 @@ export const roles = [
     id: "universal-plant-services",
     organization: "DYOPATH – Universal Plant Services",
     period: "Jan 2026 – May 2026",
-    title: "Field Services Technician | Agentic AI Enterprise Support",
+    title: "AI Security & IT Support Analyst",
     location: "Houston, TX",
     overview: "I supported an enterprise of approximately 2,500 employees and contractors, from executive support to endpoint operations. I also worked with the VP of Application Development to evaluate the security of an enterprise AI platform.",
     bullets: [
@@ -130,14 +129,14 @@ export const roles = [
       "Served as sole dedicated engineer for CNOOC Petroleum USA, supporting 70 endpoints and 50 users across 1 site and integrating with North American support centers in Calgary for SAP operations.",
       "Raised device compliance from 15% to 80% by integrating Microsoft Intune and Defender with Entra ID and managing USB-access exceptions for approved stakeholders.",
       "Redesigned Active Directory Group Policy across all 70 internal servers and user endpoints in a hybrid Entra ID environment, standardizing device policies and security controls.",
-      "Delivered quarterly NSA compliance reports from Q3 2021 through Q1 2025 with a 100% audit pass rate for international communications."
+      "Delivered quarterly NSA compliance reports for CNOOC's international communications from Q3 2021 through Q1 2025, with a 100% audit pass rate. Began this work as a service desk analyst and continued it after being selected as CNOOC's dedicated systems engineer in May 2022."
     ]
   },
   {
     id: "service-desk",
     organization: "DYOPATH – Service Desk",
     period: "Apr 2021 – May 2022",
-    title: "Senior Analyst / Junior Systems Administrator",
+    title: "Senior Analyst",
     location: "Houston, TX",
     overview: "I patched hundreds of servers inside a 6-hour SLA requirement and helped reduce average handle time from four hours to two and a half through documentation and analyst training.",
     bullets: [

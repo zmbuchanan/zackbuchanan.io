@@ -63,8 +63,6 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .hero-actions { gap: .8rem; margin-top: 2rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .67rem 1.2rem; border: 1px solid var(--navy); border-radius: .3rem; background-color: var(--navy); color: white; font-weight: 600; font-size: .97rem; line-height: 1.4; }
 .button:hover { background-color: #142940; }
-.button-secondary { background: transparent; color: var(--navy); border-color: #9ca5ac; }
-.button-secondary:hover { background: #e9e9e4; }
 .portrait { grid-column: 2; grid-row: 1 / span 3; place-self: center; width: min(100%, 14rem); aspect-ratio: 1; border: 1px solid var(--navy); padding: .42rem; border-radius: 50%; }
 .portrait img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .site-footer { color: var(--muted); padding-bottom: env(safe-area-inset-bottom, 0px); }
