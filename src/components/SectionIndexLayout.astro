@@ -1,0 +1,79 @@
+---
+interface Props {
+  heading: string;
+  label: string;
+  sections: { id: string; label: string }[];
+}
+
+const { heading, label, sections } = Astro.props;
+---
+<div class="indexed-layout">
+  <nav class="section-index" aria-label={label}>
+    <p class="eyebrow">{heading}</p>
+    <ul>
+      {sections.map(section => <li><a href={`#${section.id}`}>{section.label}</a></li>)}
+    </ul>
+  </nav>
+  <slot />
+</div>
+
+<script>
+  const desktop = window.matchMedia("(width > 60rem)");
+  const entries = Array.from(document.querySelectorAll<HTMLAnchorElement>(".section-index a"), link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))!,
+  }));
+  let current: HTMLAnchorElement | undefined;
+
+  function updateMarker() {
+    let next: HTMLAnchorElement | undefined;
+    if (desktop.matches && entries.length) {
+      const readingLine = parseFloat(getComputedStyle(entries[0].section).scrollMarginTop) + 1;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      let entry = entries[0];
+      for (const candidate of entries) {
+        if (candidate.section.getBoundingClientRect().top <= readingLine) entry = candidate;
+      }
+      if (window.scrollY >= maxScroll - 1) {
+        // Several anchor destinations can share the same final scroll position.
+        const target = entries.find(({ link, section }) =>
+          link.hash === location.hash && section.getBoundingClientRect().top >= readingLine - 2
+        );
+        entry = target ?? (maxScroll > 1 ? entries[entries.length - 1] : entries[0]);
+      }
+      next = entry.link;
+    }
+    if (current === next) return;
+    current?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    current = next;
+  }
+
+  updateMarker();
+  window.addEventListener("scroll", updateMarker, { passive: true });
+  window.addEventListener("resize", updateMarker);
+  window.addEventListener("hashchange", updateMarker);
+  window.addEventListener("pageshow", updateMarker);
+  desktop.addEventListener("change", updateMarker);
+  document.fonts.ready.then(updateMarker);
+</script>
+
+<style>
+  .indexed-layout { margin-top: clamp(2rem, 6vw, 4rem); display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr); align-items: start; }
+  .section-index { position: sticky; top: 7.5rem; }
+  .section-index ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .section-index li + li { margin-top: .65rem; }
+  .section-index a { color: #233a58; text-decoration: underline; text-decoration-color: #8d99a7; text-underline-offset: .21em; }
+  .section-index a:hover { text-decoration-color: currentColor; }
+  @media (width > 60rem) {
+    .section-index ul { border-left: 1px solid var(--rule); }
+    .section-index a { display: block; margin-left: -1px; padding: .18rem 0 .18rem .875rem; border-left: 3px solid transparent; }
+    .section-index a[aria-current="location"] { border-left-color: var(--navy); font-weight: 700; text-decoration: none; }
+  }
+  @media (max-width: 60rem) {
+    .indexed-layout { grid-template-columns: minmax(0, 1fr); }
+    .section-index { position: static; }
+    .section-index ul { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; }
+    .section-index li + li { margin-top: 0; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SectionIndexLayout from '../components/SectionIndexLayout.astro';
 import { achievements, certifications, education, roles, skills } from '../data/resume';
 
 const sections = [
@@ -17,69 +18,62 @@ const sections = [
       <h1 class="page-title">Experience</h1>
       <p class="lead">My career began in Army communications and grew through managed services, enterprise systems engineering, and cloud infrastructure.</p>
     </header>
-    <nav class="section-links" aria-label="Experience sections">
-      {sections.map(section => <a href={'#' + section.id}>{section.label}</a>)}
-    </nav>
-    <section class="experience-section" aria-labelledby="career">
-      <h2 class="section-title" id="career">Career history</h2>
-      <ol class="timeline">
-        {roles.map(role => (
-          <li class="timeline-row">
-            <div class="role-meta">
-              <p>{role.period}</p>
-              {role.location && <p>{role.location}</p>}
-            </div>
-            <div>
-              <h3>{role.organization}</h3>
-              <p class="position">{role.title}</p>
-              <p class="overview">{role.overview}</p>
-              {role.caseStudy && <a class="text-link case-link" href={role.caseStudy.href}>{role.caseStudy.label}</a>}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-    <section class="experience-section education" aria-labelledby="education">
-      <h2 class="section-title" id="education">Education</h2>
-      <p class="education-date">{education.period} · {education.location}</p>
-      <h3>{education.degree}</h3>
-      <p>{education.institution}</p>
-      <p>{education.minor}</p>
-    </section>
-    <div class="credentials">
-      <section class="experience-section" aria-labelledby="certifications">
-        <h2 class="section-title" id="certifications">Certifications</h2>
-        <ul class="items">{certifications.map(item => <li>{item}</li>)}</ul>
-      </section>
-      <section class="experience-section" aria-labelledby="achievements">
-        <h2 class="section-title" id="achievements">Achievements</h2>
-        <ul class="items">{achievements.map(item => <li>{item}</li>)}</ul>
-      </section>
-    </div>
-    <section class="experience-section" aria-labelledby="skills">
-      <h2 class="section-title" id="skills">Technical skills</h2>
-      <dl>
-        {skills.map(skill => (
-          <div class="skill-row">
-            <dt>{skill.group}</dt>
-            <dd>{skill.detail}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-    <p class="resume-link"><a href="/resume/" class="text-link">Read my full résumé</a></p>
+    <SectionIndexLayout heading="Sections" label="Experience sections" sections={sections}>
+      <div>
+        <section class="experience-section" aria-labelledby="career">
+          <h2 class="section-title" id="career">Career history</h2>
+          <ol class="timeline">
+            {roles.map(role => (
+              <li class="timeline-row">
+                <div class="role-meta">
+                  <p>{role.period}</p>
+                  {role.location && <p>{role.location}</p>}
+                </div>
+                <div>
+                  <h3>{role.organization}</h3>
+                  <p class="position">{role.title}</p>
+                  <p class="overview">{role.overview}</p>
+                  {role.caseStudy && <a class="text-link case-link" href={role.caseStudy.href}>{role.caseStudy.label}</a>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section class="experience-section education" aria-labelledby="education">
+          <h2 class="section-title" id="education">Education</h2>
+          <p class="education-date">{education.period} · {education.location}</p>
+          <h3>{education.degree}</h3>
+          <p>{education.institution}</p>
+          <p>{education.minor}</p>
+        </section>
+        <section class="experience-section" aria-labelledby="certifications">
+          <h2 class="section-title" id="certifications">Certifications</h2>
+          <ul class="items">{certifications.map(item => <li>{item}</li>)}</ul>
+        </section>
+        <section class="experience-section" aria-labelledby="achievements">
+          <h2 class="section-title" id="achievements">Achievements</h2>
+          <ul class="items">{achievements.map(item => <li>{item}</li>)}</ul>
+        </section>
+        <section class="experience-section" aria-labelledby="skills">
+          <h2 class="section-title" id="skills">Technical skills</h2>
+          <dl>
+            {skills.map(skill => (
+              <div class="skill-row">
+                <dt>{skill.group}</dt>
+                <dd>{skill.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <p class="resume-link"><a href="/resume/" class="text-link">Read my full résumé</a></p>
+      </div>
+    </SectionIndexLayout>
   </div>
 </Layout>
 
 <style>
-  .section-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1.5rem;
-    margin: 1.65rem 0 2.75rem;
-  }
-  .section-links a { color: #233a58; font-weight: 550; text-decoration: underline; text-underline-offset: .22em; padding: .3rem 0; }
-  .experience-section { border-top: 1px solid #b8bdc2; padding-top: 1.4rem; margin-top: 2.8rem; }
+  .experience-section { border-top: 1px solid #b8bdc2; padding-top: 1.4rem; }
+  .experience-section + .experience-section { margin-top: 2.8rem; }
   .experience-section > h2 { margin-bottom: 1.4rem; }
   .timeline { list-style: none; padding: 0; margin: 0; }
   .timeline-row, .skill-row { display: grid; grid-template-columns: minmax(11rem, 24%) minmax(0, 1fr); gap: 1rem 2rem; }
@@ -94,7 +88,6 @@ const sections = [
   .case-link { display: inline-block; margin-top: .6rem; }
   .education-date { margin-bottom: .4rem; }
   .education > p:last-child { color: #485360; }
-  .credentials { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0 2.8rem; }
   .items { list-style: disc; padding-left: 1.2rem; margin: 0; }
   .items li { margin: .55rem 0; line-height: 1.6; }
   .items li::marker { color: #506783; }
@@ -102,7 +95,7 @@ const sections = [
   dt { font-weight: 620; }
   .resume-link { margin-top: 1.85rem; }
   @media (max-width: 44rem) {
-    .timeline-row, .skill-row, .credentials { grid-template-columns: 1fr; }
+    .timeline-row, .skill-row { grid-template-columns: 1fr; }
     .timeline-row { gap: .4rem; }
     .role-meta { display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
     .role-meta p + p { margin-top: 0; }

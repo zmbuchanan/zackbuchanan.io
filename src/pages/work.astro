@@ -1,10 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SectionIndexLayout from "../components/SectionIndexLayout.astro";
 
 const projects = [
   {
     id: "cloud-security",
-    navLabel: "AWS Cloud Security",
+    label: "AWS Cloud Security",
     context: "Amazon Web Services · Containers Team",
     title: "Testing Cloud Security Controls at AWS",
     paragraphs: [
@@ -14,7 +15,7 @@ const projects = [
   },
   {
     id: "sagemaker",
-    navLabel: "SageMaker and Data Licensing",
+    label: "SageMaker and Data Licensing",
     context: "INEOS Energy Petroleum USA · Systems Engineering",
     title: "Finding Unlicensed Geophysical Data with SageMaker",
     paragraphs: [
@@ -24,7 +25,7 @@ const projects = [
   },
   {
     id: "file-share",
-    navLabel: "PowerShell File Access",
+    label: "PowerShell File Access",
     context: "CNOOC Petroleum USA · PowerShell Automation",
     title: "Restoring Access to Files After a Migration",
     paragraphs: [
@@ -34,7 +35,7 @@ const projects = [
   },
   {
     id: "leader-follower",
-    navLabel: "Army Communications",
+    label: "Army Communications",
     context: "United States Army · Communications Leadership",
     title: "Bringing Radio Communications to the Leader-Follower Fleet",
     paragraphs: [
@@ -48,13 +49,7 @@ const projects = [
 <Layout title="Selected Work" description="Four projects from Zack Buchanan’s work in cloud security, applied AI, Army communications, and enterprise infrastructure.">
   <div class="page-shell">
     <h1 class="page-title">Selected work</h1>
-    <div class="work-grid">
-      <nav class="project-index" aria-label="Projects on this page">
-        <p class="eyebrow">Projects</p>
-        <ul>
-          {projects.map((project) => <li><a href={`#${project.id}`}>{project.navLabel}</a></li>)}
-        </ul>
-      </nav>
+    <SectionIndexLayout heading="Projects" label="Projects on this page" sections={projects}>
       <div class="studies">
         {projects.map((project) => (
           <article id={project.id} aria-labelledby={`${project.id}-title`}>
@@ -64,73 +59,15 @@ const projects = [
           </article>
         ))}
       </div>
-    </div>
+    </SectionIndexLayout>
   </div>
 </Layout>
 
-<script>
-  const desktop = window.matchMedia("(width > 60rem)");
-  const entries = Array.from(document.querySelectorAll<HTMLAnchorElement>(".project-index a"), link => ({
-    link,
-    section: document.getElementById(link.hash.slice(1))!,
-  }));
-  let current: HTMLAnchorElement | undefined;
-
-  function updateMarker() {
-    let next: HTMLAnchorElement | undefined;
-    if (desktop.matches) {
-      const readingLine = parseFloat(getComputedStyle(entries[0].section).scrollMarginTop) + 1;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      let entry = entries[0];
-      for (const candidate of entries) {
-        if (candidate.section.getBoundingClientRect().top <= readingLine) entry = candidate;
-      }
-      if (window.scrollY >= maxScroll - 1) {
-        // Several anchor destinations can share the same final scroll position.
-        const target = entries.find(({ link, section }) =>
-          link.hash === location.hash && section.getBoundingClientRect().top >= readingLine - 2
-        );
-        entry = target ?? (maxScroll > 1 ? entries[entries.length - 1] : entries[0]);
-      }
-      next = entry.link;
-    }
-    if (current === next) return;
-    current?.removeAttribute("aria-current");
-    next?.setAttribute("aria-current", "location");
-    current = next;
-  }
-
-  updateMarker();
-  window.addEventListener("scroll", updateMarker, { passive: true });
-  window.addEventListener("resize", updateMarker);
-  window.addEventListener("hashchange", updateMarker);
-  window.addEventListener("pageshow", updateMarker);
-  desktop.addEventListener("change", updateMarker);
-  document.fonts.ready.then(updateMarker);
-</script>
-
 <style>
-  .work-grid { margin-top: clamp(2rem, 6vw, 4rem); display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr); align-items: start; }
-  .project-index { position: sticky; top: 7.5rem; }
-  .project-index ul { list-style: none; padding: 0; margin: 1rem 0 0; }
-  .project-index li + li { margin-top: .65rem; }
-  .project-index a { color: #233a58; text-decoration: underline; text-decoration-color: #8d99a7; text-underline-offset: .21em; }
-  .project-index a:hover { text-decoration-color: currentColor; }
   .studies article { border-top: 1px solid #c6c9c8; padding: clamp(1.6rem, 4vw, 2.8rem) 0; scroll-margin-top: 7rem; }
   .studies .section-title { margin: .65rem 0 1rem; max-width: 32ch; }
   .study-copy { line-height: 1.7; max-width: 68ch; }
   .study-copy + .study-copy { margin-top: .8rem; }
-  @media (width > 60rem) {
-    .project-index ul { border-left: 1px solid var(--rule); }
-    .project-index a { display: block; margin-left: -1px; padding: .18rem 0 .18rem .875rem; border-left: 3px solid transparent; }
-    .project-index a[aria-current="location"] { border-left-color: var(--navy); font-weight: 700; text-decoration: none; }
-  }
-  @media (max-width: 60rem) {
-    .work-grid { grid-template-columns: minmax(0, 1fr); }
-    .project-index { position: static; }
-    .project-index ul { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; }
-    .project-index li + li { margin-top: 0; }
-  }
   @media (max-width: 47.999rem) {
     .studies article { scroll-margin-top: 1rem; }
   }
