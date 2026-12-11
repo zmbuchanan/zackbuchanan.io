@@ -30,10 +30,10 @@ const sections = [
                   {role.location && <p>{role.location}</p>}
                 </div>
                 <div>
-                  <h3>{role.organization}</h3>
-                  <p class="position">{role.title}</p>
+                  <h3>{role.title}</h3>
+                  <p class="employer">{role.organization}</p>
                   <p class="overview">{role.overview}</p>
-                  {role.caseStudy && <a class="text-link case-link" href={role.caseStudy.href}>{role.caseStudy.label}</a>}
+                  {role.caseStudy && <a class="text-link case-link" href={`/work/#${role.caseStudy.id}`}>{role.caseStudy.label}</a>}
                 </div>
               </li>
             ))}
@@ -43,8 +43,8 @@ const sections = [
           <h2 class="section-title" id="education">Education</h2>
           <p class="education-date">{education.period} · {education.location}</p>
           <h3>{education.degree}</h3>
-          <p>{education.institution}</p>
           <p>{education.minor}</p>
+          <p>{education.institution}</p>
         </section>
         <section class="experience-section" aria-labelledby="certifications">
           <h2 class="section-title" id="certifications">Certifications</h2>
@@ -83,7 +83,7 @@ const sections = [
   .role-meta, .education-date { color: #485360; font-size: .96rem; font-variant-numeric: tabular-nums; }
   .role-meta p + p { margin-top: .3rem; }
   h3 { font-size: clamp(1.16rem, 2vw, 1.45rem); line-height: 1.35; font-weight: 620; letter-spacing: -.015em; }
-  .position { color: #233a58; margin-top: .2rem; font-weight: 550; }
+  .employer { color: #233a58; margin-top: .2rem; font-weight: 550; }
   .overview { max-width: 70ch; margin-top: .6rem; line-height: 1.65; }
   .case-link { display: inline-block; margin-top: .6rem; }
   .education-date { margin-bottom: .4rem; }

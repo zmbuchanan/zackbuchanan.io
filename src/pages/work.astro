@@ -6,7 +6,8 @@ const projects = [
   {
     id: "cloud-security",
     label: "AWS Cloud Security",
-    context: "Amazon Web Services · Containers Team",
+    company: "Amazon Web Services",
+    discipline: "Containers Team",
     title: "Testing Cloud Security Controls at AWS",
     paragraphs: [
       "During my Cloud Support Engineer internship, I designed and deployed an AI-powered security testing application across four Amazon EKS clusters and one Amazon ECS cluster. It automated a previously manual review process, from recommending controls to checking whether they worked.",
@@ -16,7 +17,8 @@ const projects = [
   {
     id: "sagemaker",
     label: "SageMaker and Data Licensing",
-    context: "INEOS Energy Petroleum USA · Systems Engineering",
+    company: "INEOS Energy Petroleum USA",
+    discipline: "Systems Engineering",
     title: "Finding Unlicensed Geophysical Data with SageMaker",
     paragraphs: [
       "Our team needed to identify geophysical data that fell outside vendor licensing agreements. The records were scattered throughout a 20 PB file share. As the systems engineer leading the initiative, I helped define which training data the project needed and guided our data scientist’s work with Amazon SageMaker.",
@@ -26,7 +28,8 @@ const projects = [
   {
     id: "file-share",
     label: "PowerShell File Access",
-    context: "CNOOC Petroleum USA · PowerShell Automation",
+    company: "CNOOC Petroleum USA",
+    discipline: "PowerShell Automation",
     title: "Restoring Access to Files After a Migration",
     paragraphs: [
       "After a file-share migration, users could no longer open some of their data. The combined folder and file names made the full paths too long. Thousands of files were affected across a 20 PB share.",
@@ -36,7 +39,8 @@ const projects = [
   {
     id: "leader-follower",
     label: "Army Communications",
-    context: "United States Army · Communications Leadership",
+    company: "United States Army",
+    discipline: "Communications Leadership",
     title: "Bringing Radio Communications to the Leader-Follower Fleet",
     paragraphs: [
       "The Army’s Leader-Follower program was testing new autonomous trucks that arrived without communications equipment. As the company communications representative, I directed 180 soldiers through installation and testing of the radio systems.",
@@ -53,7 +57,10 @@ const projects = [
       <div class="studies">
         {projects.map((project) => (
           <article id={project.id} aria-labelledby={`${project.id}-title`}>
-            <p class="eyebrow">{project.context}</p>
+            <p class="eyebrow">
+              <a class="text-link" href={`/resume/#role-${project.id}`} aria-label={`${project.company}, view role on résumé`}>{project.company}</a>
+              {' · '}{project.discipline}
+            </p>
             <h2 class="section-title" id={`${project.id}-title`}>{project.title}</h2>
             {project.paragraphs.map((paragraph) => <p class="study-copy">{paragraph}</p>)}
           </article>
