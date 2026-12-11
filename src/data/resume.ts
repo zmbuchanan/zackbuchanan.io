@@ -3,8 +3,8 @@ export const profile = {
   tagline: "Cloud & Enterprise Infrastructure | AI & Security Engineering",
   location: "Houston, TX",
   email: "zack@zackbuchanan.io",
-  linkedin: "https://www.linkedin.com/in/zackmbuchanan/",
-  linkedinLabel: "linkedin.com/in/zackmbuchanan",
+  linkedin: "https://www.linkedin.com/in/zackbuchanan/",
+  linkedinLabel: "linkedin.com/in/zackbuchanan",
   service: "U.S. Army Veteran",
   clearance: "Previously held Secret security clearance"
 };
