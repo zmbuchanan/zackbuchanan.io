@@ -68,6 +68,47 @@ const projects = [
   </div>
 </Layout>
 
+<script>
+  const desktop = window.matchMedia("(width > 60rem)");
+  const entries = Array.from(document.querySelectorAll<HTMLAnchorElement>(".project-index a"), link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))!,
+  }));
+  let current: HTMLAnchorElement | undefined;
+
+  function updateMarker() {
+    let next: HTMLAnchorElement | undefined;
+    if (desktop.matches) {
+      const readingLine = parseFloat(getComputedStyle(entries[0].section).scrollMarginTop) + 1;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      let entry = entries[0];
+      for (const candidate of entries) {
+        if (candidate.section.getBoundingClientRect().top <= readingLine) entry = candidate;
+      }
+      if (window.scrollY >= maxScroll - 1) {
+        // Several anchor destinations can share the same final scroll position.
+        const target = entries.find(({ link, section }) =>
+          link.hash === location.hash && section.getBoundingClientRect().top >= readingLine - 2
+        );
+        entry = target ?? (maxScroll > 1 ? entries[entries.length - 1] : entries[0]);
+      }
+      next = entry.link;
+    }
+    if (current === next) return;
+    current?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    current = next;
+  }
+
+  updateMarker();
+  window.addEventListener("scroll", updateMarker, { passive: true });
+  window.addEventListener("resize", updateMarker);
+  window.addEventListener("hashchange", updateMarker);
+  window.addEventListener("pageshow", updateMarker);
+  desktop.addEventListener("change", updateMarker);
+  document.fonts.ready.then(updateMarker);
+</script>
+
 <style>
   .work-grid { margin-top: clamp(2rem, 6vw, 4rem); display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr); align-items: start; }
   .project-index { position: sticky; top: 7.5rem; }
@@ -79,6 +120,11 @@ const projects = [
   .studies .section-title { margin: .65rem 0 1rem; max-width: 32ch; }
   .study-copy { line-height: 1.7; max-width: 68ch; }
   .study-copy + .study-copy { margin-top: .8rem; }
+  @media (width > 60rem) {
+    .project-index ul { border-left: 1px solid var(--rule); }
+    .project-index a { display: block; margin-left: -1px; padding: .18rem 0 .18rem .875rem; border-left: 3px solid transparent; }
+    .project-index a[aria-current="location"] { border-left-color: var(--navy); font-weight: 700; text-decoration: none; }
+  }
   @media (max-width: 60rem) {
     .work-grid { grid-template-columns: minmax(0, 1fr); }
     .project-index { position: static; }
