@@ -73,6 +73,7 @@ export const skills = [
 export const roles = [
   {
     organization: "Amazon Web Services (AWS)",
+    caseStudy: { href: "/work/#cloud-security", label: "Read the cloud security testing case study" },
     period: "May 2026 – Aug 2026",
     title: "Cloud Support Engineer Intern, Containers Team",
     location: "Dallas, TX",
@@ -100,6 +101,7 @@ export const roles = [
   },
   {
     organization: "INEOS Energy Petroleum USA",
+    caseStudy: { href: "/work/#sagemaker", label: "Read the SageMaker data licensing case study" },
     period: "May 2025 – Oct 2025",
     title: "IT Systems Engineer",
     location: "Houston, TX",
@@ -115,6 +117,7 @@ export const roles = [
   },
   {
     organization: "DYOPATH – CNOOC Petroleum USA",
+    caseStudy: { href: "/work/#file-share", label: "Read the file-access case study" },
     period: "May 2022 – Apr 2025",
     title: "Dedicated Strategic Account Systems Engineer",
     location: "Houston, TX",
@@ -139,6 +142,7 @@ export const roles = [
   },
   {
     organization: "United States Army",
+    caseStudy: { href: "/work/#leader-follower", label: "Read the Leader-Follower communications case study" },
     period: "Nov 2017 – Jul 2020",
     title: "Signal Support Systems Specialist / Company Communications Representative",
     location: "Fort Polk, LA",
