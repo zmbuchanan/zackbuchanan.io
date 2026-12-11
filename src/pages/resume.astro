@@ -1,9 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SectionIndexLayout from '../components/SectionIndexLayout.astro';
 import {
   accomplishments, achievements, certifications, education,
   profile, roles, skills, summary,
 } from '../data/resume';
+
+const sections = [
+  { id: 'summary', label: 'Professional summary' },
+  { id: 'accomplishments', label: 'Key accomplishments' },
+  { id: 'education', label: 'Education' },
+  { id: 'certifications', label: 'Certifications & achievements' },
+  { id: 'skills', label: 'Technical skills' },
+  { id: 'history', label: 'Professional experience' },
+];
 ---
 
 <Layout title="Résumé" description="Read Zack Buchanan’s professional résumé, explore his qualifications, or download the public PDF.">
@@ -23,63 +33,67 @@ import {
     </div>
     <p class="service">{profile.service} · {profile.clearance}</p>
 
-    <section aria-labelledby="summary">
-      <h2 id="summary">Professional summary</h2>
-      <p>{summary}</p>
-    </section>
-    <section aria-labelledby="accomplishments">
-      <h2 id="accomplishments">Key accomplishments</h2>
-      <ul>{accomplishments.map(item => <li>{item}</li>)}</ul>
-    </section>
-    <section aria-labelledby="education">
-      <h2 id="education">Education</h2>
-      <div class="role-heading">
-        <div>
-          <h3>{education.degree}</h3>
-          <p class="subheading">{education.minor}</p>
-          <p>{education.institution}</p>
-        </div>
-        <div class="role-meta">
-          <p>{education.period}</p>
-          <p>{education.location}</p>
-        </div>
-      </div>
-    </section>
-    <section aria-labelledby="certifications">
-      <h2 id="certifications">Certifications &amp; achievements</h2>
-      <h3>Certifications</h3>
-      <ul class="credential-list">{certifications.map(item => <li>{item}</li>)}</ul>
-      <h3>Selected achievements</h3>
-      <ul>{achievements.map(item => <li>{item}</li>)}</ul>
-    </section>
-    <section aria-labelledby="skills">
-      <h2 id="skills">Technical skills</h2>
-      <dl>
-        {skills.map(skill => (
-          <div class="skill">
-            <dt>{skill.group}</dt><dd>{skill.detail}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-    <section aria-labelledby="history">
-      <h2 id="history">Professional experience</h2>
-      {roles.map(role => (
-        <div class="role">
+    <SectionIndexLayout heading="Sections" label="Résumé sections" sections={sections}>
+      <div class="resume-content">
+        <section aria-labelledby="summary">
+          <h2 id="summary">Professional summary</h2>
+          <p>{summary}</p>
+        </section>
+        <section aria-labelledby="accomplishments">
+          <h2 id="accomplishments">Key accomplishments</h2>
+          <ul>{accomplishments.map(item => <li>{item}</li>)}</ul>
+        </section>
+        <section aria-labelledby="education">
+          <h2 id="education">Education</h2>
           <div class="role-heading">
             <div>
-              <h3 id={role.caseStudy && `role-${role.caseStudy.id}`} tabindex={role.caseStudy && -1}>{role.title}</h3>
-              <p class="subheading">{role.organization}</p>
+              <h3>{education.degree}</h3>
+              <p class="subheading">{education.minor}</p>
+              <p>{education.institution}</p>
             </div>
             <div class="role-meta">
-              <p>{role.period}</p>
-              {role.location && <p>{role.location}</p>}
+              <p>{education.period}</p>
+              <p>{education.location}</p>
             </div>
           </div>
-          <ul>{role.bullets.map(item => <li>{item}</li>)}</ul>
-        </div>
-      ))}
-    </section>
+        </section>
+        <section aria-labelledby="certifications">
+          <h2 id="certifications">Certifications &amp; achievements</h2>
+          <h3>Certifications</h3>
+          <ul class="credential-list">{certifications.map(item => <li>{item}</li>)}</ul>
+          <h3>Selected achievements</h3>
+          <ul>{achievements.map(item => <li>{item}</li>)}</ul>
+        </section>
+        <section aria-labelledby="skills">
+          <h2 id="skills">Technical skills</h2>
+          <dl>
+            {skills.map(skill => (
+              <div class="skill">
+                <dt>{skill.group}</dt><dd>{skill.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section aria-labelledby="history">
+          <h2 id="history">Professional experience</h2>
+          {roles.map(role => (
+            <div class="role">
+              <div class="role-heading">
+                <div>
+                  <h3 id={role.caseStudy && `role-${role.caseStudy.id}`} tabindex={role.caseStudy && -1}>{role.title}</h3>
+                  <p class="subheading">{role.organization}</p>
+                </div>
+                <div class="role-meta">
+                  <p>{role.period}</p>
+                  {role.location && <p>{role.location}</p>}
+                </div>
+              </div>
+              <ul>{role.bullets.map(item => <li>{item}</li>)}</ul>
+            </div>
+          ))}
+        </section>
+      </div>
+    </SectionIndexLayout>
   </article>
 </Layout>
 
@@ -104,7 +118,6 @@ import {
 </script>
 
 <style>
-  .resume { max-width: 64rem; }
   .resume-heading {
     display: flex;
     align-items: center;
@@ -128,12 +141,14 @@ import {
     padding-bottom: .5rem;
   }
   .resume h3, dt { font-size: 1.05rem; font-weight: 650; line-height: 1.4; }
-  .resume section > p, li, dd { max-width: 83ch; line-height: 1.65; }
-  .resume ul { list-style: disc; padding-left: 1.3rem; margin: .6rem 0 0; }
-  .resume li { margin: .35rem 0; padding-left: .12rem; }
-  .resume li::marker { color: #506783; }
+  .resume-content > section:first-child h2 { margin-top: 0; }
+  .resume-content :is(section > p, li, dd) { max-width: 83ch; line-height: 1.65; }
+  .resume-content ul { list-style: disc; padding-left: 1.3rem; margin: .6rem 0 0; }
+  .resume-content li { margin: .35rem 0; padding-left: .12rem; }
+  .resume-content li::marker { color: #506783; }
   .credential-list + h3 { margin-top: 1.15rem; }
-  .skill { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: 1rem; margin: .7rem 0; }
+  .skill { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: 1rem; padding-block: .8rem; }
+  .skill + .skill { border-top: 1px solid #d7d8d4; }
   .role + .role { border-top: 1px solid #d7d8d4; padding-top: 1.3rem; margin-top: 1.5rem; }
   .role-meta { text-align: right; font-size: .95rem; font-variant-numeric: tabular-nums; }
   .subheading { margin: .2rem 0; }
@@ -143,11 +158,13 @@ import {
     .role-meta { display: flex; flex-wrap: wrap; gap: .15rem 1rem; text-align: left; }
     .download { justify-self: start; }
     .contact-info { flex-direction: column; }
-    .skill { grid-template-columns: 1fr; gap: .15rem; margin: 1rem 0; }
+    .skill { grid-template-columns: 1fr; gap: .15rem; }
   }
   @media print {
     :global(.site-header), :global(body > header), :global(footer), .download { display: none !important; }
     .resume { max-width: none; width: 100%; margin: 0; padding: 0; font-size: 10pt; }
+    .resume :global(.indexed-layout) { display: block; margin-top: 12pt; }
+    .resume :global(.section-index) { display: none; }
     .resume-heading { display: block; }
     .resume .page-title { font-size: 25pt; margin: 0; }
     .resume-tagline { margin: 2pt 0; font-size: 12pt; }
@@ -156,9 +173,9 @@ import {
     .resume h3, dt { font-size: 11pt; }
     .role-meta { font-size: 10pt; }
     .role + .role { margin-top: 8pt; padding-top: 5pt; }
-    .resume section > p, li, dd { max-width: none; line-height: 1.3; }
-    .resume ul, .resume li, .skill { margin-top: 2pt; margin-bottom: 2pt; }
-    .skill { display: grid; grid-template-columns: 100pt 1fr; gap: 5pt; }
+    .resume-content :is(section > p, li, dd) { max-width: none; line-height: 1.3; }
+    .resume-content ul, .resume-content li { margin-top: 2pt; margin-bottom: 2pt; }
+    .skill { grid-template-columns: 100pt 1fr; gap: 5pt; padding-block: 2pt; }
     .resume h2, .resume h3, .role-heading, .subheading { break-after: avoid; }
     .resume li, .skill { break-inside: avoid; }
   }
