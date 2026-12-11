@@ -12,7 +12,7 @@ Run `npm run build` to generate the production site and `npm run preview` to vie
 
 - `src/pages/index.astro` contains the homepage introduction and portrait.
 - `src/pages/work.astro` contains all four Selected Work stories.
-- `src/data/resume.ts` supplies the web résumé and Experience page. When updating the résumé, update this data alongside the LaTeX source in `resume/` and its compiled PDF at `public/Zack-Buchanan-Resume.pdf`.
+- `src/data/resume.ts` supplies the web résumé and Experience page. When updating the résumé, update this data alongside the LaTeX source in `resume/` and its compiled PDF at `public/Zack_Buchanan_Resume.pdf`.
 
 ## Cloudflare Workers
 
