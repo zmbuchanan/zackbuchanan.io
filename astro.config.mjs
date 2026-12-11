@@ -11,6 +11,8 @@ export default defineConfig({
   integrations: [react()],
 
   vite: {
+    // Keep site scripts same-origin and external for the script policy in public/_headers.
+    build: { assetsInlineLimit: 0 },
     plugins: [tailwindcss()]
   }
 });

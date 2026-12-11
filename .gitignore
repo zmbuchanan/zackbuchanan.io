@@ -8,15 +8,17 @@ dist/
 node_modules/
 
 # logs
+debug.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
-# environment variables
-.env
-.env.production
+# local environment variables and Workers secrets
+.env*
+.dev.vars*
+!.env.example
+!.dev.vars.example
 
 # macOS-specific files
 .DS_Store
