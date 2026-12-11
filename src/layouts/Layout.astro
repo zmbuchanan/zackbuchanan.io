@@ -10,7 +10,7 @@ interface Props {
 const { title, description } = Astro.props;
 const monogramUrl = '/favicon.svg?v=3';
 const links = [
-  { href: '/about/', label: 'About' },
+  { href: '/about/', label: 'About Me' },
   { href: '/work/', label: 'Selected Work' },
   { href: '/experience/', label: 'Experience' },
   { href: '/resume/', label: 'Resume' },
@@ -61,6 +61,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </div>
     </footer>
     <script>
+      import '../scripts/section-navigation';
+
       const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
       if (menu) {
         document.addEventListener('keydown', (event) => {

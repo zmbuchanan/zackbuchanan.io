@@ -44,8 +44,8 @@ const projects = [
     discipline: "Communications Leadership",
     title: "Bringing Radio Communications to the Leader-Follower Fleet",
     paragraphs: [
-      "The Army’s Leader-Follower program was testing new autonomous trucks that arrived without communications equipment. As the company communications representative, I directed 180 soldiers through installation and testing of the radio systems.",
-      "All vehicles in the test group reached operational readiness with their new communications equipment.",
+      "Our unit was the first in the Army to test the Leader-Follower program’s autonomous trucks. When the trucks arrived, they had no communications equipment. As the company communications representative, I led a team of 180 soldiers to install and test the radios.",
+      "Every truck in the test group was ready to operate with its new radios, and our unit began driving them regularly in convoys of up to 60 vehicles.",
     ],
   },
 ];
@@ -57,7 +57,7 @@ const projects = [
     <SectionIndexLayout heading="Projects" label="Projects on this page" sections={projects}>
       <div class="studies">
         {projects.map((project) => (
-          <article id={project.id} aria-labelledby={`${project.id}-title`}>
+          <article id={project.id} data-scroll-target="project" tabindex="-1" aria-labelledby={`${project.id}-title`}>
             <p class="eyebrow">
               <ResumeRoleLink class="text-link" roleId={project.id} aria-label={`${project.company}, view role on résumé`}>{project.company}</ResumeRoleLink>
               {' · '}{project.discipline}

@@ -20,7 +20,6 @@ const sections = [
   <article class="page-shell resume">
     <header class="resume-heading">
       <div>
-        <p class="eyebrow">Résumé</p>
         <h1 class="page-title">{profile.name}</h1>
         <p class="resume-tagline">{profile.tagline}</p>
       </div>
@@ -80,7 +79,7 @@ const sections = [
             <div class="role">
               <div class="role-heading">
                 <div>
-                  <h3 id={`role-${role.id}`} tabindex="-1">{role.title}</h3>
+                  <h3 id={`role-${role.id}`} data-scroll-target="role" tabindex="-1">{role.title}</h3>
                   <p class="subheading">{role.organization}</p>
                 </div>
                 <div class="role-meta">
@@ -96,26 +95,6 @@ const sections = [
     </SectionIndexLayout>
   </article>
 </Layout>
-
-<script>
-  const url = new URL(location.href);
-  const role = url.searchParams.get("role");
-  const heading = role?.startsWith("role-") && document.getElementById(role);
-  if (heading && !url.hash) {
-    // Wait for the starting frame and final text metrics before scrolling.
-    document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (location.hash) return;
-      url.searchParams.delete("role");
-      url.hash = heading.id;
-      history.replaceState(history.state, "", url);
-      heading.focus({ preventScroll: true });
-      heading.scrollIntoView({
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-        block: "start",
-      });
-    })));
-  }
-</script>
 
 <style>
   .resume-heading {

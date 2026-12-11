@@ -1,6 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { profile } from "../data/resume";
+
+const contacts = [
+  { label: "Email", text: profile.email, href: `mailto:${profile.email}`, value: profile.email, copyLabel: "Copy email address" },
+  { label: "LinkedIn", text: profile.linkedinLabel, href: profile.linkedin, value: profile.linkedin, copyLabel: "Copy LinkedIn URL" },
+];
 ---
 
 <Layout title="Contact" description="Get in touch with Houston-based systems engineer Zack Buchanan about cloud, infrastructure, AI, and cybersecurity opportunities.">
@@ -8,12 +13,12 @@ import { profile } from "../data/resume";
     <h1 class="page-title">Contact</h1>
     <p class="lead">If you’re hiring for a role in cloud infrastructure, cybersecurity, or applied AI, I’d like to hear about your team and the systems you’re building.</p>
     <dl class="contact-list">
-      <div>
-        <dt class="eyebrow">Email</dt>
+      {contacts.map(({ label, text, href, value, copyLabel }) => <div>
+        <dt class="eyebrow">{label}</dt>
         <dd>
-          <span class="email-contact">
-            <a href={'mailto:' + profile.email}>{profile.email}</a>
-            <button class="copy-email" type="button" aria-label="Copy email address" title="Copy email address" hidden>
+          <span class="contact-value">
+            <a href={href}>{text}</a>
+            <button class="copy-button" type="button" aria-label={copyLabel} title={copyLabel} data-copy-value={value} hidden>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="13" rx="2" />
                 <path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
@@ -22,11 +27,7 @@ import { profile } from "../data/resume";
             <span class="copy-status" role="status"></span>
           </span>
         </dd>
-      </div>
-      <div>
-        <dt class="eyebrow">LinkedIn</dt>
-        <dd><a href={profile.linkedin}>{profile.linkedinLabel}</a></dd>
-      </div>
+      </div>)}
       <div>
         <dt class="eyebrow">Location</dt>
         <dd>Houston, Texas</dd>
@@ -36,29 +37,32 @@ import { profile } from "../data/resume";
 </Layout>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>(".copy-email")!;
-  const address = document.querySelector<HTMLAnchorElement>(".email-contact a")!;
-  const status = document.querySelector<HTMLElement>(".copy-status")!;
-  let dismissTimer: number;
-  let copying = false;
+  for (const contact of document.querySelectorAll(".contact-value")) {
+    const button = contact.querySelector<HTMLButtonElement>(".copy-button")!;
+    const status = contact.querySelector<HTMLElement>(".copy-status")!;
+    let dismissTimer: number;
+    let copying = false;
 
-  button.hidden = false;
-  button.addEventListener("click", async () => {
-    if (copying) return;
-    copying = true;
-    window.clearTimeout(dismissTimer);
-    status.textContent = "";
-    let duration = 2400;
-    try {
-      await navigator.clipboard.writeText(address.innerText.trim());
-      status.textContent = "Copied!";
-    } catch {
-      status.textContent = "Select the address and copy it manually.";
-      duration = 6000;
-    }
-    copying = false;
-    dismissTimer = window.setTimeout(() => { status.textContent = ""; }, duration);
-  });
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (copying) return;
+      copying = true;
+      window.clearTimeout(dismissTimer);
+      status.textContent = "";
+      status.removeAttribute("data-error");
+      let duration = 2400;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyValue!);
+        status.textContent = "Copied!";
+      } catch {
+        status.setAttribute("data-error", "");
+        status.textContent = "Copy unavailable. Use the link’s context menu to copy its address.";
+        duration = 6000;
+      }
+      copying = false;
+      dismissTimer = window.setTimeout(() => { status.textContent = ""; }, duration);
+    });
+  }
 </script>
 
 <style>
@@ -67,12 +71,13 @@ import { profile } from "../data/resume";
   .contact-list dd { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.0625rem, 2.15vw, 1.45rem); }
   .contact-list a { color: #233a58; text-decoration: underline; text-decoration-color: #8d99a7; text-underline-offset: .2em; }
   .contact-list a:hover { text-decoration-color: currentColor; }
-  .email-contact { position: relative; display: inline-flex; align-items: center; gap: .25rem; max-width: 100%; vertical-align: middle; }
-  .copy-email:not([hidden]) { display: grid; place-items: center; }
-  .copy-email { flex: none; width: 2.75rem; height: 2.75rem; color: var(--navy); border-radius: .3rem; cursor: pointer; }
-  .copy-email:hover, .copy-email:focus-visible { background: #e9e9e4; }
-  .copy-status { position: absolute; top: 100%; right: 0; z-index: 1; max-width: 100%; font-size: .875rem; line-height: 1.4; pointer-events: none; }
+  .contact-value { position: relative; display: inline-grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .25rem; align-items: center; max-width: 100%; vertical-align: middle; }
+  .copy-button:not([hidden]) { display: grid; place-items: center; }
+  .copy-button { width: 2.75rem; height: 2.75rem; color: var(--navy); border-radius: .3rem; cursor: pointer; }
+  .copy-button:hover, .copy-button:focus-visible { background: #e9e9e4; }
+  .copy-status { position: absolute; grid-column: 2; top: 100%; left: 50%; transform: translateX(-50%); width: max-content; z-index: 1; font-size: .875rem; line-height: 1.4; pointer-events: none; }
   .copy-status:not(:empty) { padding: .25rem .6rem; border-radius: .3rem; color: white; background: var(--navy); }
+  .copy-status[data-error]:not(:empty) { position: static; grid-column: 1 / -1; transform: none; max-width: 100%; }
   @media (max-width: 32rem) {
     .contact-list > div { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
   }
