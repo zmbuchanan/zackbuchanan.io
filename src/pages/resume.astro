@@ -7,27 +7,6 @@ import {
 ---
 
 <Layout title="Résumé" description="Read Zack Buchanan’s professional résumé, explore his qualifications, or download the public PDF.">
-  <script is:inline>
-    (() => {
-      const hash = location.hash;
-      const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-      const navigation = performance.getEntriesByType("navigation")[0];
-      if (!hash.startsWith("#role-") || !motion.matches || navigation?.type !== "navigate") return;
-
-      // Defer fragment navigation until the résumé has painted its starting position.
-      history.replaceState(history.state, "", location.pathname + location.search);
-      window.addEventListener("pageshow", () => {
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          if (location.hash) return;
-          history.replaceState(history.state, "", hash);
-          const heading = document.getElementById(hash.slice(1));
-          if (!heading) return;
-          heading.focus({ preventScroll: true });
-          heading.scrollIntoView({ behavior: motion.matches ? "smooth" : "instant", block: "start" });
-        }));
-      }, { once: true });
-    })();
-  </script>
   <article class="page-shell resume">
     <header class="resume-heading">
       <div>
@@ -103,6 +82,26 @@ import {
     </section>
   </article>
 </Layout>
+
+<script>
+  const url = new URL(location.href);
+  const role = url.searchParams.get("role");
+  const heading = role?.startsWith("role-") && document.getElementById(role);
+  if (heading && !url.hash) {
+    // Wait for the starting frame and final text metrics before scrolling.
+    document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (location.hash) return;
+      url.searchParams.delete("role");
+      url.hash = heading.id;
+      history.replaceState(history.state, "", url);
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        block: "start",
+      });
+    })));
+  }
+</script>
 
 <style>
   .resume { max-width: 64rem; }
