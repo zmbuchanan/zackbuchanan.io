@@ -31,8 +31,10 @@ export default {
     const random = crypto.getRandomValues(new Uint8Array(16));
     const nonce = btoa(String.fromCharCode(...random));
     const headers = new Headers(asset.headers);
-    headers.set("Content-Security-Policy-Report-Only",
-      `script-src 'self' https://static.cloudflareinsights.com 'nonce-${nonce}'`);
+    const policy = headers.get("Content-Security-Policy") ?? "script-src 'self'";
+    headers.set("Content-Security-Policy", policy.replace(
+      /(^|;\s*)script-src(?=\s|;|$)/i, `$1script-src 'nonce-${nonce}'`,
+    ));
     headers.set("Cache-Control", "no-store");
     headers.delete("ETag");
     headers.delete("Last-Modified");
