@@ -77,7 +77,7 @@ export const roles = [
     period: "May 2026 – Aug 2026",
     title: "Cloud Support Engineer Intern, Containers Team",
     location: "Dallas, TX",
-    overview: "I built a cloud security testing platform on the Containers Team and worked with engineers across several sites to improve the AWS Support Center workflow.",
+    overview: "I built and deployed an AI-powered security testing platform across Amazon EKS and ECS. In a controlled environment, the platform red-teamed a sample cloud application, remediated five deliberately seeded vulnerabilities, and blocked every repeat attack in follow-up testing.",
     bullets: [
       "Architected and delivered an AI-powered cloud security testing platform on 5 purpose-built clusters (4 Amazon EKS for red-team, blue-team, AI automation, and target app; 1 Amazon ECS for load testing), remediating 5 seeded vulnerabilities in real time and blocking 100% of repeat attacks once automated controls were applied.",
       "Automated recommendations and enforcement for Kubernetes NetworkPolicies, AWS WAF rules and regex patterns, and WAF IP blocks, streaming telemetry through Amazon Kinesis to replace a previously manual review process.",
@@ -88,10 +88,11 @@ export const roles = [
   {
     id: "universal-plant-services",
     organization: "DYOPATH – Universal Plant Services",
+    caseStudyLabel: "Read the AI safeguards case study",
     period: "Jan 2026 – May 2026",
     title: "AI Security & IT Support Analyst",
     location: "Houston, TX",
-    overview: "I supported an enterprise of approximately 2,500 employees and contractors, from executive support to endpoint operations. I also worked with the VP of Application Development to evaluate the security of an enterprise AI platform.",
+    overview: "I ran authorized red-team tests on an enterprise AI platform and shared my findings with the VP of Application Development. The findings informed updates to platform safeguards and helped clarify when an action should require human approval. I also supported IT operations for approximately 2,500 employees and contractors and provided on-site technical support to executives at headquarters.",
     bullets: [
       "Performed authorized adversarial security testing against a custom Claude-based enterprise AI platform with 7 integrated agents, evaluating prompt injection, jailbreak and guardrail bypass, system-prompt disclosure, data leakage, privilege escalation, malicious instruction handling, and cross-user context exposure.",
       "Partnered with the VP of Application Development during AI security testing, documenting attempted attack paths and approval-boundary behavior; testing informed iterative changes to agent guardrails and human-in-the-loop approval workflows, with no unauthorized access successfully achieved.",
@@ -107,10 +108,10 @@ export const roles = [
     period: "May 2025 – Oct 2025",
     title: "IT Systems Engineer",
     location: "Houston, TX",
-    overview: "I coordinated a cloud migration during an acquisition, consolidated licensing, and helped a data scientist identify unlicensed geophysical data.",
+    overview: "I guided a data scientist in using Amazon SageMaker to identify which geophysical records, scattered throughout a 20 PB file share, fell outside vendor licensing agreements. During a post-acquisition cutover, I also coordinated the migration of six on-premises servers to Azure with zero downtime.",
     bullets: [
       "Led a SageMaker initiative, directing a hired Data Scientist, that correctly identified unlicensed, out-of-compliance geophysical data within a 20 PB fileshare, avoiding legal exposure from a partnered data vendor by scoping the training data required.",
-      "Migrated 6 on-premises servers, Teams telephony, and legacy services into Azure and AWS with zero downtime during a post-acquisition cutover for a 50-user subsidiary.",
+      "Migrated 6 on-premises servers to Azure and moved Teams telephony and legacy services with zero downtime during a post-acquisition cutover for a 50-user subsidiary.",
       "Reduced infrastructure and licensing cost by 10% by moving Azure VMs into the INEOS parent licensing structure and consolidating 70 endpoints under existing SLB contracts as a 1:1 replacement.",
       "Integrated 20 TB of SharePoint data for 1 site into the INEOS parent tenant with UK-based teams, replicating permissions and reaching 100% Day 1 readiness.",
       "Reduced recurring in-office issues such as Corporate/Guest WiFi tickets by 5 per week through business-facing training documentation and recorded guidance.",
@@ -124,7 +125,7 @@ export const roles = [
     period: "May 2022 – Apr 2025",
     title: "Dedicated Strategic Account Systems Engineer",
     location: "Houston, TX",
-    overview: "As the dedicated systems engineer for the Houston site, I managed endpoint security, identity policies, and infrastructure support.",
+    overview: "I began preparing quarterly compliance reports for CNOOC as a service desk analyst and continued after becoming the company’s dedicated systems engineer. In that role, I standardized endpoint and access policies for the organization. After a file-share migration left thousands of files inaccessible, I used PowerShell to shorten overlong paths and restore access.",
     bullets: [
       "Served as sole dedicated engineer for CNOOC Petroleum USA, supporting 70 endpoints and 50 users across 1 site and integrating with North American support centers in Calgary for SAP operations.",
       "Raised device compliance from 15% to 80% by integrating Microsoft Intune and Defender with Entra ID and managing USB-access exceptions for approved stakeholders.",
@@ -138,7 +139,7 @@ export const roles = [
     period: "Apr 2021 – May 2022",
     title: "Senior Analyst",
     location: "Houston, TX",
-    overview: "I patched hundreds of servers inside a 6-hour SLA requirement and helped reduce average handle time from four hours to two and a half through documentation and analyst training.",
+    overview: "I patched hundreds of servers within a six-hour SLA and resolved issues after deployment. I also helped reduce average handle time from four hours to two and a half through process improvements, documentation, and analyst training.",
     bullets: [
       "Patched over 1,000 servers for hundreds of MSP clients within a 6-hour SLA, monitoring failures and resolving post-deployment issues.",
       "Reduced average handle time from 4 hours to 2.5 hours (~38%) by driving process improvements, knowledge documentation, and analyst training."
@@ -151,7 +152,7 @@ export const roles = [
     period: "Nov 2017 – Jul 2020",
     title: "Signal Support Systems Specialist / Company Communications Representative",
     location: "Fort Polk, LA",
-    overview: "I led communications work in the field and introduced an equipment assignment process that improved accountability. I managed $1.3 million in equipment with zero loss or damage over 2.5 years.",
+    overview: "I led 180 soldiers through radio installation and testing for the Army’s Leader-Follower vehicle program. I also introduced an equipment assignment process and managed $1.3 million in communications equipment with zero loss or damage over 2.5 years.",
     bullets: [
       "Managed $1.3 million in communications equipment with zero loss or damage over a 2.5-year period and introduced an operator-assignment process that improved accountability.",
       "Restored communications maintenance records from noncompliance to the most current status, the top unit among 5 companies.",
