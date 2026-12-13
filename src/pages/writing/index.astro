@@ -5,7 +5,13 @@ import { getArticles, writingDescription } from '../../data/writing';
 
 const articles = await getArticles();
 ---
-<Layout title="Writing" description={writingDescription}>
+<Layout
+  title="Writing on AI Security, Cloud and IT"
+  pageType="CollectionPage"
+  description={writingDescription}
+  keywords={['AI security', 'cloud security', 'governance and compliance', 'systems engineering']}
+  items={articles.filter(({ data }) => !data.draft).map(({ data, href }) => ({ name: data.title, href }))}
+>
   <div class="page-shell">
     <h1 class="page-title">Writing</h1>
     <p class="lead">I write about how teams secure AI and cloud infrastructure, manage risk, and decide what to automate.</p>

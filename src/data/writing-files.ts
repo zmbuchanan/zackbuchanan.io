@@ -12,5 +12,8 @@ export const publishedFiles = readdirSync(directory)
     if (frontmatter.draft !== undefined && typeof frontmatter.draft !== 'boolean') {
       throw new Error(`Use a boolean draft flag in ${name}`);
     }
+    if (frontmatter.cover && !/^\.\/images\/[\w-]+\.(png|jpe?g|webp)$/.test(frontmatter.cover.src)) {
+      throw new Error(`Use a local cover image such as ./images/example.png in ${name}`);
+    }
     return frontmatter.draft === false;
   });

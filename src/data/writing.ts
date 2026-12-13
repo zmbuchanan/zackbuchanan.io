@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import { publishedFiles } from './writing-files';
 
-export const writingDescription = 'Notes on AI security, cloud security, governance and compliance, and systems engineering.';
+export const writingDescription = 'Zack Buchanan writes about securing AI platforms and cloud infrastructure, managing compliance risks and deciding which IT tasks to automate.';
 
 export async function getArticles() {
   if (!import.meta.env.DEV && !publishedFiles.length) return [];

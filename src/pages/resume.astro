@@ -16,14 +16,18 @@ const sections = [
 ];
 ---
 
-<Layout title="Résumé" description="Read Zack Buchanan’s professional résumé, explore his qualifications, or download the public PDF.">
+<Layout
+  title="Systems Engineering Résumé"
+  description="Review Zack Buchanan’s cloud engineering and AI security experience, technical skills and AWS and CompTIA certifications. Download his résumé as a PDF."
+  keywords={['Zack Buchanan résumé', 'cloud engineering', 'AI security', 'AWS certifications', 'CompTIA']}
+>
   <article class="page-shell resume">
     <header class="resume-heading">
       <div>
         <h1 class="page-title">{profile.name}</h1>
         <p class="resume-tagline">{profile.tagline}</p>
       </div>
-      <a class="button download" href="/Zack_Buchanan_Resume.pdf" download>Download PDF</a>
+      <a class="button download" href="/Zack_Buchanan_Resume.pdf" download>Download résumé PDF</a>
     </header>
     <div class="contact-info">
       <span>{profile.location}</span>

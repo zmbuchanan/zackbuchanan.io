@@ -24,6 +24,8 @@ Cite a source with [a descriptive phrase](https://example.org/).
 ```
 
 - Choose AI Security, Cloud Security, Governance & Compliance, or Systems Engineering.
+- Add optional `keywords: [PowerShell, file migration]` for topics specific to the article. The category is included automatically.
+- For an optional article and sharing image, add `cover: { src: "./images/example.png", alt: "Describe what the image shows" }` to the frontmatter. Prefer a relevant landscape image at least 1,200 pixels wide. The template displays it below the byline and includes it in the article’s search and social metadata.
 - Use a quoted YYYY-MM-DD publication date. Add `updated` in the same format after a substantive revision. Dates control display and sorting. Setting `draft: false` publishes on the next deployment, even with a future date.
 - Optional `relatedWork` IDs are `cloud-security`, `universal-plant-services`, `sagemaker`, `file-share`, and `leader-follower`. Each ID links the two pages in both directions.
 - Start headings at `##`. Three or more second-level headings generate the desktop contents list. Use fenced code blocks with a language name for highlighting.

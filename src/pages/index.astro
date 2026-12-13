@@ -1,11 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Home" description="Zack Buchanan is a Houston systems engineer focused on AI security and cloud infrastructure, with experience in AWS control testing and applied AI.">
+<Layout
+  title="Systems Engineer in AI & Cloud Security"
+  description="Zack Buchanan is a Houston systems engineer who tests AI safeguards, validates AWS security controls and automates enterprise infrastructure."
+  keywords={['Zack Buchanan', 'systems engineer', 'AI security', 'cloud security', 'Houston']}
+>
   <div class="site-width hero">
     <div class="hero-intro">
       <div class="portrait">
-        <img src="/zack-buchanan.png" width="400" height="400" alt="Portrait of Zack Buchanan" fetchpriority="high" />
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/zack-buchanan-224.webp 224w, /zack-buchanan-400.webp 400w"
+            sizes="(max-width: 47.999rem) min(31vw, 8.7rem), 14rem"
+          />
+          <img src="/zack-buchanan.png" width="400" height="400" alt="Portrait of Zack Buchanan" fetchpriority="high" />
+        </picture>
       </div>
       <h1>I build and secure cloud and enterprise infrastructure.</h1>
       <p>I’m Zack Buchanan, a systems engineer focused on securing AI platforms and cloud infrastructure. I’ve run authorized red-team tests on an enterprise AI platform, built an application using Amazon Bedrock to automatically validate AWS security controls, and guided an applied AI project that identified geophysical records outside vendor licensing terms.</p>

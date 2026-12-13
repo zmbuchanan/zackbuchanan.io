@@ -13,7 +13,13 @@ const studies = projects.map(project => ({
 }));
 ---
 
-<Layout title="Selected Work" description="Case studies from Zack Buchanan’s work in cloud security, AI safeguards, data licensing, infrastructure automation, and Army communications.">
+<Layout
+  title="Selected Work in AI and Cloud Security"
+  pageType="CollectionPage"
+  description="Explore Zack Buchanan’s case studies on AWS security testing, AI safeguards, data licensing, PowerShell automation and Army communications."
+  keywords={['AWS security testing', 'AI safeguards', 'data licensing', 'PowerShell automation', 'Army communications']}
+  items={projects.map(project => ({ name: project.title, href: `/work/#${project.id}` }))}
+>
   <div class="page-shell">
     <h1 class="page-title">Selected work</h1>
     <SectionIndexLayout heading="Projects" label="Projects on this page" sections={projects}>

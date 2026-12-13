@@ -1,5 +1,7 @@
 ---
 import { render } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+import { profile } from '../../data/resume';
 import Layout from '../../layouts/Layout.astro';
 import SectionIndexLayout from '../../components/SectionIndexLayout.astro';
 import ArticleMeta from '../../components/ArticleMeta.astro';
@@ -21,14 +23,37 @@ const { Content, headings } = await render(article.entry);
 const sections = headings.filter(({ depth }) => depth === 2)
   .map(({ slug, text }) => ({ id: slug, label: text }));
 const related = projects.filter(({ id }) => data.relatedWork.includes(id));
+const { cover } = data;
+const coverWidth = cover && Math.min(1600, cover.src.width);
+const coverWidths = coverWidth
+  ? [400, 800, 1200].filter(width => width < coverWidth).concat(coverWidth)
+  : undefined;
+const preview = cover && await getImage({
+  src: cover.src,
+  width: coverWidth,
+  format: cover.src.format === 'png' ? 'png' : 'jpeg',
+  quality: 88,
+});
+const shareImage = cover && preview && {
+  src: preview.src, alt: cover.alt,
+  width: preview.attributes.width, height: preview.attributes.height,
+};
 ---
-<Layout title={data.title} description={data.description} article={data} animateOnLoad>
+<Layout title={data.title} description={data.description} article={data} cover={shareImage} animateOnLoad>
   <div class="page-shell article-page">
     <SectionIndexLayout writing heading="In this article" label="In this article" sections={sections.length >= 3 ? sections : []}>
       <article>
         <h1 class="page-title" id="article-title" data-scroll-target="article" tabindex="-1">{data.title}</h1>
-        <p class="byline">Zack Buchanan <span>· Systems Engineer · <span>AI &amp; Cloud Security</span></span></p>
+        <p class="byline"><a href="/about/" rel="author" data-page-link>{profile.name}</a> <span>· Systems Engineer · <span>AI &amp; Cloud Security</span></span></p>
         <ArticleMeta article={article} />
+        {cover && (
+          <Image
+            class="cover" src={cover.src} alt={cover.alt} format="webp"
+            width={coverWidth} widths={coverWidths}
+            sizes="(max-width: 60rem) 90vw, min(64vw, 51rem)"
+            loading="eager" fetchpriority="high"
+          />
+        )}
         <div class="prose"><Content /></div>
         {!data.draft && <ArticleShare />}
         {related.length > 0 && (
@@ -78,6 +103,9 @@ const related = projects.filter(({ id }) => data.relatedWork.includes(id));
   article { max-width: 68ch; font-size: clamp(1.0625rem, 1.36vw, 1.15rem); overflow-wrap: anywhere; }
   .page-title { font-size: clamp(2.4rem, 4.2vw, 3.85rem); text-wrap: balance; }
   .byline { font-size: .98rem; font-weight: 650; margin: 1.25rem 0 .55rem; }
+  .byline a { color: var(--navy); text-decoration: underline; text-decoration-color: #8d99a7; text-underline-offset: .2em; }
+  .byline a:hover { text-decoration-color: currentColor; }
+  .cover { display: block; max-width: 100%; height: auto; margin: 2rem auto 0; }
   .byline span, .related span { color: var(--muted); font-weight: 400; }
   .byline span span { white-space: nowrap; }
   .prose, .related { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 2rem; }

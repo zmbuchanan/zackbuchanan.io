@@ -57,25 +57,58 @@ export function checkMarkdown() {
   };
 }
 
+function linkText(node) {
+  if (node.nodeName === '#text') return node.value;
+  if (node.tagName === 'img') return node.attrs.find(attr => attr.name === 'alt')?.value ?? '';
+  return node.childNodes?.map(linkText).join(' ') ?? '';
+}
+
 function checkOutput(dir, site) {
   const files = new Set(readdirSync(dir, { recursive: true }).map(file => '/' + file.replaceAll('\\', '/')));
   const pages = new Map();
   const links = [];
+  const titles = new Set();
+  const descriptions = new Set();
   for (const file of files) {
     if (!file.endsWith('.html')) continue;
     const page = file.replace(/\/index\.html$/, '/');
     const ids = new Set();
+    const canonical = new URL(page, site).href;
+    let schema;
+    let title, description, canonicalLink;
     pages.set(page, ids);
     function visit(node) {
       const attrs = Object.fromEntries((node.attrs ?? []).map(attr => [attr.name, attr.value]));
+      if (node.tagName === 'title' && node.parentNode.tagName === 'head') title = node.childNodes[0]?.value.trim();
+      if (node.tagName === 'meta' && attrs.name === 'description') description = attrs.content?.trim();
+      if (node.tagName === 'link' && attrs.rel === 'canonical') canonicalLink = attrs.href;
       if (attrs.id) {
         if (ids.has(attrs.id)) throw new Error(`Duplicate ID on ${page}: ${attrs.id}`);
         ids.add(attrs.id);
       }
-      if (node.tagName === 'script' && !attrs.src?.startsWith('/_astro/')) {
-        throw new Error(`Unexpected inline or external script on ${page}`);
+      if (node.tagName === 'script') {
+        // Allow only the inert, parseable JSON-LD block alongside the bundled scripts.
+        if (attrs.type === 'application/ld+json' && !('src' in attrs)) {
+          schema = JSON.parse(node.childNodes[0].value);
+          if (schema['@context'] !== 'https://schema.org' || !Array.isArray(schema['@graph'])) {
+            throw new Error(`Invalid Schema.org data on ${page}`);
+          }
+        } else if (!attrs.src?.startsWith('/_astro/')) {
+          throw new Error(`Unexpected inline or external script on ${page}`);
+        }
       }
-      for (const target of [attrs.href, attrs.src]) {
+      if (node.tagName === 'a') {
+        const label = linkText(node).trim().replace(/\s+/g, ' ');
+        if (!attrs.href?.trim() || !label || /^(click here|here|read more|learn more|this link)$/i.test(label)) {
+          throw new Error(`Use descriptive link text and a destination on ${page} (${attrs.href ?? 'missing URL'})`);
+        }
+      }
+      if (node.tagName === 'img' && (!attrs.alt?.trim() || !attrs.width || !attrs.height)) {
+        throw new Error(`Image needs alt text and dimensions on ${page}: ${attrs.src}`);
+      }
+      const sources = attrs.srcset?.split(',').map(src => src.trim().split(/\s+/)[0]) ?? [];
+      const preview = attrs.property === 'og:image' ? attrs.content : undefined;
+      for (const target of [attrs.href, attrs.src, preview, ...sources]) {
         if (!target) continue;
         const url = new URL(target, new URL(page, site));
         if (url.origin === site.origin) links.push({ page, url });
@@ -83,6 +116,16 @@ function checkOutput(dir, site) {
       node.childNodes?.forEach(visit);
     }
     visit(parse(readFileSync(new URL(file.slice(1), dir), 'utf8')));
+    if (page === '/404.html') continue;
+    if (!title || !description || titles.has(title) || descriptions.has(description)) {
+      throw new Error(`Provide a unique title and description for ${page}`);
+    }
+    titles.add(title);
+    descriptions.add(description);
+    const pageData = schema?.['@graph'].find(entity => entity['@id'] === canonical + '#webpage');
+    if (canonicalLink !== canonical || pageData?.url !== canonical || pageData.name !== title || pageData.description !== description) {
+      throw new Error(`Check canonical URL and Schema.org page metadata for ${page}`);
+    }
   }
   for (const { page, url } of links) {
     const path = decodeURIComponent(url.pathname);

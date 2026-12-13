@@ -13,9 +13,14 @@ const writing = defineCollection({
     pattern: import.meta.env.DEV ? '*.md' : publishedFiles,
     generateId: ({ entry }) => entry.slice(0, -3),
   }),
-  schema: z.strictObject({
+  schema: ({ image }) => z.strictObject({
     title: z.string().trim().min(1),
     description: z.string().trim().min(1),
+    keywords: z.array(z.string().trim().min(1)).default([]),
+    cover: z.strictObject({
+      src: image(),
+      alt: z.string().trim().min(1),
+    }).optional(),
     category: z.enum(['AI Security', 'Cloud Security', 'Governance & Compliance', 'Systems Engineering']),
     published: date,
     updated: date.optional(),

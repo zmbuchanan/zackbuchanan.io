@@ -1,17 +1,16 @@
 ---
 import { readFileSync } from 'node:fs';
+import type { ComponentProps } from 'astro/types';
+import PageMetadata from '../components/PageMetadata.astro';
 import '../styles/global.css';
 import { profile } from '../data/resume';
 import headerNavigation from '../scripts/header-navigation.js?url';
 
-interface Props {
-  title: string;
-  description: string;
+type Props = ComponentProps<typeof PageMetadata> & {
   animateOnLoad?: boolean;
-  article?: { published: string; updated?: string };
-}
+};
 
-const { title, description, animateOnLoad, article } = Astro.props;
+const { animateOnLoad, ...metadata } = Astro.props;
 const monogramUrl = '/favicon.svg?v=3';
 // Embed the same artwork at build time so the header never waits on an image request.
 const monogram = readFileSync('public/favicon.svg', 'utf8');
@@ -24,8 +23,6 @@ const links = [
   { href: '/contact/', label: 'Contact' },
 ];
 const currentPath = '/' + Astro.url.pathname.split('/')[1];
-const pageTitle = title === 'Home' ? 'Zack Buchanan | Systems Engineer' : `${title} | Zack Buchanan`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="en" data-animate-on-load={animateOnLoad ? '' : undefined}>
@@ -33,19 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f8f6f1" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
-    {currentPath === '/404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="alternate" type="application/rss+xml" title="Writing by Zack Buchanan" href="/rss.xml" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:type" content={article ? 'article' : 'website'} />
-    <meta property="og:image" content={new URL('/zack-buchanan.png', Astro.site)} />
-    <meta property="og:image:alt" content="Zack Buchanan" />
-    <meta name="twitter:card" content="summary" />
-    {article && <meta property="article:published_time" content={article.published} />}
-    {article?.updated && <meta property="article:modified_time" content={article.updated} />}
+    <PageMetadata {...metadata} />
     <link rel="icon" type="image/svg+xml" sizes="any" href={monogramUrl} />
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-serif-text-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -75,7 +60,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <div class="site-width footer-inner">
         <span>Houston, Texas</span>
         <span class="footer-copyright">© 2026 {profile.name}</span>
-        <div><a href={'mailto:' + profile.email}>Email</a><a href={profile.linkedin}>LinkedIn</a></div>
+        <div>
+          <a href={'mailto:' + profile.email} aria-label={`Email ${profile.name}`}>Email</a>
+          <a href={profile.linkedin} rel="me" aria-label={`LinkedIn profile for ${profile.name}`}>LinkedIn</a>
+        </div>
       </div>
     </footer>
     <script>
