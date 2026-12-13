@@ -11,8 +11,9 @@ const projects = [
     discipline: "Containers Team",
     title: "Testing Cloud Security Controls at AWS",
     paragraphs: [
-      "During my Cloud Support Engineer internship, I designed and deployed an AI-powered security testing application across four Amazon EKS clusters and one Amazon ECS cluster. It automated a previously manual review process, from recommending controls to checking whether they worked.",
-      "The platform remediated five deliberately seeded vulnerabilities in the test environment. After it applied the controls, it blocked every repeat attempt in those tests. The system also stayed available throughout a live demonstration for 30 interns, engineers, and operations managers.",
+      "For my capstone project as a Cloud Support Engineer intern at AWS, I built a platform to automate a manual security review. The challenge was to verify that each recommended control would stop the attack that prompted it.",
+      "In a controlled environment, the platform ran red-team tests by simulating attacks against a sample cloud application with five deliberately seeded vulnerabilities. It used Amazon Bedrock to help recommend security controls, applied them, and ran the same tests again.",
+      "The platform remediated all five vulnerabilities and blocked every repeat attack in follow-up testing. I deployed it across four Amazon EKS clusters and one Amazon ECS cluster. It stayed available throughout a live demonstration for 30 interns, engineers, and operations managers.",
     ],
   },
   {

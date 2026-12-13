@@ -134,12 +134,16 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
   .mobile-menu nav { position: absolute; top: calc(100% - .1rem); right: 0; width: min(16rem, 100%); padding: .45rem; background: var(--paper); border: 1px solid var(--rule); border-radius: .35rem; box-shadow: 0 .6rem 1.2rem #233a5815; }
   .mobile-menu nav a { display: block; padding: .75rem 1rem; }
   .hero { padding-block: clamp(.75rem, 12svh - 4.25rem, 2.5rem); }
-  .hero-intro { display: flow-root; }
-  .hero-intro h1 { max-width: 19ch; font-size: clamp(2.35rem, min(12vw, 5.4svh), 4rem); }
-  .hero-intro > p { clear: both; margin-top: clamp(.75rem, 2svh, 1.25rem); font-size: clamp(1rem, 2.2svh, 1.08rem); line-height: 1.55; }
+  .hero-intro {
+    grid-template-columns: minmax(0, 1fr) min(31vw, clamp(5.25rem, 22svh - 4rem, 8.7rem));
+    column-gap: clamp(.65rem, 3vw, 1rem);
+  }
+  .hero-intro h1 { align-self: center; max-width: 19ch; font-size: clamp(2.35rem, min(12vw, 5.4svh), 4rem); }
+  .hero-intro > p, .hero-actions { grid-column: 1 / -1; }
+  .hero-intro > p { margin-top: clamp(.75rem, 2svh, 1.25rem); font-size: clamp(1rem, 2.2svh, 1.08rem); line-height: 1.55; }
   .hero-actions { margin-top: clamp(1rem, 2.5svh, 1.5rem); gap: .65rem; }
   .hero-actions .button { padding-inline: 1rem; }
-  .portrait { float: right; width: clamp(5.25rem, 22svh - 4rem, 8.7rem); margin: 0 0 .3rem 1rem; padding: .29rem; }
+  .portrait { grid-row: 1; padding: .29rem; }
   .footer-inner { min-height: 3.5rem; }
   .footer-inner a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   [id] { scroll-margin-top: 1rem; }
