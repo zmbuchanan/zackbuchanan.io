@@ -34,6 +34,11 @@
   .hamburger i { transition: transform 180ms ease-in-out, opacity 140ms ease; }
   .button, .mobile-menu summary { transition: background-color 150ms ease, border-color 150ms ease; }
 
+  :root[data-home-entrance="waiting"] .hero-intro { visibility: hidden; }
+  :root[data-home-entrance="playing"] .hero-intro {
+    animation: hero-enter 300ms cubic-bezier(.25, 0, .15, 1) backwards;
+  }
+
   /* Animate the viewport instead of capturing a full-height main on long pages. */
   :root[data-header-transition="native"] .masthead { view-transition-name: masthead; }
   :root[data-header-transition="native"] .site-footer { view-transition-name: footer; background: var(--paper); }
@@ -48,6 +53,10 @@
     animation: var(--header-page-motion);
     mix-blend-mode: normal;
   }
+}
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes header-page-enter {
   from { opacity: .96; transform: translateY(24px); }

@@ -2,6 +2,7 @@
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const storageKey = "portfolio-header-destination";
   const root = document.documentElement;
+  const navigationType = performance.getEntriesByType("navigation")[0]?.type;
   const clearTransition = () => delete root.dataset.headerTransition;
 
   // Read the one-time destination before the browser paints the new page.
@@ -9,12 +10,37 @@
     const storedDestination = sessionStorage.getItem(storageKey);
     sessionStorage.removeItem(storageKey);
     const pending = JSON.parse(storedDestination);
-    const navigationType = performance.getEntriesByType("navigation")[0]?.type;
     if (motion.matches && navigationType === "navigate" && pending?.url === location.href && pending.expires > Date.now()) {
       root.dataset.headerTransition = "fallback";
     }
   } catch {
     // Normal links still work if browser storage is unavailable.
+  }
+
+  // Only a fresh, direct visit gets the hero entrance. Mark it before first paint.
+  if (location.pathname === "/" && navigationType === "navigate" && !document.referrer &&
+      !location.hash && !root.dataset.headerTransition && motion.matches) {
+    root.dataset.homeEntrance = "waiting";
+    const reveal = () => delete root.dataset.homeEntrance;
+    // Slow or broken assets should never hold the introduction off screen.
+    const timeout = setTimeout(reveal, 800);
+    window.addEventListener("pagehide", reveal, { once: true });
+    motion.addEventListener("change", reveal, { once: true });
+    document.addEventListener("DOMContentLoaded", async () => {
+      const hero = document.querySelector(".hero-intro");
+      const portrait = hero?.querySelector(".portrait img");
+      if (!portrait?.decode) return reveal();
+      try {
+        await Promise.all([portrait.decode(), document.fonts.ready]);
+        if (root.dataset.homeEntrance !== "waiting") return;
+        root.dataset.homeEntrance = "playing";
+        hero.addEventListener("animationend", reveal, { once: true });
+      } catch {
+        reveal();
+      } finally {
+        clearTimeout(timeout);
+      }
+    }, { once: true });
   }
 
   document.addEventListener("click", event => {
