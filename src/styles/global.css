@@ -34,15 +34,17 @@
   .hamburger i { transition: transform 180ms ease-in-out, opacity 140ms ease; }
   .button, .mobile-menu summary { transition: background-color 150ms ease, border-color 150ms ease; }
 
-  /* Keep the logo visible when the visitor is already looking at the header. */
-  :root[data-home-return] { --header-start-opacity: .72; }
-  :root[data-home-entrance="waiting"] .masthead { opacity: var(--header-start-opacity, 0); }
-  :root[data-home-entrance="playing"] .masthead {
-    animation: masthead-enter 300ms cubic-bezier(.25, 0, .15, 1) backwards;
+  /* Keep the header and footer visible when returning from another page. */
+  :root[data-home-return] { --home-fade-start: .72; }
+  :root[data-home-entrance="waiting"] :is(.masthead, .site-footer) {
+    opacity: var(--home-fade-start, 0);
   }
   :root[data-home-entrance="waiting"] .hero-intro { visibility: hidden; }
+  :root[data-home-entrance="playing"] :is(.masthead, .site-footer, .hero-intro) {
+    animation: home-fade 300ms cubic-bezier(.25, 0, .15, 1) backwards;
+  }
   :root[data-home-entrance="playing"] .hero-intro {
-    animation: hero-enter 300ms cubic-bezier(.25, 0, .15, 1) backwards;
+    animation-name: hero-enter;
   }
 
   /* Animate the viewport instead of capturing a full-height main on long pages. */
@@ -60,8 +62,8 @@
     mix-blend-mode: normal;
   }
 }
-@keyframes masthead-enter {
-  from { opacity: var(--header-start-opacity, 0); }
+@keyframes home-fade {
+  from { opacity: var(--home-fade-start, 0); }
   to { opacity: 1; }
 }
 @keyframes hero-enter {
