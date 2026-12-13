@@ -28,13 +28,9 @@
   const showHomeEntrance = navigationType === "reload" ||
     (navigationType === "navigate" && (!document.referrer || fromSite));
   if (location.pathname === "/" && !location.hash && motion.matches && showHomeEntrance) {
-    if (fromSite || root.dataset.headerTransition) root.dataset.homeReturn = "";
     clearTransition();
     root.dataset.homeEntrance = "waiting";
-    const reveal = () => {
-      delete root.dataset.homeEntrance;
-      delete root.dataset.homeReturn;
-    };
+    const reveal = () => delete root.dataset.homeEntrance;
     // Slow or broken assets should never hold the introduction off screen.
     const timeout = setTimeout(reveal, 800);
     window.addEventListener("pagehide", reveal, { once: true });

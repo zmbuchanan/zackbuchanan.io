@@ -34,10 +34,8 @@
   .hamburger i { transition: transform 180ms ease-in-out, opacity 140ms ease; }
   .button, .mobile-menu summary { transition: background-color 150ms ease, border-color 150ms ease; }
 
-  /* Keep the header and footer visible when returning from another page. */
-  :root[data-home-return] { --home-fade-start: .72; }
   :root[data-home-entrance="waiting"] :is(.masthead, .site-footer) {
-    opacity: var(--home-fade-start, 0);
+    opacity: 0;
   }
   :root[data-home-entrance="waiting"] .hero-intro { visibility: hidden; }
   :root[data-home-entrance="playing"] :is(.masthead, .site-footer, .hero-intro) {
@@ -63,7 +61,7 @@
   }
 }
 @keyframes home-fade {
-  from { opacity: var(--home-fade-start, 0); }
+  from { opacity: 0; }
   to { opacity: 1; }
 }
 @keyframes hero-enter {
