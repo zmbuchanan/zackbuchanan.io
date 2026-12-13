@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/resume';
+import headerNavigation from '../scripts/header-navigation.js?url';
 
 interface Props {
   title: string;
@@ -32,6 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" sizes="any" href={monogramUrl} />
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-serif-text-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline src={headerNavigation}></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

@@ -21,15 +21,37 @@
   --muted: #4e5660;
   --rule: #d3d2ca;
   --display: "DM Serif Text", Georgia, serif;
+  --header-page-motion: header-page-enter 300ms cubic-bezier(.25, 0, .15, 1);
   font-family: "DM Sans", "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
 }
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
   html { scroll-behavior: smooth; }
   .hamburger i { transition: transform 180ms ease-in-out, opacity 140ms ease; }
   .button, .mobile-menu summary { transition: background-color 150ms ease, border-color 150ms ease; }
+
+  /* Keep the regular page shell still and animate only the incoming main content. */
+  ::view-transition-old(root),
+  ::view-transition-old(page-content) { display: none; }
+  ::view-transition-new(root),
+  ::view-transition-group(root),
+  ::view-transition-group(page-content) { animation: none; }
+
+  /* Keep this rule parseable without support for view-transition pseudo-elements. */
+  :root[data-header-transition="fallback"] #main { animation: var(--header-page-motion) backwards; }
+  :root[data-header-transition="native"]::view-transition-new(page-content) {
+    animation: var(--header-page-motion);
+    mix-blend-mode: normal;
+  }
+  :root[data-header-transition="native"] #main { view-transition-name: page-content; }
+}
+@keyframes header-page-enter {
+  from { opacity: .96; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 body {
   margin: 0;
