@@ -17,7 +17,12 @@ const home = Astro.site!;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(path, home).href;
 const indexable = path !== '/404/' && !article?.draft;
-const pageTitle = path === '/' ? `${profile.name} | ${title}` : `${title} | ${profile.name}`;
+const customTitles: Record<string, string> = {
+  '/': `${profile.name} | ${title}`,
+  '/about/': `${title} | ${profile.name}, Systems Engineer`,
+  '/contact/': `${title} ${profile.name} | AI & Cloud Security`,
+};
+const pageTitle = customTitles[path] ?? `${title} | ${profile.name}`;
 const keywords = article
   ? [...new Set([article.category, ...article.keywords])]
   : Astro.props.keywords;
