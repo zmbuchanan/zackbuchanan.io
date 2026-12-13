@@ -1,4 +1,5 @@
 ---
+import { readFileSync } from 'node:fs';
 import '../styles/global.css';
 import { profile } from '../data/resume';
 import headerNavigation from '../scripts/header-navigation.js?url';
@@ -11,6 +12,8 @@ interface Props {
 
 const { title, description, animateOnLoad } = Astro.props;
 const monogramUrl = '/favicon.svg?v=3';
+// Embed the same artwork at build time so the header never waits on an image request.
+const monogram = readFileSync('public/favicon.svg', 'utf8');
 const links = [
   { href: '/about/', label: 'About Me' },
   { href: '/work/', label: 'Selected Work' },
@@ -41,7 +44,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <header class="masthead">
       <div class="site-width masthead-inner">
         <a href="/" class="wordmark" aria-label="Zack Buchanan, home">
-          <img class="monogram" src={monogramUrl} width="34" height="34" alt="" />
+          <span class="monogram" aria-hidden="true" set:html={monogram} />
           <span>Zack Buchanan</span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
