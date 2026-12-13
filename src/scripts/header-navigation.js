@@ -5,6 +5,12 @@
   const navigationType = performance.getEntriesByType("navigation")[0]?.type;
   const clearTransition = () => delete root.dataset.headerTransition;
 
+  // Missing URLs can arrive without a header click. Use the same entrance on load.
+  if (motion.matches && root.hasAttribute("data-animate-on-load") &&
+      (navigationType === "navigate" || navigationType === "reload")) {
+    root.dataset.headerTransition = "fallback";
+  }
+
   // Read the one-time destination before the browser paints the new page.
   try {
     const storedDestination = sessionStorage.getItem(storageKey);
@@ -17,9 +23,11 @@
     // Normal links still work if browser storage is unavailable.
   }
 
-  // Only a fresh, direct visit gets the hero entrance. Mark it before first paint.
-  if (location.pathname === "/" && navigationType === "navigate" && !document.referrer &&
-      !location.hash && !root.dataset.headerTransition && motion.matches) {
+  // Direct visits, refreshes and links home share one entrance, including the wordmark.
+  const showHomeEntrance = navigationType === "reload" ||
+    (navigationType === "navigate" && (!document.referrer || document.referrer.startsWith(location.origin + "/")));
+  if (location.pathname === "/" && !location.hash && motion.matches && showHomeEntrance) {
+    clearTransition();
     root.dataset.homeEntrance = "waiting";
     const reveal = () => delete root.dataset.homeEntrance;
     // Slow or broken assets should never hold the introduction off screen.
