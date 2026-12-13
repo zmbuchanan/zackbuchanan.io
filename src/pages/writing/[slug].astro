@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import SectionIndexLayout from '../../components/SectionIndexLayout.astro';
 import ArticleMeta from '../../components/ArticleMeta.astro';
+import ArticleShare from '../../components/ArticleShare.astro';
 import { getArticles, type Article } from '../../data/writing';
 import { projects } from '../../data/projects';
 
@@ -29,6 +30,7 @@ const related = projects.filter(({ id }) => data.relatedWork.includes(id));
         <p class="byline">Zack Buchanan <span>· Systems Engineer · <span>AI &amp; Cloud Security</span></span></p>
         <ArticleMeta article={article} />
         <div class="prose"><Content /></div>
+        {!data.draft && <ArticleShare />}
         {related.length > 0 && (
           <section class="related">
             <h2 class="section-title">Related work</h2>
