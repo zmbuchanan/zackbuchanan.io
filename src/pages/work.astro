@@ -3,64 +3,14 @@ import Layout from "../layouts/Layout.astro";
 import ResumeRoleLink from "../components/ResumeRoleLink.astro";
 import SectionIndexLayout from "../components/SectionIndexLayout.astro";
 
-const projects = [
-  {
-    id: "cloud-security",
-    label: "AWS Cloud Security",
-    company: "Amazon Web Services",
-    discipline: "Containers Team",
-    title: "Testing Cloud Security Controls at AWS",
-    paragraphs: [
-      "For my capstone project as a Cloud Support Engineer intern at AWS, I built a platform to automate a manual security review. The challenge was to verify that each recommended control would stop the attack that prompted it.",
-      "In a controlled environment, the platform ran red-team tests by simulating attacks against a sample cloud application with five deliberately seeded vulnerabilities. It used Amazon Bedrock to help recommend security controls, applied them, and ran the same tests again.",
-      "The platform remediated all five vulnerabilities and blocked every repeat attack in follow-up testing. I deployed it across four Amazon EKS clusters and one Amazon ECS cluster. It stayed available throughout a live demonstration for 30 interns, engineers, and operations managers.",
-    ],
-  },
-  {
-    id: "universal-plant-services",
-    label: "Universal Plant Services AI Security",
-    company: "Universal Plant Services",
-    discipline: "AI Security",
-    title: "Testing AI Safeguards at Universal Plant Services",
-    paragraphs: [
-      "While supporting Universal Plant Services through DYOPATH, I ran authorized security tests on an enterprise AI platform with seven integrated agents. I evaluated how the platform responded to attempts to bypass its safeguards and documented when it required human approval.",
-      "I shared my findings with the VP of Application Development. The findings informed updates to the platform’s safeguards and helped clarify which actions should require a person’s approval.",
-    ],
-  },
-  {
-    id: "sagemaker",
-    label: "SageMaker and Data Licensing",
-    company: "INEOS Energy Petroleum USA",
-    discipline: "Systems Engineering",
-    title: "Finding Unlicensed Geophysical Data with SageMaker",
-    paragraphs: [
-      "Our team needed to identify geophysical data that fell outside vendor licensing agreements. The records were scattered throughout a 20 PB file share. As the systems engineer leading the initiative, I helped define which training data the project needed and guided our data scientist’s work with Amazon SageMaker.",
-      "The initiative identified unlicensed geophysical records within the share. Knowing which records were affected helped the business focus its licensing review and reduce the risk of using data outside its vendor agreements.",
-    ],
-  },
-  {
-    id: "file-share",
-    label: "PowerShell File Access",
-    company: "CNOOC Petroleum USA",
-    discipline: "PowerShell Automation",
-    title: "Restoring Access to Files After a Migration",
-    paragraphs: [
-      "After a file-share migration, users could no longer open some of their data. The combined folder and file names made the full paths too long. Thousands of files were affected across a 20 PB share.",
-      "I wrote a PowerShell script to search the share for paths over the limit and automatically shorten the affected filenames. As soon as their paths fell within the limit, users could reopen the files and continue their work.",
-    ],
-  },
-  {
-    id: "leader-follower",
-    label: "Army Communications",
-    company: "United States Army",
-    discipline: "Communications Leadership",
-    title: "Bringing Radio Communications to the Leader-Follower Fleet",
-    paragraphs: [
-      "Our unit was the first in the Army to test the Leader-Follower program’s autonomous trucks. When the trucks arrived, they had no communications equipment. As the company communications representative, I led a team of 180 soldiers to install and test the radios.",
-      "Every truck in the test group was ready to operate with its new radios, and our unit began driving them regularly in convoys of up to 60 vehicles.",
-    ],
-  },
-];
+import { projects } from "../data/projects";
+import { getArticles } from "../data/writing";
+
+const articles = await getArticles();
+const studies = projects.map(project => ({
+  ...project,
+  related: articles.filter(({ data }) => data.relatedWork.includes(project.id)),
+}));
 ---
 
 <Layout title="Selected Work" description="Case studies from Zack Buchanan’s work in cloud security, AI safeguards, data licensing, infrastructure automation, and Army communications.">
@@ -68,7 +18,7 @@ const projects = [
     <h1 class="page-title">Selected work</h1>
     <SectionIndexLayout heading="Projects" label="Projects on this page" sections={projects}>
       <div class="studies">
-        {projects.map((project) => (
+        {studies.map((project) => (
           <article id={project.id} data-scroll-target="project" tabindex="-1" aria-labelledby={`${project.id}-title`}>
             <p class="eyebrow">
               <ResumeRoleLink class="text-link" roleId={project.id} aria-label={`${project.company}, view role on résumé`}>{project.company}</ResumeRoleLink>
@@ -76,6 +26,14 @@ const projects = [
             </p>
             <h2 class="section-title" id={`${project.id}-title`}>{project.title}</h2>
             {project.paragraphs.map((paragraph) => <p class="study-copy">{paragraph}</p>)}
+            {project.related.length > 0 && (
+              <div class="related">
+                <h3 class="eyebrow">Related writing</h3>
+                {project.related.map(article => (
+                  <a class="text-link" href={article.href} data-article-link>{article.data.title}</a>
+                ))}
+              </div>
+            )}
           </article>
         ))}
       </div>
@@ -89,6 +47,7 @@ const projects = [
   .studies .section-title { margin: .65rem 0 1rem; max-width: 32ch; }
   .study-copy { line-height: 1.7; max-width: 68ch; }
   .study-copy + .study-copy { margin-top: .8rem; }
+  .related { margin-top: 1.25rem; display: grid; gap: .4rem; justify-items: start; }
   @media (max-width: 47.999rem) {
     .studies article { scroll-margin-top: 1rem; }
   }

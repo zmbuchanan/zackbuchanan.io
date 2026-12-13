@@ -6,7 +6,8 @@
   const clearTransition = () => delete root.dataset.headerTransition;
 
   // Missing URLs can arrive without a header click. Use the same entrance on load.
-  if (motion.matches && root.hasAttribute("data-animate-on-load") &&
+  if (motion.matches && root.hasAttribute("data-animate-on-load") && !location.hash &&
+      !new URLSearchParams(location.search).has("article") &&
       (navigationType === "navigate" || navigationType === "reload")) {
     root.dataset.headerTransition = "fallback";
   }
@@ -55,7 +56,7 @@
   document.addEventListener("click", event => {
     if (!motion.matches || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target instanceof Element && event.target.closest(".masthead a[href]");
+    const link = event.target instanceof Element && event.target.closest(".masthead a[href], a[data-page-link]");
     if (!link || link.origin !== location.origin || link.pathname === location.pathname ||
         link.hash || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
 

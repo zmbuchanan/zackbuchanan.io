@@ -1,0 +1,17 @@
+---
+import type { Article } from '../data/writing';
+interface Props { article: Article; }
+const { data, minutes } = Astro.props.article;
+const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<p class="metadata">
+  {data.draft && <strong>Draft</strong>}
+  <span class="eyebrow">{data.category}</span>
+  <time datetime={data.published}>{date.format(new Date(data.published))}</time>
+  {data.updated && <span>Updated <time datetime={data.updated}>{date.format(new Date(data.updated))}</time></span>}
+  <span>{minutes} min read</span>
+</p>
+
+<style>
+  .metadata { display: flex; gap: .35rem 1.25rem; flex-wrap: wrap; color: var(--muted); font-size: .9rem; align-items: baseline; }
+</style>

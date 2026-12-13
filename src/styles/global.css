@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Markdown uses the article styles. Never generate utility CSS from draft text. */
+@source not "../content/writing";
 
 @font-face {
   font-family: "DM Sans";
@@ -88,10 +90,10 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .skip-link:focus { transform: none; }
 .masthead { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top, 0px); }
 .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; position: relative; }
-.wordmark { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.15rem; font-weight: 650; letter-spacing: -.04em; color: var(--navy); }
+.wordmark { display: inline-flex; flex: none; align-items: center; gap: .7rem; font-size: 1.15rem; font-weight: 650; letter-spacing: -.04em; color: var(--navy); }
 .monogram { width: 2.1rem; height: 2.1rem; flex: none; }
 .monogram svg { width: 100%; height: 100%; }
-.desktop-nav { display: flex; align-items: center; gap: clamp(1.05rem, 2.6vw, 2.2rem); }
+.desktop-nav { display: flex; width: max-content; flex: none; white-space: nowrap; align-items: center; gap: clamp(1.05rem, 2.6vw, 2.2rem); }
 .desktop-nav a, .mobile-menu nav a { font-size: .96rem; font-weight: 550; }
 .desktop-nav a { padding-block: .6rem; }
 .desktop-nav a:hover, .desktop-nav [aria-current="page"], .mobile-menu [aria-current="page"], .site-footer a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: .4em; }
@@ -118,21 +120,32 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .eyebrow { color: var(--navy); font-weight: 650; font-size: .89rem; }
 .text-link { color: var(--navy); font-weight: 550; text-decoration: underline; text-underline-offset: .23em; }
 [id] { scroll-margin-top: 6.3rem; }
-@media (max-width: 47.999rem) {
+@media (width < 52rem) {
   .masthead { position: relative; }
-  .masthead-inner { min-height: 4.15rem; }
+  .masthead-inner { min-height: 4.15rem; container-type: inline-size; }
   .desktop-nav { display: none; }
   .mobile-menu { display: block; }
-  .mobile-menu summary { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; color: var(--navy); cursor: pointer; border: 1px solid #b7bdc0; border-radius: .3rem; list-style: none; }
-  .mobile-menu summary::-webkit-details-marker { display: none; }
-  .mobile-menu[open] summary { background: #e9e9e4; border-color: var(--navy); }
-  .hamburger { display: grid; gap: 4px; }
-  .hamburger i { width: 1.12rem; height: 2px; background: currentColor; }
-  .mobile-menu[open] .hamburger i:first-child { transform: translateY(6px) rotate(45deg); }
-  .mobile-menu[open] .hamburger i:nth-child(2) { opacity: 0; transform: scaleX(.3); }
-  .mobile-menu[open] .hamburger i:last-child { transform: translateY(-6px) rotate(-45deg); }
-  .mobile-menu nav { position: absolute; top: calc(100% - .1rem); right: 0; width: min(16rem, 100%); padding: .45rem; background: var(--paper); border: 1px solid var(--rule); border-radius: .35rem; box-shadow: 0 .6rem 1.2rem #233a5815; }
-  .mobile-menu nav a { display: block; padding: .75rem 1rem; }
+  [id] { scroll-margin-top: 1rem; }
+}
+@container (width < 14.75rem) {
+  .wordmark > span:last-child { display: none; }
+}
+@media (min-width: 52rem) {
+  /* Keep the intrinsic width measurable even while the dropdown is showing. */
+  [data-compact] .desktop-nav { position: absolute; right: 0; visibility: hidden; }
+  [data-compact] .mobile-menu { display: block; }
+}
+.mobile-menu summary { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; color: var(--navy); cursor: pointer; border: 1px solid #b7bdc0; border-radius: .3rem; list-style: none; }
+.mobile-menu summary::-webkit-details-marker { display: none; }
+.mobile-menu[open] summary { background: #e9e9e4; border-color: var(--navy); }
+.hamburger { display: grid; gap: 4px; }
+.hamburger i { width: 1.12rem; height: 2px; background: currentColor; }
+.mobile-menu[open] .hamburger i:first-child { transform: translateY(6px) rotate(45deg); }
+.mobile-menu[open] .hamburger i:nth-child(2) { opacity: 0; transform: scaleX(.3); }
+.mobile-menu[open] .hamburger i:last-child { transform: translateY(-6px) rotate(-45deg); }
+.mobile-menu nav { position: absolute; top: calc(100% - .1rem); right: 0; width: min(16rem, 100%); max-height: 75dvh; overflow: auto; padding: .45rem; background: var(--paper); border: 1px solid var(--rule); border-radius: .35rem; box-shadow: 0 .6rem 1.2rem #233a5815; }
+.mobile-menu nav a { display: block; padding: .75rem 1rem; }
+@media (max-width: 47.999rem) {
   .hero { padding-block: clamp(.75rem, 12svh - 4.25rem, 2.5rem); }
   .hero-intro {
     grid-template-columns: minmax(0, 1fr) min(31vw, clamp(5.25rem, 22svh - 4rem, 8.7rem));
@@ -146,7 +159,6 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
   .portrait { grid-row: 1; padding: .29rem; }
   .footer-inner { min-height: 3.5rem; }
   .footer-inner a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-  [id] { scroll-margin-top: 1rem; }
 }
 @media (max-width: 30rem) {
   .footer-inner { grid-template-columns: 1fr auto; padding-bottom: .4rem; }

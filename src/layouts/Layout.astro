@@ -8,9 +8,10 @@ interface Props {
   title: string;
   description: string;
   animateOnLoad?: boolean;
+  article?: { published: string; updated?: string };
 }
 
-const { title, description, animateOnLoad } = Astro.props;
+const { title, description, animateOnLoad, article } = Astro.props;
 const monogramUrl = '/favicon.svg?v=3';
 // Embed the same artwork at build time so the header never waits on an image request.
 const monogram = readFileSync('public/favicon.svg', 'utf8');
@@ -18,10 +19,11 @@ const links = [
   { href: '/about/', label: 'About Me' },
   { href: '/work/', label: 'Selected Work' },
   { href: '/experience/', label: 'Experience' },
+  { href: '/writing/', label: 'Writing' },
   { href: '/resume/', label: 'Résumé' },
   { href: '/contact/', label: 'Contact' },
 ];
-const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const currentPath = '/' + Astro.url.pathname.split('/')[1];
 const pageTitle = title === 'Home' ? 'Zack Buchanan | Systems Engineer' : `${title} | Zack Buchanan`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -33,7 +35,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="theme-color" content="#f8f6f1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {currentPath === '/404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="application/rss+xml" title="Writing by Zack Buchanan" href="/rss.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:image" content={new URL('/zack-buchanan.png', Astro.site)} />
+    <meta property="og:image:alt" content="Zack Buchanan" />
+    <meta name="twitter:card" content="summary" />
+    {article && <meta property="article:published_time" content={article.published} />}
+    {article?.updated && <meta property="article:modified_time" content={article.updated} />}
     <link rel="icon" type="image/svg+xml" sizes="any" href={monogramUrl} />
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-serif-text-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -80,7 +92,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         document.addEventListener('click', (event) => {
           if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
         });
-        window.matchMedia('(min-width: 48rem)').addEventListener('change', () => { menu.open = false; });
+        // A wider substitute font or text-only zoom can run out of room before 52rem.
+        const row = menu.parentElement!;
+        const brand = row.querySelector<HTMLElement>('.wordmark')!;
+        const links = row.querySelector<HTMLElement>('.desktop-nav')!;
+        const observer = new ResizeObserver(() => {
+          const gap = parseFloat(getComputedStyle(row).columnGap);
+          const required = brand.offsetWidth + gap + links.offsetWidth;
+          row.toggleAttribute('data-compact', required > row.clientWidth);
+          if (!menu.offsetWidth) menu.open = false;
+        });
+        for (const element of [row, brand, links]) observer.observe(element);
       }
     </script>
   </body>
