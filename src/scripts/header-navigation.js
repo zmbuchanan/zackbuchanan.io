@@ -35,13 +35,28 @@
   window.addEventListener("pagereveal", event => {
     const transition = event.viewTransition;
     if (!transition) return;
-    if (root.dataset.headerTransition !== "fallback" || root.hasAttribute("data-use-header-transition-fallback")) {
+    if (root.dataset.headerTransition !== "fallback") {
       transition.ready.catch(() => {});
       transition.skipTransition();
       return;
     }
     root.dataset.headerTransition = "native";
-    transition.ready.catch(() => {
+    transition.ready.then(() => {
+      // Firefox can spend most of the slide preparing the first frame.
+      // Hold it for a paint, even on displays with very short frame intervals.
+      const entrance = document.getAnimations().find(animation => animation.animationName === "header-page-enter");
+      if (!entrance) return;
+      entrance.pause();
+      const ready = performance.now();
+      function playAfterPaint() {
+        if (performance.now() - ready < 16) {
+          requestAnimationFrame(playAfterPaint);
+          return;
+        }
+        if (entrance.playState === "paused") entrance.play();
+      }
+      requestAnimationFrame(() => requestAnimationFrame(playAfterPaint));
+    }, () => {
       if (root.dataset.headerTransition === "native") root.dataset.headerTransition = "fallback";
     });
   });

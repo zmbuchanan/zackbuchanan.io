@@ -34,20 +34,20 @@
   .hamburger i { transition: transform 180ms ease-in-out, opacity 140ms ease; }
   .button, .mobile-menu summary { transition: background-color 150ms ease, border-color 150ms ease; }
 
-  /* Keep the regular page shell still and animate only the incoming main content. */
-  ::view-transition-old(root),
-  ::view-transition-old(page-content) { display: none; }
-  ::view-transition-new(root),
-  ::view-transition-group(root),
-  ::view-transition-group(page-content) { animation: none; }
+  /* Animate the viewport instead of capturing a full-height main on long pages. */
+  :root[data-header-transition="native"] .masthead { view-transition-name: masthead; }
+  :root[data-header-transition="native"] .site-footer { view-transition-name: footer; background: var(--paper); }
+  ::view-transition { background: var(--paper); }
+  ::view-transition-old(*) { display: none; }
+  ::view-transition-group(*),
+  ::view-transition-new(*) { animation: none; }
 
   /* Keep this rule parseable without support for view-transition pseudo-elements. */
   :root[data-header-transition="fallback"] #main { animation: var(--header-page-motion) backwards; }
-  :root[data-header-transition="native"]::view-transition-new(page-content) {
+  :root[data-header-transition="native"]::view-transition-new(root) {
     animation: var(--header-page-motion);
     mix-blend-mode: normal;
   }
-  :root[data-header-transition="native"] #main { view-transition-name: page-content; }
 }
 @keyframes header-page-enter {
   from { opacity: .96; transform: translateY(24px); }
