@@ -35,7 +35,7 @@
   window.addEventListener("pagereveal", event => {
     const transition = event.viewTransition;
     if (!transition) return;
-    if (root.dataset.headerTransition !== "fallback") {
+    if (root.dataset.headerTransition !== "fallback" || root.hasAttribute("data-use-header-transition-fallback")) {
       transition.ready.catch(() => {});
       transition.skipTransition();
       return;

@@ -6,9 +6,10 @@ import headerNavigation from '../scripts/header-navigation.js?url';
 interface Props {
   title: string;
   description: string;
+  useHeaderTransitionFallback?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, useHeaderTransitionFallback } = Astro.props;
 const monogramUrl = '/favicon.svg?v=3';
 const links = [
   { href: '/about/', label: 'About Me' },
@@ -22,7 +23,7 @@ const pageTitle = title === 'Home' ? 'Zack Buchanan | Systems Engineer' : `${tit
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-use-header-transition-fallback={useHeaderTransitionFallback ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
