@@ -37,10 +37,13 @@ const contacts = [
 </Layout>
 
 <script>
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+
   for (const contact of document.querySelectorAll(".contact-value")) {
     const button = contact.querySelector<HTMLButtonElement>(".copy-button")!;
     const status = contact.querySelector<HTMLElement>(".copy-status")!;
     let dismissTimer: number;
+    let feedback: Animation | undefined;
     let copying = false;
 
     button.hidden = false;
@@ -48,6 +51,7 @@ const contacts = [
       if (copying) return;
       copying = true;
       window.clearTimeout(dismissTimer);
+      feedback?.cancel();
       status.textContent = "";
       status.removeAttribute("data-error");
       let duration = 2400;
@@ -60,7 +64,18 @@ const contacts = [
         duration = 6000;
       }
       copying = false;
-      dismissTimer = window.setTimeout(() => { status.textContent = ""; }, duration);
+      if (!status.hasAttribute("data-error") && motion.matches) {
+        feedback = status.animate?.([
+          { opacity: 0, transform: "translate(-50%, -3px) scale(.85)", easing: "cubic-bezier(.2, .8, .3, 1.4)" },
+          { opacity: 1, transform: "translateX(-50%) scale(1)", offset: 0.08 },
+          { opacity: 1, offset: 0.88, easing: "ease-out" },
+          { opacity: 0 },
+        ], { duration, fill: "forwards" });
+      }
+      dismissTimer = window.setTimeout(() => {
+        status.textContent = "";
+        feedback?.cancel();
+      }, duration);
     });
   }
 </script>
