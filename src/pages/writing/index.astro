@@ -4,6 +4,12 @@ import ArticleMeta from '../../components/ArticleMeta.astro';
 import { getArticles, writingDescription } from '../../data/writing';
 
 const articles = await getArticles();
+const upcomingArticle = {
+  id: 'enterprise-ai-subscriptions-shadow-ai-and-business-continuity',
+  title: 'Enterprise AI Subscriptions, Shadow AI and Business Continuity',
+  description: 'I’ll look at how company-managed AI subscriptions can reduce shadow AI and help teams keep access to their AI work when an employee leaves.',
+};
+const upcomingIsPublished = articles.some(({ entry, data }) => entry.id === upcomingArticle.id && !data.draft);
 ---
 <Layout
   title="Writing on AI Security, Cloud and IT"
@@ -16,14 +22,6 @@ const articles = await getArticles();
     <h1 class="page-title">Writing</h1>
     <p class="lead">I write about how teams secure AI and cloud infrastructure, manage risk, and decide what to automate.</p>
     <div class="archive">
-      {articles.length === 0 && (
-        <section class="upcoming">
-          <p class="eyebrow">Coming soon</p>
-          <h2 class="section-title">When Is an IT Problem Worth Automating?</h2>
-          <p>I’ll share how I weigh the time a task takes against the effort and risk of automating it.</p>
-          <a class="text-link" href="/work/" data-page-link>Explore my selected work</a>
-        </section>
-      )}
       {articles.map(article => (
         <article>
           <ArticleMeta article={article} />
@@ -31,6 +29,14 @@ const articles = await getArticles();
           <p>{article.data.description}</p>
         </article>
       ))}
+      {!upcomingIsPublished && (
+        <section class="upcoming">
+          <p class="eyebrow">Coming soon</p>
+          <h2 class="section-title">{upcomingArticle.title}</h2>
+          <p>{upcomingArticle.description}</p>
+          {articles.length === 0 && <a class="text-link" href="/work/" data-page-link>Explore my selected work</a>}
+        </section>
+      )}
       <div class="feed"><a class="text-link" href="/rss.xml" type="application/rss+xml">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <circle cx="3.5" cy="16.5" r="1.7" fill="currentColor" />
