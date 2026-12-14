@@ -13,6 +13,7 @@ export const summary = "Cloud and security engineer with experience across AWS, 
 
 export const accomplishments = [
   "Remediated five intentionally seeded vulnerabilities in an AWS test environment.",
+  "Red-teamed an enterprise AI platform, informing safeguard updates and clarifying which actions required human approval.",
   "Guided a SageMaker initiative to identify unlicensed geophysical records across a 20 PB file share.",
   "Restored access to thousands of files by automating fixes for overlong paths with PowerShell."
 ];
@@ -111,7 +112,7 @@ export const roles = [
     overview: "I guided a data scientist in using Amazon SageMaker to identify which geophysical records, scattered throughout a 20 PB file share, fell outside vendor licensing agreements. During a post-acquisition cutover, I also coordinated the migration of six on-premises servers to Azure with zero downtime.",
     bullets: [
       "Led a SageMaker initiative, directing a hired Data Scientist, that correctly identified unlicensed, out-of-compliance geophysical data within a 20 PB fileshare, avoiding legal exposure from a partnered data vendor by scoping the training data required.",
-      "Migrated 6 on-premises servers to Azure and moved Teams telephony and legacy services with zero downtime during a post-acquisition cutover for a 50-user subsidiary.",
+      "Migrated 6 on-premises servers, Teams telephony, and legacy services into Azure with zero downtime during a post-acquisition cutover for a 50-user subsidiary.",
       "Reduced infrastructure and licensing cost by 10% by moving Azure VMs into the INEOS parent licensing structure and consolidating 70 endpoints under existing SLB contracts as a 1:1 replacement.",
       "Integrated 20 TB of SharePoint data for 1 site into the INEOS parent tenant with UK-based teams, replicating permissions and reaching 100% Day 1 readiness.",
       "Reduced recurring in-office issues such as Corporate/Guest WiFi tickets by 5 per week through business-facing training documentation and recorded guidance.",
