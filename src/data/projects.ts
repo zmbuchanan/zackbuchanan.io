@@ -27,7 +27,7 @@ export const projects = [
     label: "SageMaker and Data Licensing",
     company: "INEOS Energy Petroleum USA",
     discipline: "Systems Engineering",
-    title: "Using SageMaker to Flag Geophysical Data Licensing Risks Before an Acquisition",
+    title: "Flagging Geophysical Data Licensing Risks with SageMaker Before an Acquisition",
     paragraphs: [
       "Before the acquisition, our team needed to identify geophysical records that would pose a licensing problem only if we kept them after joining the acquiring organization. The records were scattered throughout a 20 PB file share. As the systems engineer leading the initiative, I helped define which training data the project needed and guided our data scientist’s work with Amazon SageMaker.",
       "The initiative identified the affected records in the share, helping the business focus its review of vendor licensing agreements before deciding which data to retain.",
