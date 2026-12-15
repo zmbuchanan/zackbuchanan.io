@@ -14,7 +14,7 @@ export const summary = "Cloud and security engineer with experience across AWS, 
 export const accomplishments = [
   "Remediated five intentionally seeded vulnerabilities in an AWS test environment.",
   "Red-teamed an enterprise AI platform, informing safeguard updates and clarifying which actions required human approval.",
-  "Guided a SageMaker initiative to identify unlicensed geophysical records across a 20 PB file share.",
+  "Guided a SageMaker review of a 20 PB file share, flagging geophysical records that would pose a licensing risk if kept after the acquisition.",
   "Restored access to thousands of files by automating fixes for overlong paths with PowerShell."
 ];
 
@@ -109,9 +109,9 @@ export const roles = [
     period: "May 2025 – Oct 2025",
     title: "IT Systems Engineer",
     location: "Houston, TX",
-    overview: "I guided a data scientist in using Amazon SageMaker to identify which geophysical records, scattered throughout a 20 PB file share, fell outside vendor licensing agreements. During a post-acquisition cutover, I also coordinated the migration of six on-premises servers to Azure with zero downtime.",
+    overview: "Before the acquisition, I guided a data scientist in using Amazon SageMaker to identify geophysical records scattered throughout a 20 PB file share. Keeping those records after joining the acquiring organization would have posed a vendor licensing risk. During a post-acquisition cutover, I also coordinated the migration of six on-premises servers to Azure with zero downtime.",
     bullets: [
-      "Led a SageMaker initiative, directing a hired Data Scientist, that correctly identified unlicensed, out-of-compliance geophysical data within a 20 PB fileshare, avoiding legal exposure from a partnered data vendor by scoping the training data required.",
+      "Scoped the training data and guided a data scientist in using Amazon SageMaker to identify geophysical records across a 20 PB file share. The vendor licensing risk applied only if the acquiring organization kept the flagged records.",
       "Migrated 6 on-premises servers, Teams telephony, and legacy services into Azure with zero downtime during a post-acquisition cutover for a 50-user subsidiary.",
       "Reduced infrastructure and licensing cost by 10% by moving Azure VMs into the INEOS parent licensing structure and consolidating 70 endpoints under existing SLB contracts as a 1:1 replacement.",
       "Integrated 20 TB of SharePoint data for 1 site into the INEOS parent tenant with UK-based teams, replicating permissions and reaching 100% Day 1 readiness.",

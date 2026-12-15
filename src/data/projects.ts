@@ -27,10 +27,10 @@ export const projects = [
     label: "SageMaker and Data Licensing",
     company: "INEOS Energy Petroleum USA",
     discipline: "Systems Engineering",
-    title: "Finding Unlicensed Geophysical Data with SageMaker",
+    title: "Finding Unlicensed Geophysical Data with SageMaker Before an Acquisition",
     paragraphs: [
-      "Our team needed to identify geophysical data that fell outside vendor licensing agreements. The records were scattered throughout a 20 PB file share. As the systems engineer leading the initiative, I helped define which training data the project needed and guided our data scientist’s work with Amazon SageMaker.",
-      "The initiative identified unlicensed geophysical records within the share. Knowing which records were affected helped the business focus its licensing review and reduce the risk of using data outside its vendor agreements.",
+      "Before the acquisition, our team needed to identify geophysical records that would pose a licensing problem only if we kept them after joining the acquiring organization. The records were scattered throughout a 20 PB file share. As the systems engineer leading the initiative, I helped define which training data the project needed and guided our data scientist’s work with Amazon SageMaker.",
+      "The initiative identified the affected records in the share, helping the business focus its review of vendor licensing agreements before deciding which data to retain.",
     ],
   },
   {
