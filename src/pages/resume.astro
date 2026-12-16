@@ -72,7 +72,7 @@ const sections = [
         <section aria-labelledby="certifications">
           <h2 id="certifications">Certifications &amp; achievements</h2>
           <h3>Certifications</h3>
-          <ul class="credential-list">{certifications.map(item => <li>{item}</li>)}</ul>
+          <ul class="credential-list">{certifications.map(item => <li>{item.name}</li>)}</ul>
           <h3>Selected achievements</h3>
           <ul>{achievements.map(item => <li>{item}</li>)}</ul>
         </section>

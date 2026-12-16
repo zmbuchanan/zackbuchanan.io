@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import type { ComponentProps } from 'astro/types';
 import PageMetadata from '../components/PageMetadata.astro';
+import BackToTop from '../components/BackToTop.astro';
 import '../styles/global.css';
 import { profile } from '../data/resume';
 import headerNavigation from '../scripts/header-navigation.js?url';
@@ -57,6 +58,7 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
       </div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
+    <BackToTop />
     <footer class="site-footer">
       <div class="site-width footer-inner">
         <span>Houston, Texas</span>

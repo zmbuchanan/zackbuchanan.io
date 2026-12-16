@@ -1,0 +1,83 @@
+<div class="top-control">
+  <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 20V4m-7 7 7-7 7 7" />
+    </svg>
+  </button>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.back-to-top')!;
+  const control = button.parentElement!;
+  const mobile = matchMedia('(width < 52rem)');
+
+  function updateVisibility() {
+    const page = document.documentElement;
+    const distance = page.scrollHeight - page.clientHeight;
+    const threshold = Math.min(page.clientHeight / 3, distance / 2);
+    button.toggleAttribute('data-visible', distance > 0 && window.scrollY >= threshold);
+  }
+
+  function updateLayout() {
+    const page = document.documentElement;
+    // Exclude the space reserved for the arrow so a short page never gains a scrollbar.
+    const scrollable = mobile.matches && page.scrollHeight - control.offsetHeight > page.clientHeight;
+    control.toggleAttribute('data-scrollable', scrollable);
+    if (scrollable) {
+      window.addEventListener('scroll', updateVisibility, { passive: true });
+      updateVisibility();
+    } else {
+      window.removeEventListener('scroll', updateVisibility);
+      button.removeAttribute('data-visible');
+    }
+  }
+
+  button.addEventListener('click', () => {
+    document.querySelector<HTMLElement>('.wordmark')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  });
+  window.addEventListener('resize', updateLayout);
+  window.addEventListener('pageshow', updateLayout);
+  new ResizeObserver(updateLayout).observe(document.body);
+  updateLayout();
+</script>
+
+<style>
+  .top-control { display: none; }
+  @media screen and (width < 52rem) {
+    .top-control[data-scrollable] {
+      display: block;
+      position: sticky;
+      bottom: calc(.5rem + env(safe-area-inset-bottom, 0px));
+      z-index: 5;
+      align-self: flex-end;
+      flex: none;
+      margin-right: 1rem;
+      height: 1rem;
+    }
+    /* The homepage has less bottom padding than the standard page shell. */
+    :global(main:has(.hero)) + .top-control[data-scrollable] { height: 3.25rem; }
+    .back-to-top {
+      position: absolute;
+      right: 0;
+      bottom: .5rem;
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      color: white;
+      background: var(--navy);
+      box-shadow: 0 2px 8px #14294026;
+      cursor: pointer;
+      visibility: hidden;
+      opacity: 0;
+    }
+    .back-to-top[data-visible] { visibility: visible; opacity: 1; }
+    .back-to-top:active { background: #142940; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .back-to-top { transition: opacity 180ms ease, visibility 180ms; }
+  }
+</style>

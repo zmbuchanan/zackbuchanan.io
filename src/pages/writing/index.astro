@@ -59,6 +59,43 @@ const upcomingIsPublished = articles.some(({ entry, data }) => entry.id === upco
   </div>
 </Layout>
 
+<script>
+  const preview = document.querySelector<HTMLDetailsElement>('.upcoming');
+  if (preview && typeof Element.prototype.animate === 'function') {
+    const summary = preview.querySelector('summary')!;
+    const panel = preview.querySelector<HTMLElement>('.preview-body')!;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let animation: Animation | undefined;
+
+    summary.addEventListener('click', event => {
+      if (reducedMotion.matches) return;
+      event.preventDefault();
+
+      // Keep details open until the closing animation finishes. A second tap
+      // starts at the current height, even if the first animation is in progress.
+      const opening = !preview.open || preview.hasAttribute('data-closing');
+      const height = preview.open ? panel.getBoundingClientRect().height : 0;
+      const opacity = preview.open ? getComputedStyle(panel).opacity : '0';
+      animation?.cancel();
+      preview.open = true;
+      preview.toggleAttribute('data-closing', !opening);
+      const transition = panel.animate([
+        { height: height + 'px', opacity },
+        { height: opening ? panel.scrollHeight + 'px' : '0px', opacity: opening ? 1 : 0 },
+      ], { duration: 300, easing: 'cubic-bezier(.25, 0, .15, 1)', fill: 'both' });
+      animation = transition;
+      transition.onfinish = () => {
+        if (animation !== transition) return;
+        preview.open = opening;
+        preview.removeAttribute('data-closing');
+        transition.cancel();
+        animation = undefined;
+      };
+    });
+    reducedMotion.addEventListener('change', () => animation?.finish());
+  }
+</script>
+
 <style>
   .archive { max-width: 50rem; margin-top: clamp(2rem, 6vw, 4rem); overflow-wrap: anywhere; }
   .archive > * { border-top: 1px solid var(--rule); }
@@ -80,26 +117,14 @@ const upcomingIsPublished = articles.some(({ entry, data }) => entry.id === upco
   .upcoming .section-title { order: 1; flex-basis: 100%; margin: 0; font-size: clamp(1.35rem, 2vw, 1.65rem); }
   .preview-toggle { display: inline-flex; align-items: center; gap: .4rem; color: var(--navy); font-size: .9rem; font-weight: 550; }
   summary:is(:hover, :focus-visible) .preview-toggle { text-decoration: underline; text-underline-offset: .23em; }
-  .upcoming:not([open]) .hide-label, .upcoming[open] .show-label { display: none; }
-  .upcoming[open] .preview-toggle svg { transform: rotate(180deg); }
-  .preview-body { padding-bottom: 1.25rem; }
+  .upcoming:is(:not([open]), [data-closing]) .hide-label,
+  .upcoming[open]:not([data-closing]) .show-label { display: none; }
+  .preview-toggle svg { transform-origin: center; }
+  .upcoming[open]:not([data-closing]) .preview-toggle svg { transform: rotate(180deg); }
+  .preview-body { overflow: hidden; }
+  .preview-body > :last-child { margin-bottom: 1.25rem; }
   @media (prefers-reduced-motion: no-preference) {
-    .upcoming { --preview-motion: 300ms cubic-bezier(.25, 0, .15, 1); }
-    .preview-toggle svg { transition: transform var(--preview-motion); }
-    .upcoming::details-content {
-      display: grid;
-      grid-template-rows: minmax(0, 0fr);
-      overflow: clip;
-      opacity: 0;
-      transition:
-        grid-template-rows var(--preview-motion),
-        opacity var(--preview-motion),
-        content-visibility var(--preview-motion) allow-discrete;
-    }
-    .upcoming[open]::details-content {
-      grid-template-rows: minmax(0, 1fr);
-      opacity: 1;
-    }
+    .preview-toggle svg { transition: transform 300ms cubic-bezier(.25, 0, .15, 1); }
   }
   .upcoming a { display: inline-block; margin-top: 1.15rem; }
   .feed { padding-top: 1.15rem; font-size: .95rem; }

@@ -27,10 +27,10 @@ export const education = {
 };
 
 export const certifications = [
-  "CompTIA Security+",
-  "CompTIA Network+",
-  "AWS Certified Cloud Practitioner",
-  "AWS Certified AI Practitioner"
+  { name: "CompTIA Security+", url: "https://www.comptia.org/en-us/certifications/security/" },
+  { name: "CompTIA Network+", url: "https://www.comptia.org/en-us/certifications/network/" },
+  { name: "AWS Certified Cloud Practitioner", url: "https://aws.amazon.com/certification/certified-cloud-practitioner/" },
+  { name: "AWS Certified AI Practitioner", url: "https://aws.amazon.com/certification/certified-ai-practitioner/" },
 ];
 
 export const achievements = [

@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { certifications } from "../data/resume";
 ---
 
 <Layout
@@ -44,7 +45,13 @@ import Layout from "../layouts/Layout.astro";
       <section id="development" aria-labelledby="development-title">
         <h2 class="section-title" id="development-title">Professional development</h2>
         <div>
-          <p>I’m pursuing these certifications to deepen my skills in designing secure, resilient cloud systems and managing security risk.</p>
+          <p>I’m working to deepen my skills in designing secure, resilient cloud systems and managing security risk.</p>
+          <h3>Earned</h3>
+          <ul>
+            {certifications.map(({ name, url }) => (
+              <li><a class="text-link" href={url} target="_blank" rel="noopener">{name}</a></li>
+            ))}
+          </ul>
           <h3>Preparing for</h3>
           <ul>
             <li>
