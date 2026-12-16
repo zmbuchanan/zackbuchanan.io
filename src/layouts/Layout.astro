@@ -34,6 +34,7 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
     <link rel="icon" type="image/svg+xml" sizes="any" href={monogramUrl} />
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-serif-text-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
     <script is:inline src={headerNavigation}></script>
   </head>
   <body>

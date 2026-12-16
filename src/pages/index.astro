@@ -1,20 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const portraitSrcset = '/zack-buchanan-224.webp 224w, /zack-buchanan-400.webp 400w';
+const portraitSizes = '(max-width: 47.999rem) min(31vw, 8.7rem), 14rem';
 ---
 <Layout
   title="Systems Engineering & Incident Response"
   description="Zack Buchanan is a systems engineer focused on infrastructure reliability, incident response, and coordinating recovery across technical teams."
   keywords={['Zack Buchanan', 'systems engineering', 'incident response', 'infrastructure reliability', 'technical leadership', 'cloud infrastructure', 'enterprise IT']}
 >
+  <link slot="head" rel="preload" as="image" type="image/webp"
+    imagesrcset={portraitSrcset} imagesizes={portraitSizes} fetchpriority="high" />
   <div class="site-width hero">
     <div class="hero-intro">
       <div class="portrait">
         <picture>
-          <source
-            type="image/webp"
-            srcset="/zack-buchanan-224.webp 224w, /zack-buchanan-400.webp 400w"
-            sizes="(max-width: 47.999rem) min(31vw, 8.7rem), 14rem"
-          />
+          <source type="image/webp" srcset={portraitSrcset} sizes={portraitSizes} />
           <img src="/zack-buchanan.png" width="400" height="400" alt="Portrait of Zack Buchanan" fetchpriority="high" />
         </picture>
       </div>

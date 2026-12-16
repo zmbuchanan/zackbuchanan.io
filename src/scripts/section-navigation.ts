@@ -1,11 +1,26 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 document.addEventListener("click", event => {
-  if (reducedMotion.matches || event.defaultPrevented || event.button !== 0 ||
+  if (event.defaultPrevented || event.button !== 0 ||
       event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href]");
-  if (!link || link.origin !== location.origin || link.pathname === location.pathname ||
-      !link.pathname.endsWith("/") || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+  if (!link || link.origin !== location.origin || link.hasAttribute("download") ||
+      (link.target && link.target !== "_self")) return;
+
+  const inHeader = !!link.closest(".masthead");
+  if (link.pathname === location.pathname) {
+    // Compare paths so Writing still opens the full list from an article.
+    if (inHeader && !link.hash && !link.search) {
+      event.preventDefault();
+      const menu = link.closest<HTMLDetailsElement>(".mobile-menu");
+      if (menu) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus({ preventScroll: true });
+      }
+    }
+    return;
+  }
+  if (reducedMotion.matches || !link.pathname.endsWith("/")) return;
 
   const destination = new URL(link.href);
   const section = link.matches("[data-resume-role], [data-project-link], [data-article-link]");
@@ -20,7 +35,7 @@ document.addEventListener("click", event => {
   try {
     sessionStorage.setItem("portfolio-header-destination", JSON.stringify({
       url: destination.href,
-      header: !!link.closest(".masthead"),
+      header: inHeader,
       pointer: event.detail > 0,
       expires: Date.now() + 10000,
     }));

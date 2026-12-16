@@ -29,7 +29,7 @@
   const url = new URL(location.href);
   const parameter = ["article", "project", "role"].find(key => url.searchParams.has(key));
   const internalLink = navigationType === "navigate" && fromSite;
-  if (!isHome && motion.matches && !location.hash && freshPage &&
+  if (motion.matches && !location.hash && freshPage &&
       (parameter || internalLink || root.hasAttribute("data-animate-on-load"))) {
     root.dataset.headerTransition = "fallback";
   }
@@ -78,11 +78,10 @@
       document.querySelector(".hero-intro")?.addEventListener("animationend", reveal, { once: true });
     };
 
-    if (!location.hash && motion.matches && (freshPage || navigationType === "back_forward")) {
+    // Internal links use the page crossfade, with the hero visible in the incoming snapshot.
+    if (!internalLink && !location.hash && motion.matches && (freshPage || navigationType === "back_forward")) {
       root.dataset.homeEntrance = "waiting";
-      if (navigationType === "reload" || (navigationType === "navigate" && !internalLink)) {
-        root.dataset.homeFullEntrance = "";
-      }
+      if (freshPage) root.dataset.homeFullEntrance = "";
       const playWhenReady = () => {
         if (root.dataset.homeEntrance === "waiting") play();
       };
@@ -119,15 +118,18 @@
     }
     root.dataset.headerTransition = "native";
     transition.ready.then(() => {
-      // Start both snapshots together after Firefox has painted the first frame.
+      // Firefox can consume most of the animation while painting the long résumé.
+      const waitForResumePaint = location.pathname === "/resume/" && navigator.userAgent.includes("Firefox/");
+      if (!waitForResumePaint && !root.hasAttribute("data-section-pending")) return;
       const animations = document.getAnimations().filter(animation =>
-        animation.animationName === "header-page-enter" || animation.animationName === "header-page-exit"
+        animation.animationName === "header-page-enter" || animation.animationName === "header-page-exit" ||
+        animation.animationName === "content-fade"
       );
       if (!animations.length) return;
       for (const animation of animations) animation.pause();
       const ready = performance.now();
       function playAfterPaint() {
-        if (root.hasAttribute("data-section-pending") || performance.now() - ready < 16) {
+        if (root.hasAttribute("data-section-pending") || (waitForResumePaint && performance.now() - ready < 16)) {
           requestAnimationFrame(playAfterPaint);
           return;
         }
@@ -135,7 +137,8 @@
           if (animation.playState === "paused") animation.play();
         }
       }
-      requestAnimationFrame(() => requestAnimationFrame(playAfterPaint));
+      if (waitForResumePaint) requestAnimationFrame(() => requestAnimationFrame(playAfterPaint));
+      else requestAnimationFrame(playAfterPaint);
     }, () => {
       if (root.dataset.headerTransition === "native") root.dataset.headerTransition = "fallback";
     });

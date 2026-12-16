@@ -24,7 +24,10 @@
   --rule: #d3d2ca;
   --display: "DM Serif Text", Georgia, serif;
   --page-rise: 24px;
-  --header-page-motion: header-page-enter 450ms cubic-bezier(.38, 0, .22, 1);
+  --page-fade: 220ms ease-out;
+  --header-page-motion:
+    header-page-enter 450ms cubic-bezier(.38, 0, .22, 1) backwards,
+    content-fade var(--page-fade) backwards;
   font-family: "DM Sans", "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -62,17 +65,18 @@
 
   /* Keep this rule parseable without support for view-transition pseudo-elements. */
   :root[data-header-link] { --page-rise: 36px; }
+  :root:has(.hero) { --page-rise: 18px; }
   :root[data-header-transition="fallback"][data-section-pending] #main { opacity: 0; }
   :root[data-header-transition="fallback"]:not([data-section-pending]) #main {
-    animation: var(--header-page-motion) backwards;
+    animation: var(--header-page-motion);
   }
   :root[data-header-transition="native"]::view-transition-old(root) {
-    animation: header-page-exit 160ms ease-out both;
-    mix-blend-mode: normal;
+    animation: header-page-exit var(--page-fade) both;
+    mix-blend-mode: plus-lighter;
   }
   :root[data-header-transition="native"]::view-transition-new(root) {
-    animation: var(--header-page-motion) 30ms backwards;
-    mix-blend-mode: normal;
+    animation: var(--header-page-motion);
+    mix-blend-mode: plus-lighter;
   }
 }
 @keyframes content-fade {
@@ -84,8 +88,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes header-page-enter {
-  from { opacity: 0; transform: translateY(var(--page-rise)); }
-  55% { opacity: 1; }
+  from { transform: translateY(var(--page-rise)); }
   to { transform: translateY(0); }
 }
 @keyframes header-page-exit {
