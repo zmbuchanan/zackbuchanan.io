@@ -2,7 +2,7 @@
 title: "Enterprise AI Subscriptions, Shadow AI and Business Continuity"
 description: "How company-managed AI subscriptions and tested handoffs can help teams recover work when an employee leaves."
 category: Governance & Compliance
-published: "2026-12-16"
+published: "2026-12-15"
 draft: false
 keywords: [enterprise AI subscriptions, shadow AI, business continuity, AI governance, employee offboarding, workflow recovery]
 relatedWork: [file-share]
