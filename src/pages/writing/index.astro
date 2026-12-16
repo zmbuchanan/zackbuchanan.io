@@ -35,8 +35,10 @@ const upcomingIsPublished = articles.some(({ entry, data }) => entry.id === upco
               </svg>
             </span>
           </summary>
-          <p>{upcomingArticle.description}</p>
-          {articles.length === 0 && <a class="text-link" href="/work/" data-page-link>Explore my selected work</a>}
+          <div class="preview-body">
+            <p>{upcomingArticle.description}</p>
+            {articles.length === 0 && <a class="text-link" href="/work/" data-page-link>Explore my selected work</a>}
+          </div>
         </details>
       )}
       {articles.map(article => (
@@ -80,10 +82,25 @@ const upcomingIsPublished = articles.some(({ entry, data }) => entry.id === upco
   summary:is(:hover, :focus-visible) .preview-toggle { text-decoration: underline; text-underline-offset: .23em; }
   .upcoming:not([open]) .hide-label, .upcoming[open] .show-label { display: none; }
   .upcoming[open] .preview-toggle svg { transform: rotate(180deg); }
+  .preview-body { padding-bottom: 1.25rem; }
   @media (prefers-reduced-motion: no-preference) {
-    .preview-toggle svg { transition: transform 180ms ease-in-out; }
+    .upcoming { --preview-motion: 300ms cubic-bezier(.25, 0, .15, 1); }
+    .preview-toggle svg { transition: transform var(--preview-motion); }
+    .upcoming::details-content {
+      display: grid;
+      grid-template-rows: minmax(0, 0fr);
+      overflow: clip;
+      opacity: 0;
+      transition:
+        grid-template-rows var(--preview-motion),
+        opacity var(--preview-motion),
+        content-visibility var(--preview-motion) allow-discrete;
+    }
+    .upcoming[open]::details-content {
+      grid-template-rows: minmax(0, 1fr);
+      opacity: 1;
+    }
   }
-  .upcoming[open] { padding-bottom: 1.25rem; }
   .upcoming a { display: inline-block; margin-top: 1.15rem; }
   .feed { padding-top: 1.15rem; font-size: .95rem; }
   .feed a { display: inline-flex; align-items: center; gap: .5rem; }
