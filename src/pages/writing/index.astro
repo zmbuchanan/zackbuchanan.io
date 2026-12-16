@@ -5,9 +5,9 @@ import { getArticles, writingDescription } from '../../data/writing';
 
 const articles = await getArticles();
 const upcomingArticle = {
-  id: 'enterprise-ai-subscriptions-shadow-ai-and-business-continuity',
-  title: 'Enterprise AI Subscriptions, Shadow AI and Business Continuity',
-  description: 'I’ll look at how company-managed AI subscriptions can reduce shadow AI and help teams keep access to their AI work when an employee leaves.',
+  id: 'what-should-ai-include-when-it-escalates-a-security-alert',
+  title: 'What Should AI Include When It Escalates a Security Alert?',
+  description: 'I’ll walk through how AI can help triage security alerts and what it should pass along when an engineer needs to take over. I’ll use an example to show why the alert was escalated, what the evidence supports, what’s still uncertain, and what decision needs to be made next.',
 };
 const upcomingIsPublished = articles.some(({ entry, data }) => entry.id === upcomingArticle.id && !data.draft);
 ---
