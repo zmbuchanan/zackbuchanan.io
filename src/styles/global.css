@@ -37,13 +37,14 @@
   .hamburger i { transition: transform 180ms ease-in-out, opacity 140ms ease; }
   .button, .mobile-menu summary { transition: background-color 150ms ease, border-color 150ms ease; }
 
-  :root[data-home-entrance="waiting"] :is(.masthead, .site-footer) {
+  :root[data-home-entrance="waiting"][data-home-full-entrance] :is(.masthead, .site-footer) {
     opacity: 0;
   }
   :root[data-home-entrance="waiting"] .hero-intro {
     visibility: hidden;
   }
-  :root[data-home-entrance="playing"] :is(.masthead, .site-footer, .hero-intro) {
+  :root[data-home-entrance="playing"][data-home-full-entrance] :is(.masthead, .site-footer),
+  :root[data-home-entrance="playing"] .hero-intro {
     animation: content-fade 300ms cubic-bezier(.25, 0, .15, 1) backwards;
   }
   :root[data-home-entrance="playing"] .hero-intro {

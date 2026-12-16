@@ -68,29 +68,43 @@
     }, { once: true });
   }
 
-  // The homepage has its own synchronized entrance, including returns via the logo.
-  const showHomeEntrance = navigationType === "reload" ||
-    (navigationType === "navigate" && (!document.referrer || fromSite));
-  if (isHome && !location.hash && motion.matches && showHomeEntrance) {
-    root.dataset.homeEntrance = "waiting";
-    const reveal = () => delete root.dataset.homeEntrance;
+  if (isHome) {
+    const reveal = () => {
+      delete root.dataset.homeEntrance;
+      delete root.dataset.homeFullEntrance;
+    };
     const play = () => {
-      if (root.dataset.homeEntrance !== "waiting") return;
       root.dataset.homeEntrance = "playing";
       document.querySelector(".hero-intro")?.addEventListener("animationend", reveal, { once: true });
     };
-    // Slow or broken assets should never hold the introduction off screen.
-    const timeout = setTimeout(play, 800);
-    window.addEventListener("pagehide", reveal, { once: true });
-    motion.addEventListener("change", reveal, { once: true });
-    document.addEventListener("DOMContentLoaded", async () => {
-      const portrait = document.querySelector(".portrait img");
-      await Promise.allSettled([portrait?.decode?.(), document.fonts.ready]);
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        clearTimeout(timeout);
-        play();
-      }));
-    }, { once: true });
+
+    if (!location.hash && motion.matches && (freshPage || navigationType === "back_forward")) {
+      root.dataset.homeEntrance = "waiting";
+      if (navigationType === "reload" || (navigationType === "navigate" && !internalLink)) {
+        root.dataset.homeFullEntrance = "";
+      }
+      const playWhenReady = () => {
+        if (root.dataset.homeEntrance === "waiting") play();
+      };
+
+      // Slow or broken assets should never hold the introduction off screen.
+      const timeout = setTimeout(playWhenReady, 800);
+      document.addEventListener("DOMContentLoaded", async () => {
+        const portrait = document.querySelector(".portrait img");
+        await Promise.allSettled([portrait?.decode?.(), document.fonts.ready]);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          clearTimeout(timeout);
+          playWhenReady();
+        }));
+      }, { once: true });
+    }
+
+    window.addEventListener("pagehide", reveal);
+    motion.addEventListener("change", reveal);
+    // A cached history entry resumes its existing document with the masthead and footer visible.
+    window.addEventListener("pageshow", event => {
+      if (event.persisted && !location.hash && motion.matches) play();
+    });
   }
 
   // Use the same entrance on a native snapshot when a browser supplies one.
