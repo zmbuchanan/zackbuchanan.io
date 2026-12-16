@@ -36,10 +36,10 @@
   .hamburger i { transition: transform 180ms ease-in-out, opacity 140ms ease; }
   .button, .mobile-menu summary { transition: background-color 150ms ease, border-color 150ms ease; }
 
-  :root[data-home-entrance="waiting"]:not([data-header-transition]) :is(.masthead, .site-footer) {
+  :root[data-home-entrance="waiting"] :is(.masthead, .site-footer) {
     opacity: 0;
   }
-  :root[data-home-entrance="waiting"]:not([data-header-transition="native"]) .hero-intro {
+  :root[data-home-entrance="waiting"] .hero-intro {
     visibility: hidden;
   }
   :root[data-home-entrance="playing"] :is(.masthead, .site-footer, .hero-intro) {
@@ -59,10 +59,10 @@
   ::view-transition-new(*) { animation: none; }
 
   /* Keep this rule parseable without support for view-transition pseudo-elements. */
-  :root[data-header-transition="fallback"]:not([data-home-entrance="waiting"]) #main {
+  :root[data-header-transition="fallback"] #main {
     animation: var(--header-page-motion) backwards;
   }
-  /* Section links already move the viewport to the selected heading. */
+  /* Article and résumé links fade while scrolling to the requested heading. */
   :root[data-header-transition="scroll"] #main { animation: content-fade 300ms cubic-bezier(.25, 0, .15, 1) backwards; }
   :root[data-header-transition="native"]::view-transition-old(root) {
     animation: header-page-exit 125ms ease-out both;

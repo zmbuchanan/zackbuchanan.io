@@ -22,7 +22,15 @@ const id = url.searchParams.get(parameter);
 const target = id ? document.getElementById(id) : null;
 if (!url.hash && target && target.dataset.scrollTarget === parameter) {
   // Wait for the initial frame and final text metrics before starting the animation.
-  document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+  document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(async () => {
+    // Finish the page entrance before measuring the project and scrolling to it.
+    if (parameter === "project") {
+      const entrance = document.getAnimations?.().find(animation =>
+        "animationName" in animation && animation.animationName === "header-page-enter"
+      );
+      // A cancelled transition should still land on the requested project.
+      await entrance?.finished.catch(() => {});
+    }
     if (url.href !== location.href) return;
     const oldURL = url.href;
     url.searchParams.delete(parameter);

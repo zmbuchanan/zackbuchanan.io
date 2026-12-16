@@ -16,40 +16,40 @@
     // Normal links still work if browser storage is unavailable.
   }
 
-  const internalLink = navigationType === "navigate" && fromSite;
-  const animateOnLoad = root.hasAttribute("data-animate-on-load") &&
-    (navigationType === "navigate" || navigationType === "reload");
-  if (motion.matches && !location.hash && (internalLink || animateOnLoad)) {
+  const isHome = location.pathname === "/";
+  const freshPage = navigationType === "navigate" || navigationType === "reload";
+  if (!isHome && motion.matches && !location.hash && freshPage) {
     const params = new URLSearchParams(location.search);
-    const scrolling = ["article", "project", "role"].some(key => params.has(key));
-    root.dataset.headerTransition = scrolling ? "scroll" : "fallback";
+    // Section links carry their destination even when the referrer is private.
+    if (params.has("article") || params.has("role")) {
+      root.dataset.headerTransition = "scroll";
+    } else if (params.has("project") || (navigationType === "navigate" && fromSite) || root.hasAttribute("data-animate-on-load")) {
+      root.dataset.headerTransition = "fallback";
+    }
   }
 
-  // Wait for the portrait on every visit home. Only direct visits and reloads fade the whole page.
+  // The homepage has its own synchronized entrance, including returns via the logo.
   const showHomeEntrance = navigationType === "reload" ||
     (navigationType === "navigate" && (!document.referrer || fromSite));
-  if (location.pathname === "/" && !location.hash && motion.matches && showHomeEntrance) {
+  if (isHome && !location.hash && motion.matches && showHomeEntrance) {
     root.dataset.homeEntrance = "waiting";
     const reveal = () => delete root.dataset.homeEntrance;
+    const play = () => {
+      if (root.dataset.homeEntrance !== "waiting") return;
+      root.dataset.homeEntrance = "playing";
+      document.querySelector(".hero-intro")?.addEventListener("animationend", reveal, { once: true });
+    };
     // Slow or broken assets should never hold the introduction off screen.
-    const timeout = setTimeout(reveal, 800);
+    const timeout = setTimeout(play, 800);
     window.addEventListener("pagehide", reveal, { once: true });
     motion.addEventListener("change", reveal, { once: true });
     document.addEventListener("DOMContentLoaded", async () => {
-      const hero = document.querySelector(".hero-intro");
-      const portrait = hero?.querySelector(".portrait img");
-      if (!portrait?.decode) return reveal();
-      try {
-        await Promise.all([portrait.decode(), document.fonts.ready]);
-        if (internalLink) return reveal();
-        if (root.dataset.homeEntrance !== "waiting") return;
-        root.dataset.homeEntrance = "playing";
-        hero.addEventListener("animationend", reveal, { once: true });
-      } catch {
-        reveal();
-      } finally {
+      const portrait = document.querySelector(".portrait img");
+      await Promise.allSettled([portrait?.decode?.(), document.fonts.ready]);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
         clearTimeout(timeout);
-      }
+        play();
+      }));
     }, { once: true });
   }
 
@@ -86,7 +86,7 @@
       for (const animation of animations) animation.pause();
       const ready = performance.now();
       function playAfterPaint() {
-        if (root.dataset.homeEntrance === "waiting" || performance.now() - ready < 16) {
+        if (performance.now() - ready < 16) {
           requestAnimationFrame(playAfterPaint);
           return;
         }
