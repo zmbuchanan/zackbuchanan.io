@@ -5,9 +5,9 @@ import { getArticles, writingDescription } from '../../data/writing';
 
 const articles = await getArticles();
 const upcomingArticle = {
-  id: 'what-should-ai-include-when-it-escalates-a-security-alert',
-  title: 'What Should AI Include When It Escalates a Security Alert?',
-  description: 'I’ll walk through how AI can help triage security alerts and what it should pass along when an engineer needs to take over. I’ll use an example to show why the alert was escalated, what the evidence supports, what’s still uncertain, and what decision needs to be made next.',
+  id: 'how-do-you-know-your-cloud-security-controls-actually-work',
+  title: 'How Do You Know Your Cloud Security Controls Actually Work?',
+  description: 'What evidence would convince you that a cloud security control works? I’ll use my AWS internship capstone project to show how I tested the controls, what the results proved, and what I’d still want to check.',
 };
 const upcomingIsPublished = articles.some(({ entry, data }) => entry.id === upcomingArticle.id && !data.draft);
 ---
