@@ -38,7 +38,7 @@ I started with one mapped drive and one file. Then I added a subfolder, then sev
 
 Before changing files on the share, I ran a read-only search and gave the engineers a list of the folders it found. A few locations looked strange. When we checked them, we found copies of the well documents that had landed there at some point. I also ran the rename on local copies of dozens of folders and checked the results. When some files still wouldn’t open, I checked the originals and found the same problems there.
 
-For the first day or two, I ran the script myself on roughly 10 to 20 folders the engineers needed first. I made copies, checked the files after each run, and asked the engineers to try the documents they needed. Once the priority folders were back in use and the calls slowed down, I let the script search the rest of the share.
+For the first day or two, I asked the engineers which folders they needed to get back to work. I made copies and ran the script on roughly 10 to 20 priority folders. I checked the results and asked the engineers to open the documents they needed. Once those folders were back in use and the calls slowed down, I expanded the rollout to the rest of the share.
 
 If I did it again, I’d preview the full old and new paths before changing anything. I’d also skip and log any rename where the destination already existed or two files would get the same name. Finally, I’d use the CSV to test undoing one rename before I trusted it as a way to recover from a mistake.
 
