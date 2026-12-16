@@ -3,8 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import { profile } from "../data/resume";
 
 const contacts = [
-  { label: "Email", text: profile.email, href: `mailto:${profile.email}`, value: profile.email, copyLabel: "Copy email address" },
-  { label: "LinkedIn", text: profile.linkedinLabel, href: profile.linkedin, value: profile.linkedin, copyLabel: "Copy LinkedIn URL" },
+  { label: "Email", text: [profile.email], href: `mailto:${profile.email}`, value: profile.email, copyLabel: "Copy email address", external: false },
+  { label: "LinkedIn", text: profile.linkedinLabel.split(/(?<=\/in\/)/), href: profile.linkedin, value: profile.linkedin, copyLabel: "Copy LinkedIn URL", external: true },
 ];
 ---
 
@@ -18,11 +18,13 @@ const contacts = [
     <h1 class="page-title">Contact</h1>
     <p class="lead">If you’re hiring for a role in cloud infrastructure, cybersecurity, or applied AI, I’d like to hear about your team and the systems you’re building.</p>
     <dl class="contact-list">
-      {contacts.map(({ label, text, href, value, copyLabel }) => <div>
+      {contacts.map(({ label, text, href, value, copyLabel, external }) => <div>
         <dt class="eyebrow">{label}</dt>
         <dd>
           <span class="contact-value">
-            <a href={href}>{text}</a>
+            <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>
+              {text.map((part, index) => index === 0 ? part : <><wbr />{part}</>)}
+            </a>
             <button class="copy-button" type="button" aria-label={copyLabel} title={copyLabel} data-copy-value={value} hidden>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="13" rx="2" />

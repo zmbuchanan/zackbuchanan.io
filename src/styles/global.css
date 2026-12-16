@@ -138,6 +138,23 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .section-title { font-size: clamp(1.65rem, 2.6vw, 2.25rem); line-height: 1.2; letter-spacing: -.025em; }
 .eyebrow { color: var(--navy); font-weight: 650; font-size: .89rem; }
 .text-link { color: var(--navy); font-weight: 550; text-decoration: underline; text-underline-offset: .23em; }
+@media screen {
+  a[target="_blank"]::after {
+    /* A nonbreaking space keeps the icon with the end of a wrapped link. */
+    content: "\00a0";
+    content: "\00a0" / " (opens in a new tab)";
+    flex: none;
+    padding-inline-end: .9em;
+    background-color: currentColor;
+    mask: url("/external-link.svg") right center / .9em no-repeat;
+  }
+}
+@media screen and (forced-colors: active) {
+  a[target="_blank"]::after {
+    background-color: LinkText;
+    forced-color-adjust: none;
+  }
+}
 [id] { scroll-margin-top: 6.3rem; }
 @media (width < 52rem) {
   .masthead { position: relative; }

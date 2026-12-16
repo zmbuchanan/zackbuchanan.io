@@ -27,12 +27,21 @@ const sections = [
         <h1 class="page-title">{profile.name}</h1>
         <p class="resume-tagline">{profile.tagline}</p>
       </div>
-      <a class="button download" href="/Zack_Buchanan_Resume.pdf" download>Download résumé PDF</a>
+      <a class="button download" href="/Zack_Buchanan_Resume.pdf" download>
+        Download résumé PDF
+        <svg
+          width=".9em" height=".9em" viewBox="0 0 20 20" fill="none"
+          stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 3v9m-3.5-3.5L10 12l3.5-3.5M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3" />
+        </svg>
+      </a>
     </header>
     <div class="contact-info">
       <span>{profile.location}</span>
       <a href={'mailto:' + profile.email}>{profile.email}</a>
-      <a href={profile.linkedin}>{profile.linkedinLabel}</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener">{profile.linkedinLabel}</a>
     </div>
     <p class="service">{profile.service} · {profile.clearance}</p>
 
@@ -101,6 +110,8 @@ const sections = [
 </Layout>
 
 <style>
+  .download { gap: .4em; }
+  .download svg { flex: none; }
   .resume-heading {
     display: flex;
     align-items: center;

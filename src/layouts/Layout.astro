@@ -62,7 +62,7 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
         <span class="footer-copyright">© 2026 {profile.name}</span>
         <div>
           <a href={'mailto:' + profile.email} aria-label={`Email ${profile.name}`}>Email</a>
-          <a href={profile.linkedin} rel="me" aria-label={`LinkedIn profile for ${profile.name}`}>LinkedIn</a>
+          <a href={profile.linkedin} target="_blank" rel="me noopener" aria-label={`LinkedIn profile for ${profile.name} (opens in a new tab)`}>LinkedIn</a>
         </div>
       </div>
     </footer>
