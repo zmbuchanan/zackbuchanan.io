@@ -106,6 +106,38 @@
     });
   }
 
+  // During a native crossfade the browser can send a header press to the
+  // viewport snapshot. Return that press to the real link or menu button so
+  // the browser still handles the click, including modifier keys.
+  function keepHeaderInteractive(transition) {
+    function onPress(event) {
+      if (event.target !== root || !event.isPrimary || event.button !== 0) return;
+      const header = document.querySelector(".masthead")?.getBoundingClientRect();
+      if (!header || event.clientY < header.top || event.clientY >= header.bottom) return;
+
+      transition.skipTransition();
+      const control = document.elementFromPoint(event.clientX, event.clientY)
+        ?.closest(".masthead a, .mobile-menu summary");
+      if (!control) return;
+      control.setPointerCapture(event.pointerId);
+
+      // Dragging off a link should still cancel the click.
+      function cancelOutside(move) {
+        if (move.pointerId === event.pointerId &&
+            !control.contains(document.elementFromPoint(move.clientX, move.clientY))) {
+          control.releasePointerCapture(move.pointerId);
+        }
+      }
+      control.addEventListener("pointermove", cancelOutside);
+      control.addEventListener("lostpointercapture", () => {
+        control.removeEventListener("pointermove", cancelOutside);
+      }, { once: true });
+    }
+    document.addEventListener("pointerdown", onPress);
+    const cleanup = () => document.removeEventListener("pointerdown", onPress);
+    transition.finished.then(cleanup, cleanup);
+  }
+
   // Use the same entrance on a native snapshot when a browser supplies one.
   window.addEventListener("pagereveal", event => {
     if (root.hasAttribute("data-section-pending")) positionSection();
@@ -117,6 +149,7 @@
       return;
     }
     root.dataset.headerTransition = "native";
+    keepHeaderInteractive(transition);
     transition.ready.then(() => {
       // Firefox can consume most of the animation while painting the long résumé.
       const waitForResumePaint = location.pathname === "/resume/" && navigator.userAgent.includes("Firefox/");
