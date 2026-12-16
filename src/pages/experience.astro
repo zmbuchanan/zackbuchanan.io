@@ -35,7 +35,7 @@ const rolesWithCaseStudies = roles.map(role => ({
                 <p class="employer">{role.organization}</p>
               </ResumeRoleLink>
               <p class="overview">{role.overview}</p>
-              {caseStudy && <a class="text-link case-link" href={`/work/#${caseStudy.id}`}>{caseStudy.title}</a>}
+              {caseStudy && <a class="text-link case-link" href={`/work/#${caseStudy.id}`} data-project-link>{caseStudy.title}</a>}
             </div>
           </li>
         ))}

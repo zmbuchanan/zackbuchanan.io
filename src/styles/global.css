@@ -36,33 +36,44 @@
   .hamburger i { transition: transform 180ms ease-in-out, opacity 140ms ease; }
   .button, .mobile-menu summary { transition: background-color 150ms ease, border-color 150ms ease; }
 
-  :root[data-home-entrance="waiting"] :is(.masthead, .site-footer) {
+  :root[data-home-entrance="waiting"]:not([data-header-transition]) :is(.masthead, .site-footer) {
     opacity: 0;
   }
-  :root[data-home-entrance="waiting"] .hero-intro { visibility: hidden; }
+  :root[data-home-entrance="waiting"]:not([data-header-transition="native"]) .hero-intro {
+    visibility: hidden;
+  }
   :root[data-home-entrance="playing"] :is(.masthead, .site-footer, .hero-intro) {
-    animation: home-fade 300ms cubic-bezier(.25, 0, .15, 1) backwards;
+    animation: content-fade 300ms cubic-bezier(.25, 0, .15, 1) backwards;
   }
   :root[data-home-entrance="playing"] .hero-intro {
     animation-name: hero-enter;
   }
 
-  /* Animate the viewport instead of capturing a full-height main on long pages. */
-  :root[data-header-transition="native"] .masthead { view-transition-name: masthead; }
-  :root[data-header-transition="native"] .site-footer { view-transition-name: footer; background: var(--paper); }
+  /* Keep both snapshots of the header and footer out of the viewport fade. */
+  .masthead { view-transition-name: masthead; }
+  .site-footer { view-transition-name: footer; background: var(--paper); }
   ::view-transition { background: var(--paper); }
-  ::view-transition-old(*) { display: none; }
+  ::view-transition-old(masthead), ::view-transition-old(footer) { display: none; }
   ::view-transition-group(*),
+  ::view-transition-old(*),
   ::view-transition-new(*) { animation: none; }
 
   /* Keep this rule parseable without support for view-transition pseudo-elements. */
-  :root[data-header-transition="fallback"] #main { animation: var(--header-page-motion) backwards; }
+  :root[data-header-transition="fallback"]:not([data-home-entrance="waiting"]) #main {
+    animation: var(--header-page-motion) backwards;
+  }
+  /* Section links already move the viewport to the selected heading. */
+  :root[data-header-transition="scroll"] #main { animation: content-fade 300ms cubic-bezier(.25, 0, .15, 1) backwards; }
+  :root[data-header-transition="native"]::view-transition-old(root) {
+    animation: header-page-exit 125ms ease-out both;
+    mix-blend-mode: normal;
+  }
   :root[data-header-transition="native"]::view-transition-new(root) {
-    animation: var(--header-page-motion);
+    animation: var(--header-page-motion) 50ms backwards;
     mix-blend-mode: normal;
   }
 }
-@keyframes home-fade {
+@keyframes content-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -71,8 +82,12 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes header-page-enter {
-  from { opacity: .96; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@keyframes header-page-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 body {
   margin: 0;

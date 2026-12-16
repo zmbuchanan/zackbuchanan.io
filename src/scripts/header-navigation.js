@@ -5,31 +5,30 @@
   const navigationType = performance.getEntriesByType("navigation")[0]?.type;
   const clearTransition = () => delete root.dataset.headerTransition;
 
-  // Missing URLs can arrive without a header click. Use the same entrance on load.
-  if (motion.matches && root.hasAttribute("data-animate-on-load") && !location.hash &&
-      !new URLSearchParams(location.search).has("article") &&
-      (navigationType === "navigate" || navigationType === "reload")) {
-    root.dataset.headerTransition = "fallback";
-  }
-
-  // Read the one-time destination before the browser paints the new page.
+  // Remember internal links even when the browser omits the referrer.
+  let fromSite = document.referrer.startsWith(location.origin + "/");
   try {
     const storedDestination = sessionStorage.getItem(storageKey);
     sessionStorage.removeItem(storageKey);
     const pending = JSON.parse(storedDestination);
-    if (motion.matches && navigationType === "navigate" && pending?.url === location.href && pending.expires > Date.now()) {
-      root.dataset.headerTransition = "fallback";
-    }
+    if (pending?.url === location.href && pending.expires > Date.now()) fromSite = true;
   } catch {
     // Normal links still work if browser storage is unavailable.
   }
 
-  // Direct visits, refreshes and links home share one entrance, including the wordmark.
-  const fromSite = document.referrer.startsWith(location.origin + "/");
+  const internalLink = navigationType === "navigate" && fromSite;
+  const animateOnLoad = root.hasAttribute("data-animate-on-load") &&
+    (navigationType === "navigate" || navigationType === "reload");
+  if (motion.matches && !location.hash && (internalLink || animateOnLoad)) {
+    const params = new URLSearchParams(location.search);
+    const scrolling = ["article", "project", "role"].some(key => params.has(key));
+    root.dataset.headerTransition = scrolling ? "scroll" : "fallback";
+  }
+
+  // Wait for the portrait on every visit home. Only direct visits and reloads fade the whole page.
   const showHomeEntrance = navigationType === "reload" ||
     (navigationType === "navigate" && (!document.referrer || fromSite));
   if (location.pathname === "/" && !location.hash && motion.matches && showHomeEntrance) {
-    clearTransition();
     root.dataset.homeEntrance = "waiting";
     const reveal = () => delete root.dataset.homeEntrance;
     // Slow or broken assets should never hold the introduction off screen.
@@ -42,6 +41,7 @@
       if (!portrait?.decode) return reveal();
       try {
         await Promise.all([portrait.decode(), document.fonts.ready]);
+        if (internalLink) return reveal();
         if (root.dataset.homeEntrance !== "waiting") return;
         root.dataset.homeEntrance = "playing";
         hero.addEventListener("animationend", reveal, { once: true });
@@ -78,18 +78,21 @@
     }
     root.dataset.headerTransition = "native";
     transition.ready.then(() => {
-      // Firefox can spend most of the slide preparing the first frame.
-      // Hold it for a paint, even on displays with very short frame intervals.
-      const entrance = document.getAnimations().find(animation => animation.animationName === "header-page-enter");
-      if (!entrance) return;
-      entrance.pause();
+      // Start both snapshots together after Firefox has painted the first frame.
+      const animations = document.getAnimations().filter(animation =>
+        animation.animationName === "header-page-enter" || animation.animationName === "header-page-exit"
+      );
+      if (!animations.length) return;
+      for (const animation of animations) animation.pause();
       const ready = performance.now();
       function playAfterPaint() {
-        if (performance.now() - ready < 16) {
+        if (root.dataset.homeEntrance === "waiting" || performance.now() - ready < 16) {
           requestAnimationFrame(playAfterPaint);
           return;
         }
-        if (entrance.playState === "paused") entrance.play();
+        for (const animation of animations) {
+          if (animation.playState === "paused") animation.play();
+        }
       }
       requestAnimationFrame(() => requestAnimationFrame(playAfterPaint));
     }, () => {
