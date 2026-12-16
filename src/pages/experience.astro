@@ -1,7 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ResumeRoleLink from '../components/ResumeRoleLink.astro';
+import { projects } from '../data/projects';
 import { roles } from '../data/resume';
+
+const rolesWithCaseStudies = roles.map(role => ({
+  role,
+  caseStudy: projects.find(project => project.id === role.id),
+}));
 ---
 
 <Layout
@@ -17,7 +23,7 @@ import { roles } from '../data/resume';
     <section class="experience-section" aria-labelledby="career">
       <h2 class="section-title" id="career">Career history</h2>
       <ol class="timeline">
-        {roles.map(role => (
+        {rolesWithCaseStudies.map(({ role, caseStudy }) => (
           <li class="timeline-row">
             <div class="role-meta">
               <p>{role.period}</p>
@@ -29,7 +35,7 @@ import { roles } from '../data/resume';
                 <p class="employer">{role.organization}</p>
               </ResumeRoleLink>
               <p class="overview">{role.overview}</p>
-              {role.caseStudyLabel && <a class="text-link case-link" href={`/work/#${role.id}`}>{role.caseStudyLabel}</a>}
+              {caseStudy && <a class="text-link case-link" href={`/work/#${caseStudy.id}`}>{caseStudy.title}</a>}
             </div>
           </li>
         ))}

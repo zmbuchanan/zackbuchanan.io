@@ -16,7 +16,7 @@ export const projects = [
     label: "Universal Plant Services AI Security",
     company: "Universal Plant Services",
     discipline: "AI Security",
-    title: "Testing AI Safeguards at Universal Plant Services",
+    title: "Testing AI Safeguards",
     paragraphs: [
       "While supporting Universal Plant Services through DYOPATH, I ran authorized security tests on an enterprise AI platform with seven integrated agents. I evaluated how the platform responded to attempts to bypass its safeguards and documented when it required human approval.",
       "I shared my findings with the VP of Application Development. The findings informed updates to the platform’s safeguards and helped clarify which actions should require a person’s approval.",

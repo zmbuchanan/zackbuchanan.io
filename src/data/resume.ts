@@ -74,7 +74,6 @@ export const roles = [
   {
     id: "cloud-security",
     organization: "Amazon Web Services (AWS)",
-    caseStudyLabel: "Read the cloud security testing case study",
     period: "May 2026 – Aug 2026",
     title: "Cloud Support Engineer Intern, Containers Team",
     location: "Dallas, TX",
@@ -89,7 +88,6 @@ export const roles = [
   {
     id: "universal-plant-services",
     organization: "DYOPATH – Universal Plant Services",
-    caseStudyLabel: "Read the AI safeguards case study",
     period: "Jan 2026 – May 2026",
     title: "AI Security & IT Support Analyst",
     location: "Houston, TX",
@@ -105,7 +103,6 @@ export const roles = [
   {
     id: "sagemaker",
     organization: "INEOS Energy Petroleum USA",
-    caseStudyLabel: "Read the SageMaker data licensing case study",
     period: "May 2025 – Oct 2025",
     title: "IT Systems Engineer",
     location: "Houston, TX",
@@ -122,7 +119,6 @@ export const roles = [
   {
     id: "file-share",
     organization: "DYOPATH – CNOOC Petroleum USA",
-    caseStudyLabel: "Read the file-access case study",
     period: "May 2022 – Apr 2025",
     title: "Dedicated Strategic Account Systems Engineer",
     location: "Houston, TX",
@@ -149,7 +145,6 @@ export const roles = [
   {
     id: "leader-follower",
     organization: "United States Army",
-    caseStudyLabel: "Read the Leader-Follower communications case study",
     period: "Nov 2017 – Jul 2020",
     title: "Signal Support Systems Specialist / Company Communications Representative",
     location: "Fort Polk, LA",
