@@ -1,31 +1,71 @@
 (() => {
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-  const storageKey = "portfolio-header-destination";
   const root = document.documentElement;
   const navigationType = performance.getEntriesByType("navigation")[0]?.type;
-  const clearTransition = () => delete root.dataset.headerTransition;
+  const clearTransition = () => {
+    delete root.dataset.headerTransition;
+    delete root.dataset.headerLink;
+    delete root.dataset.sectionPending;
+  };
 
-  // Remember internal links even when the browser omits the referrer.
+  // Read the one-time destination saved by section-navigation before the first paint.
   let fromSite = document.referrer.startsWith(location.origin + "/");
+  let pointerArrival = false;
   try {
-    const storedDestination = sessionStorage.getItem(storageKey);
-    sessionStorage.removeItem(storageKey);
+    const storedDestination = sessionStorage.getItem("portfolio-header-destination");
+    sessionStorage.removeItem("portfolio-header-destination");
     const pending = JSON.parse(storedDestination);
-    if (pending?.url === location.href && pending.expires > Date.now()) fromSite = true;
+    if (pending?.url === location.href && pending.expires > Date.now()) {
+      fromSite = true;
+      pointerArrival = pending.pointer;
+      if (pending.header) root.dataset.headerLink = "";
+    }
   } catch {
     // Normal links still work if browser storage is unavailable.
   }
 
   const isHome = location.pathname === "/";
   const freshPage = navigationType === "navigate" || navigationType === "reload";
-  if (!isHome && motion.matches && !location.hash && freshPage) {
-    const params = new URLSearchParams(location.search);
-    // Section links carry their destination even when the referrer is private.
-    if (params.has("article") || params.has("role")) {
-      root.dataset.headerTransition = "scroll";
-    } else if (params.has("project") || (navigationType === "navigate" && fromSite) || root.hasAttribute("data-animate-on-load")) {
-      root.dataset.headerTransition = "fallback";
-    }
+  const url = new URL(location.href);
+  const parameter = ["article", "project", "role"].find(key => url.searchParams.has(key));
+  const internalLink = navigationType === "navigate" && fromSite;
+  if (!isHome && motion.matches && !location.hash && freshPage &&
+      (parameter || internalLink || root.hasAttribute("data-animate-on-load"))) {
+    root.dataset.headerTransition = "fallback";
+  }
+
+  // Position the destination before revealing it. The entrance supplies the only visible movement.
+  function positionSection() {
+    const target = document.getElementById(url.searchParams.get(parameter));
+    if (target?.dataset.scrollTarget !== parameter) return;
+    target.scrollIntoView({ behavior: "instant", block: "start" });
+    return target;
+  }
+
+  if (parameter && !url.hash && freshPage) {
+    root.dataset.sectionPending = "";
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const target = positionSection();
+        if (!target) return;
+        // A late font swap can change the height of every preceding section.
+        await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 800))]);
+        if (url.href !== location.href || !root.hasAttribute("data-section-pending")) return;
+        positionSection();
+        const oldURL = url.href;
+        url.searchParams.delete(parameter);
+        if (parameter !== "article") url.hash = target.id;
+        history.replaceState(history.state, "", url);
+        if (pointerArrival) {
+          target.dataset.pointerArrival = "";
+          target.addEventListener("blur", () => delete target.dataset.pointerArrival, { once: true });
+        }
+        target.focus({ preventScroll: true });
+        if (url.hash) window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: url.href }));
+      } finally {
+        delete root.dataset.sectionPending;
+      }
+    }, { once: true });
   }
 
   // The homepage has its own synchronized entrance, including returns via the logo.
@@ -53,22 +93,9 @@
     }, { once: true });
   }
 
-  document.addEventListener("click", event => {
-    if (!motion.matches || event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target instanceof Element && event.target.closest(".masthead a[href], a[data-page-link]");
-    if (!link || link.origin !== location.origin || link.pathname === location.pathname ||
-        link.hash || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
-
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify({ url: link.href, expires: Date.now() + 10000 }));
-    } catch {
-      // Let the browser follow the link normally.
-    }
-  });
-
   // Use the same entrance on a native snapshot when a browser supplies one.
   window.addEventListener("pagereveal", event => {
+    if (root.hasAttribute("data-section-pending")) positionSection();
     const transition = event.viewTransition;
     if (!transition) return;
     if (root.dataset.headerTransition !== "fallback") {
@@ -86,7 +113,7 @@
       for (const animation of animations) animation.pause();
       const ready = performance.now();
       function playAfterPaint() {
-        if (performance.now() - ready < 16) {
+        if (root.hasAttribute("data-section-pending") || performance.now() - ready < 16) {
           requestAnimationFrame(playAfterPaint);
           return;
         }

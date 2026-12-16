@@ -23,7 +23,8 @@
   --muted: #4e5660;
   --rule: #d3d2ca;
   --display: "DM Serif Text", Georgia, serif;
-  --header-page-motion: header-page-enter 300ms cubic-bezier(.25, 0, .15, 1);
+  --page-rise: 24px;
+  --header-page-motion: header-page-enter 450ms cubic-bezier(.38, 0, .22, 1);
   font-family: "DM Sans", "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -59,17 +60,17 @@
   ::view-transition-new(*) { animation: none; }
 
   /* Keep this rule parseable without support for view-transition pseudo-elements. */
-  :root[data-header-transition="fallback"] #main {
+  :root[data-header-link] { --page-rise: 36px; }
+  :root[data-header-transition="fallback"][data-section-pending] #main { opacity: 0; }
+  :root[data-header-transition="fallback"]:not([data-section-pending]) #main {
     animation: var(--header-page-motion) backwards;
   }
-  /* Article and résumé links fade while scrolling to the requested heading. */
-  :root[data-header-transition="scroll"] #main { animation: content-fade 300ms cubic-bezier(.25, 0, .15, 1) backwards; }
   :root[data-header-transition="native"]::view-transition-old(root) {
-    animation: header-page-exit 125ms ease-out both;
+    animation: header-page-exit 160ms ease-out both;
     mix-blend-mode: normal;
   }
   :root[data-header-transition="native"]::view-transition-new(root) {
-    animation: var(--header-page-motion) 50ms backwards;
+    animation: var(--header-page-motion) 30ms backwards;
     mix-blend-mode: normal;
   }
 }
@@ -82,8 +83,9 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes header-page-enter {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(var(--page-rise)); }
+  55% { opacity: 1; }
+  to { transform: translateY(0); }
 }
 @keyframes header-page-exit {
   from { opacity: 1; }
@@ -99,6 +101,7 @@ body {
 }
 main { flex: 1 0 auto; display: flex; flex-direction: column; }
 :focus-visible { outline: 2px solid #336396; outline-offset: 4px; }
+[data-scroll-target][data-pointer-arrival]:focus { outline: none; }
 ::selection { color: #fff; background: var(--navy); }
 .site-width, .page-shell { width: min(72rem, calc(100% - clamp(2.5rem, 10vw, 10rem))); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 20; left: 1rem; top: .75rem; padding: .7rem 1rem; background: white; transform: translateY(-200%); }

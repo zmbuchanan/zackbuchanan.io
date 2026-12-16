@@ -28,8 +28,17 @@ const { heading, label, sections, writing } = Astro.props;
     section: document.getElementById(link.hash.slice(1))!,
   }));
   const masthead = document.querySelector<HTMLElement>(".masthead");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let scrollFrame = 0;
   let current: HTMLAnchorElement | undefined;
   let anchor: { target: HTMLElement; link: HTMLAnchorElement; arrived: boolean } | undefined;
+
+  function sectionPosition(target: HTMLElement) {
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - margin;
+    const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    return Math.max(0, Math.min(maxScroll, top));
+  }
 
   function readingLink() {
     const height = document.documentElement.clientHeight;
@@ -38,8 +47,7 @@ const { heading, label, sections, writing } = Astro.props;
 
     // Two different anchors can land at the same scroll position on a tall screen.
     if (anchor) {
-      const margin = parseFloat(getComputedStyle(anchor.target).scrollMarginTop) || 0;
-      const destination = Math.max(0, Math.min(maxScroll, anchor.target.getBoundingClientRect().top + y - margin));
+      const destination = sectionPosition(anchor.target);
       if (Math.abs(destination - y) <= 1) {
         anchor.arrived = true;
         return anchor.link;
@@ -78,18 +86,60 @@ const { heading, label, sections, writing } = Astro.props;
     updateMarker();
   }
 
-  // A repeated click on the same fragment does not fire hashchange.
-  for (const { link } of entries) {
+  function stopScroll() {
+    if (!scrollFrame) return;
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    anchor = undefined;
+  }
+
+  function scrollToSection(section: HTMLElement) {
+    const start = window.scrollY;
+    const distance = Math.abs(sectionPosition(section) - start);
+    // Allow more time for longer trips, with gentle acceleration and deceleration.
+    const duration = Math.min(1700, 500 + 240 * distance / window.innerHeight);
+    let elapsed = 0;
+    let previous: number | undefined;
+    function step(now: number) {
+      // A delayed frame should slow the scroll briefly instead of skipping ahead.
+      elapsed += Math.min(25, now - (previous ?? now));
+      previous = now;
+      const progress = reducedMotion.matches || distance < 1 ? 1 : Math.min(1, elapsed / duration);
+      const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+      const top = start + (sectionPosition(section) - start) * eased;
+      window.scrollTo({ top, behavior: "instant" });
+      if (progress < 1) {
+        scrollFrame = requestAnimationFrame(step);
+        return;
+      }
+      scrollFrame = 0;
+      if (!section.hasAttribute("tabindex")) section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+      updateMarker();
+    }
+    scrollFrame = requestAnimationFrame(step);
+  }
+
+  for (const { link, section } of entries) {
     link.addEventListener("click", event => {
-      if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) selectAnchor(link.hash);
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!section || reducedMotion.matches) return;
+      event.preventDefault();
+      stopScroll();
+      if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
+      selectAnchor(link.hash);
+      scrollToSection(section);
     });
+  }
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "popstate", "pagehide"]) {
+    window.addEventListener(event, stopScroll, { passive: true });
   }
   selectAnchor(location.hash);
   window.addEventListener("scroll", updateMarker, { passive: true });
   window.addEventListener("resize", updateMarker);
   window.addEventListener("hashchange", () => selectAnchor(location.hash));
   window.addEventListener("scrollend", () => {
-    if (!anchor?.arrived) anchor = undefined;
+    if (!scrollFrame && !anchor?.arrived) anchor = undefined;
   });
   window.addEventListener("pageshow", updateMarker);
   desktop.addEventListener("change", updateMarker);
