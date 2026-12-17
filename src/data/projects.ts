@@ -35,9 +35,9 @@ export const projects = [
   },
   {
     id: "file-share",
-    label: "PowerShell File Access",
+    label: "File Access Recovery",
     company: "CNOOC Petroleum USA",
-    discipline: "PowerShell Automation",
+    discipline: "Incident Response & Automation",
     title: "Restoring Access to Files After a Migration",
     paragraphs: [
       "After a file-share migration, engineers couldn’t open partner documentation for almost any of their wells. More than 5,000 files were affected across a 20 PB share. I traced the problem to file paths that had grown too long and worked with the engineers to decide which folders they needed back first.",

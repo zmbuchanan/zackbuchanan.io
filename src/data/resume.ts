@@ -106,7 +106,7 @@ export const roles = [
     period: "May 2025 – Oct 2025",
     title: "IT Systems Engineer",
     location: "Houston, TX",
-    overview: "Before the acquisition, I guided a data scientist in using Amazon SageMaker to identify geophysical records scattered throughout a 20 PB file share. Keeping those records after joining the acquiring organization would have posed a vendor licensing risk. During a post-acquisition cutover, I also coordinated the migration of six on-premises servers to Azure with zero downtime.",
+    overview: "I coordinated the migration of six on-premises servers to Azure during a post-acquisition cutover, with zero downtime. Before the acquisition, I guided a data scientist in using Amazon SageMaker to identify geophysical records scattered throughout a 20 PB file share that would have posed a vendor licensing risk if the acquiring organization kept them.",
     bullets: [
       "Scoped the training data and guided a data scientist in using Amazon SageMaker to identify geophysical records across a 20 PB file share. The vendor licensing risk applied only if the acquiring organization kept the flagged records.",
       "Migrated 6 on-premises servers, Teams telephony, and legacy services into Azure with zero downtime during a post-acquisition cutover for a 50-user subsidiary.",
@@ -122,7 +122,7 @@ export const roles = [
     period: "May 2022 – Apr 2025",
     title: "Dedicated Strategic Account Systems Engineer",
     location: "Houston, TX",
-    overview: "I began preparing quarterly compliance reports for CNOOC as a service desk analyst and continued after becoming the company’s dedicated systems engineer. In that role, I standardized endpoint and access policies for the organization. After a file-share migration left thousands of files inaccessible, I used PowerShell to shorten overlong paths and restore access.",
+    overview: "After a file-share migration left thousands of files inaccessible, I worked with engineers to prioritize the folders they needed most. I used PowerShell to restore access and asked them to verify that they could open their files before I expanded the fix across the share. As CNOOC’s dedicated systems engineer, I also standardized endpoint and access policies and continued the quarterly compliance reporting I’d started as a service desk analyst.",
     bullets: [
       "Served as sole dedicated engineer for CNOOC Petroleum USA, supporting 70 endpoints and 50 users across 1 site and integrating with North American support centers in Calgary for SAP operations.",
       "Raised device compliance from 15% to 80% by integrating Microsoft Intune and Defender with Entra ID and managing USB-access exceptions for approved stakeholders.",
