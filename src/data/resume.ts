@@ -89,7 +89,7 @@ export const roles = [
     id: "universal-plant-services",
     organization: "DYOPATH – Universal Plant Services",
     period: "Jan 2026 – May 2026",
-    title: "AI Security & IT Support Analyst",
+    title: "Field Service Technician",
     location: "Houston, TX",
     overview: "I ran authorized red-team tests on an enterprise AI platform and shared my findings with the VP of Application Development. The findings informed updates to platform safeguards and helped clarify when an action should require human approval. I also supported IT operations for approximately 2,500 employees and contractors and provided on-site technical support to executives at headquarters.",
     bullets: [
