@@ -148,11 +148,11 @@ export const roles = [
     period: "Nov 2017 – Jul 2020",
     title: "Signal Support Systems Specialist / Company Communications Representative",
     location: "Fort Polk, LA",
-    overview: "I led 180 soldiers through radio installation and testing for the Army’s Leader-Follower vehicle program. I also introduced an equipment assignment process and managed $1.3 million in communications equipment with zero loss or damage over 2.5 years.",
+    overview: "I led over 150 soldiers through radio installation and testing for the Army’s Leader-Follower vehicle program. I also introduced an equipment assignment process and managed $1.3 million in communications equipment with zero loss or damage over 2.5 years.",
     bullets: [
       "Managed $1.3 million in communications equipment with zero loss or damage over a 2.5-year period and introduced an operator-assignment process that improved accountability.",
       "Restored communications maintenance records from noncompliance to the most current status, the top unit among 5 companies.",
-      "Directed 180 soldiers during deployment and testing of radio systems for the Army's Leader-Follower autonomous vehicle program, achieving 100% operational readiness on vehicles with no pre-existing communications equipment."
+      "Directed over 150 soldiers during deployment and testing of radio systems for the Army's Leader-Follower autonomous vehicle program, achieving 100% operational readiness on vehicles with no pre-existing communications equipment."
     ]
   }
 ];

@@ -51,7 +51,7 @@ export const projects = [
     discipline: "Communications Leadership",
     title: "Bringing Radio Communications to the Leader-Follower Fleet",
     paragraphs: [
-      "Our unit was the first in the Army to test the Leader-Follower program’s autonomous trucks. They arrived without communications equipment. As the company communications representative, I led 180 soldiers through radio installation and testing to get the trucks ready to operate together.",
+      "Our unit was the first in the Army to test the Leader-Follower program’s autonomous trucks. They arrived without communications equipment. As the company communications representative, I led over 150 soldiers through radio installation and testing to get the trucks ready to operate together.",
       "Every truck in the test group was ready to operate with its new radios, and our unit began driving them regularly in convoys of up to 60 vehicles.",
     ],
   },
