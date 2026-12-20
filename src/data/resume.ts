@@ -1,6 +1,6 @@
 export const profile = {
   name: "Zack Buchanan",
-  tagline: "Cloud & Enterprise Infrastructure | AI & Security Engineering",
+  tagline: "Systems Engineering | Reliability, Incident Response & Technical Leadership",
   location: "Houston, TX",
   email: "zack@zackbuchanan.io",
   linkedin: "https://www.linkedin.com/in/zackbuchanan/",
@@ -9,13 +9,13 @@ export const profile = {
   clearance: "Previously held Secret security clearance"
 };
 
-export const summary = "Cloud and security engineer with experience across AWS, Azure, and on-premises infrastructure. My work includes AI red-team testing, validating cloud security controls, and automating enterprise IT. Experienced in managed service support, serving as a dedicated technical resource for enterprise clients, assessing environments for security, compliance, lifecycle, licensing, and infrastructure risks while translating findings into actionable recommendations for technical and business stakeholders. Combines hands-on systems engineering experience with strong documentation, cross-functional coordination, and executive-level communication to improve environment health, supportability, and long-term technology planning.";
+export const summary = "Systems engineer focused on infrastructure reliability and incident response, with experience across AWS, Azure, and on-premises environments. Coordinated a zero-downtime Azure migration and restored access to thousands of files after a migration, working with engineers to prioritize critical folders and verify the fix before expanding the rollout. Validated AWS security controls through repeat testing and briefed application leadership on findings from authorized AI security testing.";
 
 export const accomplishments = [
-  "Remediated five intentionally seeded vulnerabilities in an AWS test environment.",
-  "Red-teamed an enterprise AI platform, informing safeguard updates and clarifying which actions required human approval.",
-  "Guided a SageMaker review of a 20 PB file share, flagging geophysical records that would pose a licensing risk if kept after the acquisition.",
-  "Restored access to thousands of files by automating fixes for overlong paths with PowerShell."
+  "Restored access to more than 5,000 files after a migration by prioritizing critical folders with engineers and verifying access before expanding the PowerShell fix.",
+  "Coordinated the post-acquisition migration of six on-premises servers to Azure with zero downtime.",
+  "Led over 150 soldiers through radio installation and testing for the Army’s Leader-Follower program, achieving full communications readiness across the test fleet.",
+  "Built an AWS security testing platform that remediated five deliberately seeded vulnerabilities and blocked every repeat attack in follow-up testing."
 ];
 
 export const education = {
