@@ -25,6 +25,7 @@
   --display: "DM Serif Text", Georgia, serif;
   --page-rise: 24px;
   --page-fade: 220ms ease-out;
+  --mobile-menu-fade-ms: 120;
   --header-page-motion:
     header-page-enter 450ms cubic-bezier(.38, 0, .22, 1) backwards,
     content-fade var(--page-fade) backwards;
@@ -62,6 +63,15 @@
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none; }
+  :root[data-mobile-menu-snapshot] .mobile-menu nav { view-transition-name: mobile-menu-exit; }
+  :root[data-mobile-menu-snapshot] .mobile-menu::details-content {
+    content-visibility: visible;
+    opacity: var(--mobile-menu-exit-opacity);
+    transition: none;
+  }
+  :root[data-header-transition="native"]::view-transition-old(mobile-menu-exit) {
+    animation: mobile-menu-exit var(--mobile-menu-exit-duration, 0ms) ease-out both;
+  }
 
   /* Keep this rule parseable without support for view-transition pseudo-elements. */
   :root[data-header-link] { --page-rise: 36px; }
@@ -72,10 +82,12 @@
   }
   :root[data-header-transition="native"]::view-transition-old(root) {
     animation: header-page-exit var(--page-fade) both;
+    animation-delay: var(--mobile-menu-exit-duration, 0ms);
     mix-blend-mode: plus-lighter;
   }
   :root[data-header-transition="native"]::view-transition-new(root) {
     animation: var(--header-page-motion);
+    animation-delay: var(--mobile-menu-exit-duration, 0ms);
     mix-blend-mode: plus-lighter;
   }
 }
@@ -93,6 +105,10 @@
 }
 @keyframes header-page-exit {
   from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes mobile-menu-exit {
+  from { opacity: var(--mobile-menu-exit-opacity, 0); }
   to { opacity: 0; }
 }
 body {
@@ -185,6 +201,19 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .mobile-menu[open] .hamburger i:last-child { transform: translateY(-6px) rotate(-45deg); }
 .mobile-menu nav { position: absolute; top: calc(100% - .1rem); right: 0; width: min(16rem, 100%); max-height: 75dvh; overflow: auto; padding: .45rem; background: var(--paper); border: 1px solid var(--rule); border-radius: .35rem; box-shadow: 0 .6rem 1.2rem #233a5815; }
 .mobile-menu nav a { display: block; padding: .75rem 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu::details-content {
+    opacity: 0;
+    --mobile-menu-fade-time: calc(var(--mobile-menu-fade-ms) * 1ms);
+    transition: opacity var(--mobile-menu-fade-time) ease-out,
+      content-visibility var(--mobile-menu-fade-time) allow-discrete;
+  }
+  .mobile-menu[open]::details-content {
+    opacity: 1;
+    transition: none;
+  }
+  .mobile-menu:not([open]) nav { pointer-events: none; interactivity: inert; }
+}
 @media (max-width: 47.999rem) {
   .hero { padding-block: clamp(.75rem, 12svh - 4.25rem, 2.5rem); }
   .hero-intro {

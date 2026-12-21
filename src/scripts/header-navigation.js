@@ -1,28 +1,59 @@
 (() => {
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const root = document.documentElement;
+  const destinationKey = "portfolio-header-destination";
   const navigationType = performance.getEntriesByType("navigation")[0]?.type;
   const clearTransition = () => {
     delete root.dataset.headerTransition;
     delete root.dataset.headerLink;
     delete root.dataset.sectionPending;
+    delete root.dataset.mobileMenuSnapshot;
+    root.style.removeProperty("--mobile-menu-exit-duration");
+    root.style.removeProperty("--mobile-menu-exit-opacity");
   };
 
   // Read the one-time destination saved by section-navigation before the first paint.
   let fromSite = document.referrer.startsWith(location.origin + "/");
   let pointerArrival = false;
+  let menuExit;
   try {
-    const storedDestination = sessionStorage.getItem("portfolio-header-destination");
-    sessionStorage.removeItem("portfolio-header-destination");
+    const storedDestination = sessionStorage.getItem(destinationKey);
+    sessionStorage.removeItem(destinationKey);
     const pending = JSON.parse(storedDestination);
     if (pending?.url === location.href && pending.expires > Date.now()) {
       fromSite = true;
       pointerArrival = pending.pointer;
       if (pending.header) root.dataset.headerLink = "";
+      menuExit = pending.menuExit;
     }
   } catch {
     // Normal links still work if browser storage is unavailable.
   }
+
+  // Capture the closing panel separately if the next document is ready early.
+  // The browser can keep loading the destination while the live panel fades.
+  window.addEventListener("pageswap", event => {
+    if (!event.viewTransition || !motion.matches) return;
+    try {
+      const pending = JSON.parse(sessionStorage.getItem(destinationKey));
+      if (typeof pending?.menuClosedAt !== "number" || pending.url !== event.activation?.entry?.url) return;
+      const menu = document.querySelector(".mobile-menu");
+      if (!menu || menu.open) return;
+      const style = getComputedStyle(menu, "::details-content");
+      const opacity = Number(style.opacity);
+      if (opacity <= 0 || style.contentVisibility === "hidden") return;
+
+      const fadeTime = parseFloat(style.getPropertyValue("--mobile-menu-fade-ms"));
+      const duration = fadeTime - (performance.now() - pending.menuClosedAt);
+      if (!(duration > 0)) return;
+
+      sessionStorage.setItem(destinationKey, JSON.stringify({ ...pending, menuExit: { opacity, duration } }));
+      root.style.setProperty("--mobile-menu-exit-opacity", opacity);
+      root.dataset.mobileMenuSnapshot = "";
+    } catch {
+      // Use the normal transition if the menu snapshot cannot be handed off.
+    }
+  });
 
   const isHome = location.pathname === "/";
   const freshPage = navigationType === "navigate" || navigationType === "reload";
@@ -149,6 +180,10 @@
       return;
     }
     root.dataset.headerTransition = "native";
+    if (menuExit && Number.isFinite(menuExit.duration) && Number.isFinite(menuExit.opacity)) {
+      root.style.setProperty("--mobile-menu-exit-duration", `${menuExit.duration}ms`);
+      root.style.setProperty("--mobile-menu-exit-opacity", menuExit.opacity);
+    }
     keepHeaderInteractive(transition);
     transition.ready.then(() => {
       // Firefox can consume most of the animation while painting the long résumé.

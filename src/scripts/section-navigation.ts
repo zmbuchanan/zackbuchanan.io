@@ -9,6 +9,7 @@ document.addEventListener("click", event => {
 
   const inHeader = !!link.closest(".masthead");
   const menu = link.closest<HTMLDetailsElement>(".mobile-menu");
+  const menuClosedAt = menu?.open ? performance.now() : undefined;
   if (menu) menu.open = false;
 
   if (link.pathname === location.pathname) {
@@ -36,6 +37,7 @@ document.addEventListener("click", event => {
       url: destination.href,
       header: inHeader,
       pointer: event.detail > 0,
+      menuClosedAt,
       expires: Date.now() + 10000,
     }));
   } catch {
