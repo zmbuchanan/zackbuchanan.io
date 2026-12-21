@@ -8,15 +8,14 @@ document.addEventListener("click", event => {
       (link.target && link.target !== "_self")) return;
 
   const inHeader = !!link.closest(".masthead");
+  const menu = link.closest<HTMLDetailsElement>(".mobile-menu");
+  if (menu) menu.open = false;
+
   if (link.pathname === location.pathname) {
     // Compare paths so Writing still opens the full list from an article.
     if (inHeader && !link.hash && !link.search) {
       event.preventDefault();
-      const menu = link.closest<HTMLDetailsElement>(".mobile-menu");
-      if (menu) {
-        menu.open = false;
-        menu.querySelector("summary")?.focus({ preventScroll: true });
-      }
+      menu?.querySelector("summary")?.focus({ preventScroll: true });
     }
     return;
   }
