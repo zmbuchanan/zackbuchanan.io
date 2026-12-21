@@ -8,7 +8,7 @@ document.addEventListener("click", event => {
       (link.target && link.target !== "_self")) return;
 
   const inHeader = !!link.closest(".masthead");
-  const menu = link.closest<HTMLDetailsElement>(".mobile-menu");
+  const menu = link.closest(".mobile-menu")?.querySelector("details");
   const menuClosedAt = menu?.open ? performance.now() : undefined;
   if (menu) menu.open = false;
 

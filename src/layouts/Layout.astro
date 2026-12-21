@@ -49,12 +49,16 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
         <nav class="desktop-nav" aria-label="Main navigation">
           {links.map(({ href, label }) => <a href={href} aria-current={currentPath === href.slice(0, -1) ? 'page' : undefined}>{label}</a>)}
         </nav>
-        <details class="mobile-menu">
-          <summary aria-label="Navigation menu"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
-          <nav aria-label="Mobile navigation">
-            {links.map(({ href, label }) => <a href={href} aria-current={currentPath === href.slice(0, -1) ? 'page' : undefined}>{label}</a>)}
+        <div class="mobile-menu">
+          <details>
+            <summary aria-label="Navigation menu" aria-controls="mobile-navigation"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+          </details>
+          <nav id="mobile-navigation" aria-label="Mobile navigation">
+            <div class="mobile-menu-panel">
+              {links.map(({ href, label }) => <a href={href} aria-current={currentPath === href.slice(0, -1) ? 'page' : undefined}>{label}</a>)}
+            </div>
           </nav>
-        </details>
+        </div>
       </div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
@@ -72,16 +76,24 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
     <script>
       import '../scripts/section-navigation';
 
-      const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
-      if (menu) {
+      const menu = document.querySelector<HTMLElement>('.mobile-menu');
+      const disclosure = menu?.querySelector('details');
+      const panel = menu?.querySelector('nav');
+      if (menu && disclosure && panel) {
+        const syncMenuAccess = () => {
+          panel.inert = !disclosure.open;
+          if (disclosure.open) delete document.documentElement.dataset.mobileMenuArrival;
+        };
+        disclosure.addEventListener('toggle', syncMenuAccess);
+        syncMenuAccess();
         document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && menu.open) {
-            menu.open = false;
+          if (event.key === 'Escape' && disclosure.open) {
+            disclosure.open = false;
             menu.querySelector('summary')?.focus();
           }
         });
         document.addEventListener('click', (event) => {
-          if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+          if (event.target instanceof Node && !menu.contains(event.target)) disclosure.open = false;
         });
         // A wider substitute font or text-only zoom can run out of room before 52rem.
         const row = menu.parentElement!;
@@ -91,7 +103,7 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
           const gap = parseFloat(getComputedStyle(row).columnGap);
           const required = brand.offsetWidth + gap + links.offsetWidth;
           row.toggleAttribute('data-compact', required > row.clientWidth);
-          if (!menu.offsetWidth) menu.open = false;
+          if (!menu.offsetWidth) disclosure.open = false;
         });
         for (const element of [row, brand, links]) observer.observe(element);
       }

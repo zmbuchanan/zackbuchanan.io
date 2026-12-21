@@ -8,8 +8,9 @@
     delete root.dataset.headerLink;
     delete root.dataset.sectionPending;
     delete root.dataset.mobileMenuSnapshot;
+    delete root.dataset.mobileMenuArrival;
     root.style.removeProperty("--mobile-menu-exit-duration");
-    root.style.removeProperty("--mobile-menu-exit-opacity");
+    root.style.removeProperty("--mobile-menu-exit-clip");
   };
 
   // Read the one-time destination saved by section-navigation before the first paint.
@@ -30,28 +31,42 @@
     // Normal links still work if browser storage is unavailable.
   }
 
-  // Capture the closing panel separately if the next document is ready early.
-  // The browser can keep loading the destination while the live panel fades.
-  window.addEventListener("pageswap", event => {
-    if (!event.viewTransition || !motion.matches) return;
+  function setMenuExit(exit) {
+    root.style.setProperty("--mobile-menu-exit-duration", `${exit.duration}ms`);
+    root.style.setProperty("--mobile-menu-exit-clip", exit.clip);
+  }
+
+  function saveMenuExit(destination) {
+    if (!motion.matches) return;
     try {
       const pending = JSON.parse(sessionStorage.getItem(destinationKey));
-      if (typeof pending?.menuClosedAt !== "number" || pending.url !== event.activation?.entry?.url) return;
-      const menu = document.querySelector(".mobile-menu");
-      if (!menu || menu.open) return;
-      const style = getComputedStyle(menu, "::details-content");
-      const opacity = Number(style.opacity);
-      if (opacity <= 0 || style.contentVisibility === "hidden") return;
+      if (typeof pending?.menuClosedAt !== "number" || pending.expires < Date.now() ||
+          (destination && pending.url !== destination)) return;
+      const panel = document.querySelector(".mobile-menu details:not([open]) + nav");
+      if (!panel) return;
+      const style = getComputedStyle(panel);
+      const clip = style.clipPath;
+      if (style.visibility !== "visible" || !clip.startsWith("inset(")) return;
 
-      const fadeTime = parseFloat(style.getPropertyValue("--mobile-menu-fade-ms"));
-      const duration = fadeTime - (performance.now() - pending.menuClosedAt);
+      const menuTime = parseFloat(style.getPropertyValue("--mobile-menu-motion-ms"));
+      const duration = menuTime - (performance.now() - pending.menuClosedAt);
       if (!(duration > 0)) return;
 
-      sessionStorage.setItem(destinationKey, JSON.stringify({ ...pending, menuExit: { opacity, duration } }));
-      root.style.setProperty("--mobile-menu-exit-opacity", opacity);
-      root.dataset.mobileMenuSnapshot = "";
+      const exit = { clip, duration };
+      sessionStorage.setItem(destinationKey, JSON.stringify({ ...pending, menuExit: exit }));
+      return exit;
     } catch {
-      // Use the normal transition if the menu snapshot cannot be handed off.
+      // Use the normal transition if the closing menu cannot be handed off.
+    }
+  }
+
+  window.addEventListener("pageswap", event => {
+    if (!event.viewTransition || !event.activation?.entry?.url) return;
+    // Capture the closing panel separately if the destination is ready early.
+    const exit = saveMenuExit(event.activation.entry.url);
+    if (exit) {
+      setMenuExit(exit);
+      root.dataset.mobileMenuSnapshot = "";
     }
   });
 
@@ -63,6 +78,16 @@
   if (motion.matches && !location.hash && freshPage &&
       (parameter || internalLink || root.hasAttribute("data-animate-on-load"))) {
     root.dataset.headerTransition = "fallback";
+    if (menuExit && Number.isFinite(menuExit.duration) && typeof menuExit.clip === "string" &&
+        menuExit.clip.startsWith("inset(")) {
+      setMenuExit(menuExit);
+      root.dataset.mobileMenuArrival = "";
+      document.addEventListener("animationend", function finishMenuArrival(event) {
+        if (event.animationName !== "mobile-menu-exit" || !event.target.matches(".mobile-menu > nav")) return;
+        delete root.dataset.mobileMenuArrival;
+        document.removeEventListener("animationend", finishMenuArrival);
+      });
+    }
   }
 
   // Position the destination before revealing it. The entrance supplies the only visible movement.
@@ -180,10 +205,7 @@
       return;
     }
     root.dataset.headerTransition = "native";
-    if (menuExit && Number.isFinite(menuExit.duration) && Number.isFinite(menuExit.opacity)) {
-      root.style.setProperty("--mobile-menu-exit-duration", `${menuExit.duration}ms`);
-      root.style.setProperty("--mobile-menu-exit-opacity", menuExit.opacity);
-    }
+    delete root.dataset.mobileMenuArrival;
     keepHeaderInteractive(transition);
     transition.ready.then(() => {
       // Firefox can consume most of the animation while painting the long résumé.
@@ -212,5 +234,9 @@
     });
   });
 
-  window.addEventListener("pagehide", clearTransition);
+  window.addEventListener("pagehide", () => {
+    // Browsers without native transitions continue the panel's retraction on arrival.
+    if (!root.hasAttribute("data-mobile-menu-snapshot")) saveMenuExit();
+    clearTransition();
+  });
 })();
