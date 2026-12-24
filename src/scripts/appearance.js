@@ -1,40 +1,39 @@
-// Loaded synchronously from the site's own origin before first paint.
+// A same-origin, parser-blocking head script paints the saved or OS palette
+// before the header is parsed. The button never needs to be inserted or resized.
 (() => {
   const key = 'portfolio-appearance';
   const root = document.documentElement;
   const system = window.matchMedia('(prefers-color-scheme: dark)');
   function read() {
-    try { return localStorage.getItem(key); } catch { return null; }
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch { /* Storage may be blocked. */ }
+    return null;
   }
-  const valid = value => value === 'dark' || value === 'light' ? value : 'system';
-  let preference = valid(read());
-  function paint() {
-    const dark = preference === 'dark' || (preference === 'system' && system.matches);
-    root.dataset.theme = dark ? 'dark' : 'light';
+  let preference = read();
+  function paint(animate = false) {
+    const theme = preference ?? (system.matches ? 'dark' : 'light');
+    if (animate && root.dataset.theme !== theme) root.dataset.themeFade = '';
+    root.dataset.theme = theme;
+    const dark = theme === 'dark';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#151c26' : '#f8f6f1');
-    const select = document.getElementById('appearance');
-    if (select) {
-      select.value = preference;
-      select.title = 'Appearance · ' + select.selectedOptions[0].textContent;
-      select.parentElement.dataset.mode = preference;
+    const button = document.getElementById('appearance');
+    if (button) {
+      button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', button.title);
     }
   }
   paint();
-  system.addEventListener('change', paint);
+  system.addEventListener('change', () => { if (!preference) paint(true); });
   window.addEventListener('storage', event => {
-    if (event.key === null || event.key === key) { preference = valid(read()); paint(); }
+    if (event.key === null || event.key === key) { preference = read(); paint(true); }
   });
-  document.addEventListener('DOMContentLoaded', () => {
-    const select = document.getElementById('appearance');
-    select.parentElement.hidden = false;
-    select.addEventListener('change', () => {
-      preference = valid(select.value);
-      paint();
-      try {
-        if (preference === 'system') localStorage.removeItem(key);
-        else localStorage.setItem(key, preference);
-      } catch { /* The selection still works on this page. */ }
-    });
-    paint();
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || !event.target.closest('button#appearance')) return;
+    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    paint(true);
+    try { localStorage.setItem(key, preference); } catch { /* This page still updates. */ }
   });
+  document.addEventListener('DOMContentLoaded', () => paint(), { once: true });
 })();

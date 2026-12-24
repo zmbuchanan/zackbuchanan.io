@@ -173,7 +173,7 @@
 
       transition.skipTransition();
       const control = document.elementFromPoint(event.clientX, event.clientY)
-        ?.closest(".masthead a, .mobile-menu summary");
+        ?.closest(".masthead a, .masthead .appearance, .mobile-menu summary");
       if (!control) return;
       control.setPointerCapture(event.pointerId);
 
