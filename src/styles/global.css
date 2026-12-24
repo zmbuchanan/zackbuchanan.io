@@ -187,8 +187,10 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 }
 [id] { scroll-margin-top: 6.3rem; }
 @media (width < 52rem) {
-  .masthead { position: relative; }
-  .masthead-inner { min-height: 4.15rem; gap: clamp(.4rem, 2.25vw, 1rem); }
+  /* The viewport can briefly include the scrollbar during a page transition.
+     Resolve the control gap against the header's stable content box. */
+  .masthead { position: relative; container-type: inline-size; }
+  .masthead-inner { min-height: 4.15rem; gap: clamp(.4rem, 2.25cqi, 1rem); }
   .desktop-nav { display: none; }
   .mobile-menu { display: block; }
   [id] { scroll-margin-top: 1rem; }
@@ -263,7 +265,10 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 
 /* Keep the print stylesheet and the mark independent of screen contrast. */
 /* Reserve a fixed slot from first paint, including during page snapshots. */
-@media screen { html { scrollbar-gutter:stable; } }
+@media screen {
+  html { scrollbar-gutter: stable; }
+  @supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
+}
 .appearance { display:grid; place-items:center; flex:none; width:2.75rem; height:2.75rem; border-radius:.3rem; color:var(--navy); cursor:pointer; }
 :root:not([data-theme]) .appearance { visibility:hidden; }
 .appearance:hover { background:var(--surface); }
