@@ -5,6 +5,7 @@ import PageMetadata from '../components/PageMetadata.astro';
 import BackToTop from '../components/BackToTop.astro';
 import '../styles/global.css';
 import { profile } from '../data/resume';
+import appearance from '../scripts/appearance.js?url';
 import headerNavigation from '../scripts/header-navigation.js?url';
 
 type Props = ComponentProps<typeof PageMetadata> & {
@@ -31,6 +32,7 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f8f6f1" />
+    <script is:inline src={appearance}></script>
     <PageMetadata {...metadata} />
     <link rel="icon" type="image/svg+xml" sizes="any" href={monogramUrl} />
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -49,6 +51,16 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
         <nav class="desktop-nav" aria-label="Main navigation">
           {links.map(({ href, label }) => <a href={href} aria-current={currentPath === href.slice(0, -1) ? 'page' : undefined}>{label}</a>)}
         </nav>
+        <label class="appearance" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <g class="auto"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></g>
+            <g class="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>
+            <path class="dark" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+          </svg>
+          <select id="appearance" aria-label="Appearance">
+            <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+          </select>
+        </label>
         <div class="mobile-menu">
           <details>
             <summary aria-label="Navigation menu" aria-controls="mobile-navigation"><span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
@@ -101,11 +113,12 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
         const links = row.querySelector<HTMLElement>('.desktop-nav')!;
         const observer = new ResizeObserver(() => {
           const gap = parseFloat(getComputedStyle(row).columnGap);
-          const required = brand.offsetWidth + gap + links.offsetWidth;
+          const theme = row.querySelector<HTMLElement>('.appearance')!;
+          const required = brand.offsetWidth + gap + links.offsetWidth + (theme.hidden ? 0 : theme.offsetWidth + gap);
           row.toggleAttribute('data-compact', required > row.clientWidth);
           if (!menu.offsetWidth) disclosure.open = false;
         });
-        for (const element of [row, brand, links]) observer.observe(element);
+        for (const element of [row, brand, links, row.querySelector<HTMLElement>('.appearance')!]) observer.observe(element);
       }
     </script>
   </body>

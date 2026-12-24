@@ -46,18 +46,18 @@ const rolesWithCaseStudies = roles.map(role => ({
 </Layout>
 
 <style>
-  .experience-section { margin-top: clamp(2rem, 6vw, 4rem); border-top: 1px solid #b8bdc2; padding-top: 1.4rem; }
+  .experience-section { margin-top: clamp(2rem, 6vw, 4rem); border-top: 1px solid var(--rule); padding-top: 1.4rem; }
   .experience-section > h2 { margin-bottom: 1.4rem; }
   .timeline { list-style: none; padding: 0; margin: 0; }
   .timeline-row { display: grid; grid-template-columns: minmax(11rem, 24%) minmax(0, 1fr); gap: 1rem 2rem; padding: 1.35rem 0; }
-  .timeline-row + .timeline-row { border-top: 1px solid #d7d8d4; }
+  .timeline-row + .timeline-row { border-top: 1px solid var(--rule); }
   .timeline-row:last-child { padding-bottom: 0; }
-  .role-meta { color: #485360; font-size: .96rem; font-variant-numeric: tabular-nums; }
+  .role-meta { color: var(--muted); font-size: .96rem; font-variant-numeric: tabular-nums; }
   .role-meta p + p { margin-top: .3rem; }
   h3 { font-size: clamp(1.16rem, 2vw, 1.45rem); line-height: 1.35; font-weight: 620; letter-spacing: -.015em; }
   .role-link { display: block; width: fit-content; max-width: 100%; text-decoration-color: #8d99a7; text-decoration-thickness: 1px; }
   .role-link:hover { text-decoration-color: currentColor; }
-  .employer { color: #233a58; margin-top: .2rem; font-weight: 550; }
+  .employer { color: var(--navy); margin-top: .2rem; font-weight: 550; }
   .overview { max-width: 70ch; margin-top: .6rem; line-height: 1.65; }
   .case-link { display: inline-block; margin-top: .6rem; }
   .resume-link { margin-top: 1.85rem; }

@@ -125,8 +125,8 @@ const shareImage = cover && preview && {
   .prose :global(:is(td, th)) { border-bottom: 1px solid var(--rule); padding: .5rem 1rem .5rem 0; text-align: left; }
   .prose :global(pre) { padding: 1rem; overflow: auto; line-height: 1.55; }
   .prose :global(code) { font-size: .91em; }
-  .prose :global(:not(pre) > code) { padding: .1em .25em; background: #ebeae5; }
-  .prose :global(.code-bar) { display: flex; align-items: center; justify-content: flex-end; gap: .85rem; background: #e9e9e4; padding-inline: 1rem; font-size: .9rem; }
+  .prose :global(:not(pre) > code) { padding: .1em .25em; background: var(--surface); }
+  .prose :global(.code-bar) { display: flex; align-items: center; justify-content: flex-end; gap: .85rem; background: var(--surface); padding-inline: 1rem; font-size: .9rem; }
   .prose :global(.code-bar + pre) { margin-top: 0; }
   .prose :global(button) { color: var(--navy); font-weight: 650; padding-block: .6rem; cursor: pointer; flex: none; }
   .prose :global(button:hover) { text-decoration: underline; }
