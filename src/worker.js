@@ -1,4 +1,5 @@
 const htmlContentType = /^text\/html(?:\s*;|$)/i;
+const houstonYear = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric" });
 
 function isHtml(response) {
   return htmlContentType.test(response.headers.get("Content-Type") ?? "");
@@ -39,6 +40,12 @@ export default {
     headers.delete("ETag");
     headers.delete("Last-Modified");
 
-    return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
+    const response = new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
+    if (!asset.body || request.method === "HEAD") return response;
+
+    // Keep the initial HTML current even if the static build is from a prior year.
+    return new HTMLRewriter().on("[data-copyright-year]", {
+      element(element) { element.setInnerContent(houstonYear.format(Date.now())); },
+    }).transform(response);
   },
 };
