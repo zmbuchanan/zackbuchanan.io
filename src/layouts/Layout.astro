@@ -13,6 +13,7 @@ type Props = ComponentProps<typeof PageMetadata> & {
 };
 
 const { animateOnLoad, ...metadata } = Astro.props;
+const copyrightYear = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric' }).format();
 const monogramUrl = '/favicon.svg?v=3';
 // Embed the same artwork at build time so the header never waits on an image request.
 const monogram = readFileSync('public/favicon.svg', 'utf8');
@@ -76,7 +77,7 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
     <footer class="site-footer">
       <div class="site-width footer-inner">
         <span>Houston, Texas</span>
-        <span class="footer-copyright">© 2026 {profile.name}</span>
+        <span class="footer-copyright">© <span data-copyright-year>{copyrightYear}</span> {profile.name}</span>
         <div>
           <a href={'mailto:' + profile.email} aria-label={`Email ${profile.name}`}>Email</a>
           <a href={profile.linkedin} target="_blank" rel="me noopener" aria-label={`LinkedIn profile for ${profile.name} (opens in a new tab)`}>LinkedIn</a>
@@ -85,6 +86,25 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
     </footer>
     <script>
       import '../scripts/section-navigation';
+
+      const year = document.querySelector<HTMLElement>('[data-copyright-year]');
+      if (year) {
+        const formatter = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric' });
+        const hour = 3_600_000;
+        let timer: number;
+        const refreshYear = () => {
+          window.clearTimeout(timer);
+          if (document.hidden) return;
+          const now = Date.now();
+          const current = formatter.format(now);
+          if (year.textContent !== current) year.textContent = current;
+          // Align with the next hour so an open page changes at midnight in Houston.
+          timer = window.setTimeout(refreshYear, hour - now % hour);
+        };
+        refreshYear();
+        document.addEventListener('visibilitychange', refreshYear);
+        window.addEventListener('pageshow', refreshYear);
+      }
 
       const menu = document.querySelector<HTMLElement>('.mobile-menu');
       const disclosure = menu?.querySelector('details');
