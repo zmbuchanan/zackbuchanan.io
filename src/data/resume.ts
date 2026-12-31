@@ -136,7 +136,7 @@ export const roles = [
     period: "Apr 2021 – May 2022",
     title: "Senior Analyst",
     location: "Houston, TX",
-    overview: "I patched hundreds of servers within a six-hour SLA and resolved issues after deployment. I also helped reduce average handle time from four hours to two and a half through process improvements, documentation, and analyst training.",
+    overview: "While working a weekend shift, I identified and escalated a ransomware attack within ten minutes of receiving what initially appeared to be a routine support call. I also patched hundreds of servers within a six-hour SLA and helped reduce average handle time from four hours to two and a half through process improvements, documentation, and analyst training.",
     bullets: [
       "Patched over 1,000 servers for hundreds of MSP clients within a 6-hour SLA, monitoring failures and resolving post-deployment issues.",
       "Reduced average handle time from 4 hours to 2.5 hours (~38%) by driving process improvements, knowledge documentation, and analyst training."

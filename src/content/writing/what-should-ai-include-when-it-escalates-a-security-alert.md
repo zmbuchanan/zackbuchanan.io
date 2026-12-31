@@ -5,6 +5,7 @@ category: AI Security
 published: "2026-12-16"
 draft: false
 keywords: [AI triage, security alerts, incident response, ransomware prevention, Microsoft Sentinel, on-call handoffs]
+relatedWork: [service-desk]
 cover:
   src: "./images/what-should-ai-include-when-it-escalates-a-security-alert.png"
   alt: "Three cards showing a laptop, an ID badge, and a shared folder beside an incident brief with a red tab."

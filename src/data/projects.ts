@@ -45,6 +45,18 @@ export const projects = [
     ],
   },
   {
+    id: "service-desk",
+    label: "Ransomware Response",
+    company: "DYOPATH – Service Desk",
+    discipline: "Incident Response & Escalation",
+    title: "Identifying and Escalating a Ransomware Attack",
+    paragraphs: [
+      "I was the only service desk analyst working a weekend shift when a user called because they couldn’t open any of the PowerPoint presentations on their home drive. Instead of the .pptx extension I expected, each filename ended in the same seemingly random string of characters.",
+      "I checked other folders on their home drive and found the same extension on every file, regardless of file type. When I started checking other users’ home drives and shared folders, I found the same pattern everywhere I looked. The customer was experiencing a ransomware attack.",
+      "Less than ten minutes after receiving the initial call, I contacted our on-call engineer and walked him through what I’d discovered. I worked alongside him for the remainder of my shift, answering questions and relaying information from affected users as additional calls came in. The damage was extensive, and it took weeks for the organization to return to normal operations.",
+    ],
+  },
+  {
     id: "leader-follower",
     label: "Army Communications",
     company: "United States Army",
