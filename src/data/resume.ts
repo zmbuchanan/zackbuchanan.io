@@ -106,14 +106,14 @@ export const roles = [
     period: "May 2025 – Oct 2025",
     title: "IT Systems Engineer",
     location: "Houston, TX",
-    overview: "I coordinated the migration of six on-premises servers to Azure during a post-acquisition cutover, with zero downtime. Before the acquisition, I guided a data scientist in using Amazon SageMaker to identify geophysical records scattered throughout a 20 PB file share that would have posed a vendor licensing risk if the acquiring organization kept them.",
+    overview: "I supported engineering, finance, HR, and other teams involved in INEOS Energy Petroleum USA’s offshore operations. I also provided hands-on IT support for INEOS Energy Trading USA in Houston without disrupting trading operations. I coordinated the post-acquisition migration of six on-premises servers to Azure with zero downtime. Before the acquisition, I guided a data scientist in using Amazon SageMaker to identify geophysical records scattered throughout a 20 PB file share that would have posed a licensing risk if retained after the acquisition.",
     bullets: [
       "Scoped the training data and guided a data scientist in using Amazon SageMaker to identify geophysical records across a 20 PB file share. The vendor licensing risk applied only if the acquiring organization kept the flagged records.",
       "Migrated 6 on-premises servers, Teams telephony, and legacy services into Azure with zero downtime during a post-acquisition cutover for a 50-user subsidiary.",
       "Reduced infrastructure and licensing cost by 10% by moving Azure VMs into the INEOS parent licensing structure and consolidating 70 endpoints under existing SLB contracts as a 1:1 replacement.",
       "Integrated 20 TB of SharePoint data for 1 site into the INEOS parent tenant with UK-based teams, replicating permissions and reaching 100% Day 1 readiness.",
-      "Reduced recurring in-office issues such as Corporate/Guest WiFi tickets by 5 per week through business-facing training documentation and recorded guidance.",
-      "Delivered hands-on IT support for Houston trading operations with zero disruption while administering Windows Server and Windows 10/11, system imaging, and endpoint configuration."
+      "Reduced recurring IT tickets by 5 per week with written and recorded guides on issues such as Wi-Fi access.",
+      "Supported engineering, finance, and HR teams in INEOS Energy Petroleum USA’s offshore business. Provided hands-on IT support for INEOS Energy Trading USA’s Houston operations with zero disruption."
     ]
   },
   {
@@ -138,6 +138,7 @@ export const roles = [
     location: "Houston, TX",
     overview: "While working a weekend shift, I identified and escalated a ransomware attack within ten minutes of receiving what initially appeared to be a routine support call. I also patched hundreds of servers within a six-hour SLA and helped reduce average handle time from four hours to two and a half through process improvements, documentation, and analyst training.",
     bullets: [
+      "Identified and escalated a ransomware attack within 10 minutes of the initial user report, coordinating with the on-call engineer and relaying findings from affected users throughout my shift.",
       "Patched over 1,000 servers for hundreds of MSP clients within a 6-hour SLA, monitoring failures and resolving post-deployment issues.",
       "Reduced average handle time from 4 hours to 2.5 hours (~38%) by driving process improvements, knowledge documentation, and analyst training."
     ]

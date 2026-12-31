@@ -23,7 +23,14 @@ Here’s a fictional alert based on that incident. The timestamps are illustrati
 
 > ### Critical · High confidence of compromise
 >
-> An external Teams contact impersonated the help desk and gained control of an employee’s workstation. The caller downloaded suspicious files and copied them to two shared drives. Possible ransomware activity. No encryption observed at the time of escalation.
+> An external Teams contact impersonated the help desk and gained control of an employee’s workstation. The caller downloaded suspicious files and copied them to two shared drives. Possible ransomware activity.
+>
+> ### Scope of impact
+>
+> - One employee account and workstation identified.
+> - Suspicious files copied to two company file shares.
+> - No encryption observed at the time of escalation.
+> - Additional affected accounts and devices have yet to be ruled out.
 >
 > ### Completed under the account compromise policy
 >
@@ -51,6 +58,10 @@ Here’s a fictional alert based on that incident. The timestamps are illustrati
 I’d link each line of the timeline to its original alerts or logs. The engineer can read the whole sequence in a few seconds and still open the evidence if they need to check a timestamp, identify a file, or see exactly which share was involved. Microsoft Defender already groups alerts into incidents and provides timelines and evidence. AI can help turn that material into a handoff that tells the engineer where to start. [Microsoft Defender incident documentation](https://learn.microsoft.com/en-us/defender-xdr/incidents-overview)
 
 I’d also keep confidence and severity separate. The evidence gave us good reason to treat the account and workstation as compromised. The possibility of ransomware made the incident urgent, even though we hadn’t seen encryption. A percentage like 90% would tell me less than those two facts.
+
+I’ve also seen what happens when ransomware has already taken hold. While working a weekend shift on the service desk at DYOPATH, I received a call from a user who couldn’t open their PowerPoint presentations. Less than ten minutes later, I was on the phone with our on-call engineer explaining that I’d found the same unfamiliar file extension across multiple users’ home drives and shared folders. It took weeks for the customer to return to normal operations.
+
+That experience is why I’d also want the AI to explain how widespread the problem appears to be. Is this happening on one employee’s laptop? Are other employees reporting similar issues? How many file shares are showing signs of encryption? What parts of the environment haven’t been checked yet?
 
 For a suspicious download, the alert could include a VirusTotal hash lookup. If an engineer needs to examine a company file that might have been affected by encryption, I’d use an approved internal sandbox or private scanning service permitted to handle that data. [VirusTotal Private Scanning documentation](https://docs.virustotal.com/docs/private-scanning)
 
