@@ -1,0 +1,44 @@
+---
+interface Captures {
+  light: ImageMetadata;
+  dark: ImageMetadata;
+}
+
+interface Props extends Captures {
+  mobile?: Captures;
+  alt: string;
+}
+
+const { light, dark, mobile, alt } = Astro.props;
+---
+
+<div class="capture">
+  {(["light", "dark"] as const).map(theme => {
+    const desktop = theme === "light" ? light : dark;
+    const narrow = mobile?.[theme];
+    return (
+      <picture class={theme} aria-hidden={theme === "dark" ? "true" : undefined}>
+        {narrow && <source media="(max-width: 42.5rem)" srcset={narrow.src} width={narrow.width} height={narrow.height} />}
+        <img src={desktop.src} width={desktop.width} height={desktop.height} alt={alt} />
+      </picture>
+    );
+  })}
+</div>
+
+<style>
+  .capture {
+    position: relative;
+    overflow: clip;
+    border-radius: .65rem;
+    border: 1px solid var(--rule);
+  }
+  picture, img { display: block; width: 100%; height: auto; }
+  /* The base stays opaque. Paper covers it on a dark first load while the
+     dark capture is still decoding, even if the light asset arrived first. */
+  .dark {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    opacity: var(--dark-image-opacity, 0);
+  }
+</style>

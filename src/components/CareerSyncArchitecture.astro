@@ -1,0 +1,197 @@
+---
+interface Props {
+  id: string;
+  mobile?: boolean;
+}
+
+const { id, mobile = false } = Astro.props;
+const [width, height] = mobile ? [360, 464] : [860, 384];
+const [tileWidth, tileHeight] = mobile ? [156, 89] : [220, 112];
+
+// Transpose the same two rows on narrow screens. All routes use these centers.
+function center(column: number, row: number) {
+  return mobile
+    ? { x: 88 + row * 184, y: 124.5 + column * 142 }
+    : { x: 137 + column * 293, y: 128 + row * 173 };
+}
+const delivery = center(0, 0);
+const github = center(1, 0);
+const sync = center(2, 0);
+const access = center(0, 1);
+const web = center(1, 1);
+const database = center(2, 1);
+
+const nodes = [
+  {
+    ...delivery,
+    title: "Delivery Worker", detail: "D1 checkpoint", kind: "worker",
+    icon: "M3 13.5V7l9-4 9 4v10l-9 4-5-2M3 7l9 4 9-4M12 11v10M7.5 5l9 4M1 16h7m-2.5-2.5L8 16l-2.5 2.5",
+  },
+  {
+    ...github,
+    title: "Private GitHub", detail: "Versioned files", kind: "service",
+    icon: "M6 7.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 1 0 0 4.6v9.4a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 1 0 0-4.6M18 7.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 1 0 0 4.6V9c0 4-3 4-6 4s-6 1-6 3.7",
+  },
+  {
+    ...sync,
+    title: "Sync Worker", detail: "Validation and import", kind: "worker",
+    icon: "M20.8 9A9 9 0 0 0 5 6.4M3.2 15A9 9 0 0 0 19 17.6M4.7 2.6v4.2h4.2m10.4 14.6v-4.2h-4.2M8.4 12.2l2.3 2.3 4.9-5",
+  },
+  {
+    ...access,
+    title: "Cloudflare Access", detail: "Owner sign-in", kind: "service",
+    icon: "M12 2l8 3.3v6.1c0 5.2-3.9 8.5-8 10.6-4.1-2.1-8-5.4-8-10.6V5.3L12 2zM8.6 11.8l2.4 2.5 4.6-4.8",
+  },
+  {
+    ...web,
+    title: "Web Worker", detail: "Review dashboard", kind: "service",
+    icon: "M4.6 3.5h14.8A2.6 2.6 0 0 1 22 6.1v11.8a2.6 2.6 0 0 1-2.6 2.6H4.6A2.6 2.6 0 0 1 2 17.9V6.1a2.6 2.6 0 0 1 2.6-2.6ZM2 8.2h20M8.3 8.2v12.3M12 12.4h6M12 16h4.3M5 5.9h.3",
+  },
+  {
+    ...database,
+    title: "Cloudflare D1", detail: "Application database", kind: "database",
+    icon: "M3.5 5.5a8.5 3.5 0 1 0 17 0 8.5 3.5 0 1 0-17 0v13c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5v-13M3.5 12c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5",
+  },
+];
+
+// The arrows follow the data, including files read by polling. Parallel
+// paths use opposite offsets so each receipt points back to its sender.
+type Point = ReturnType<typeof center>;
+function connect(from: Point, to: Point, offset = 0, twoWay = false) {
+  const dx = Math.sign(to.x - from.x);
+  const dy = Math.sign(to.y - from.y);
+  const inset = (dx ? tileWidth : tileHeight) / 2 + (mobile && dx ? 4 : 7);
+  const x = from.x + dx * inset + Math.abs(dy) * offset;
+  const y = from.y + dy * inset + Math.abs(dx) * offset;
+  const length = Math.abs(dx ? to.x - from.x : to.y - from.y) - 2 * inset;
+  return { d: `M${x} ${y}l${dx * length} ${dy * length}`, length, twoWay };
+}
+
+// Fit whole dashes between endpoints so the last dash reaches the arrowhead.
+const dashLength = (length: number) => Math.round((length + 6) / 12) * 12 - 6;
+const gap = mobile ? 11 : 15;
+const flows = [
+  {
+    kind: "jobs", label: "Jobs + feedback receipts",
+    legend: mobile ? [30, 25] : [58, 32],
+    sample: mobile ? "M17 11v18" : "M20 26h26",
+    paths: [connect(delivery, github, -gap), connect(github, sync, -gap), connect(sync, database, -gap)],
+  },
+  {
+    kind: "feedback", label: "Job receipts, feedback + preferences",
+    legend: mobile ? [30, 51] : [338, 32],
+    sample: mobile ? "M17 55V37" : "M326 26H296",
+    paths: [connect(database, sync, gap), connect(sync, github, gap), connect(github, delivery, gap)],
+  },
+  {
+    kind: "access", label: "Owner access",
+    legend: mobile ? [246, 25] : [718, 32],
+    sample: mobile ? "M233 11v18" : "M680 26h26",
+    paths: [connect(access, web), connect(web, database, 0, true)],
+  },
+];
+---
+
+<div class="architecture">
+  <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img"
+    aria-labelledby={`${id}-title`} aria-describedby={`${id}-desc`} stroke-linecap="round" stroke-linejoin="round">
+    <title id={`${id}-title`}>Career Sync delivery and review architecture</title>
+    <desc id={`${id}-desc`}>
+      Solid arrows show the Delivery Worker sending jobs and acknowledgments of feedback through private GitHub.
+      It keeps a separate D1 checkpoint. The Sync Worker polls GitHub, validates each batch and records the result in the application D1 database.
+      Dashed arrows show the Sync Worker returning delivery receipts, shared feedback and preferences from D1 through GitHub to the Delivery Worker.
+      Dotted arrows show owner access through Cloudflare Access to the Web Worker, which reads and writes application data.
+      Private notes stay in D1.
+    </desc>
+    <rect class="canvas" width={width} height={height} />
+    <rect class="legend" width={width} height={mobile ? 62 : 52} />
+    <defs>
+      {flows.map(({ kind }) => (
+        <marker id={`${id}-${kind}`} orient="auto-start-reverse" markerUnits="userSpaceOnUse"
+          viewBox="-9 -6 12 12" markerWidth="12" markerHeight="12" refX="0" refY="0">
+          <path class={kind} d="M-7 -4.2 0 0 -7 4.2" fill="none" stroke="currentColor" stroke-width={mobile ? 2 : 2.35} />
+        </marker>
+      ))}
+    </defs>
+    {flows.map(({ kind, label, legend, sample, paths }) => {
+      const arrow = `url(#${id}-${kind})`;
+      return (
+        <g class={kind}>
+          <text x={legend[0]} y={legend[1]} fill="currentColor" font-size={mobile ? 15 : 17.5} font-weight="700">{label}</text>
+          <path class="track" d={paths.map(path => path.d).join(" ")} fill="none" stroke-width="16" />
+          <g class="connectors" stroke="currentColor" stroke-width={mobile ? 2.1 : 2.5} marker-end={arrow}>
+            <path d={sample} />
+            {paths.map(({ d, length, twoWay }) => (
+              <path d={d} pathLength={kind === "feedback" ? dashLength(length) : undefined}
+                marker-start={twoWay ? arrow : undefined} />
+            ))}
+          </g>
+        </g>
+      );
+    })}
+    {nodes.map(({ x, y, title, detail, kind, icon }) => (
+      <g class={kind} transform={`translate(${x} ${y - tileHeight / 2})`} text-anchor="middle">
+        <rect x={-tileWidth / 2} width={tileWidth} height={tileHeight} rx="9" stroke-width="1.25" />
+        <path d={icon} transform={`translate(0 ${mobile ? 23 : 26}) scale(${mobile ? .91 : 1.12}) translate(-12 -12)`}
+          fill="none" stroke="currentColor" stroke-width="1.7" />
+        <text y={mobile ? 53 : 66} font-size={mobile ? 15.7 : 21} font-weight="700">{title}</text>
+        <text class="detail" y={mobile ? 76 : 94} font-size={mobile ? 14.2 : 18}>{detail}</text>
+      </g>
+    ))}
+  </svg>
+  <p>
+    The Sync Worker polls GitHub for jobs and confirms each delivery.
+    The Delivery Worker acknowledges feedback even when there are no new jobs.
+  </p>
+</div>
+
+<style>
+  .architecture {
+    --guide: color-mix(in srgb, #f3f8ff 74%, var(--paper));
+    --label: color-mix(in srgb, #102139 75%, var(--action));
+    background: var(--guide);
+    border-radius: .65rem;
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
+    overflow: clip;
+  }
+  /* Keep the explanation in view while panning the enlarged SVG. */
+  p {
+    position: sticky;
+    left: 0;
+    max-width: 100cqi;
+    padding: .78rem 1rem;
+    color: var(--label);
+    font-size: .92rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  /* Keep the labels and routes legible even when paper and ink cross. */
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    --bright: color-mix(in srgb, white 96%, var(--ink));
+    --soft: color-mix(in srgb, #dae9fc 91%, var(--ink));
+    --accent: color-mix(in srgb, #80efdb 91%, var(--ink));
+  }
+  .canvas { fill: color-mix(in srgb, var(--paper) 90%, #5b8aba); }
+  .legend { fill: var(--guide); }
+  .track { stroke: var(--guide); }
+  .jobs { color: var(--label); }
+  .access { color: color-mix(in srgb, #572c77 85%, var(--action)); }
+  .feedback { color: color-mix(in srgb, #004c46 85%, var(--action)); }
+  .feedback .connectors { stroke-dasharray: 6 6; }
+  .access .connectors { stroke-dasharray: .5 5; }
+  .worker { color: var(--accent); }
+  .worker rect { fill: var(--action); stroke: var(--soft); }
+  .worker text { fill: var(--bright); }
+  .worker .detail { fill: var(--soft); }
+  .service { color: var(--label); }
+  .service rect { fill: var(--guide); stroke: color-mix(in srgb, var(--action) 66%, var(--paper)); }
+  .service text, .database text { fill: var(--label); }
+  .service .detail { fill: color-mix(in srgb, #253d55 88%, var(--action)); }
+  .database { color: color-mix(in srgb, #004839 86%, var(--action)); }
+  .database rect { fill: color-mix(in srgb, #c2f0e2 84%, var(--paper)); stroke: currentColor; }
+  .database .detail { fill: currentColor; }
+</style>

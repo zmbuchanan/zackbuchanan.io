@@ -20,6 +20,7 @@ const monogram = readFileSync('public/favicon.svg', 'utf8');
 const links = [
   { href: '/about/', label: 'About Me' },
   { href: '/work/', label: 'Selected Work' },
+  { href: '/projects/', label: 'Personal Projects' },
   { href: '/experience/', label: 'Experience' },
   { href: '/writing/', label: 'Writing' },
   { href: '/resume/', label: 'Résumé' },
@@ -125,7 +126,7 @@ const currentPath = '/' + Astro.url.pathname.split('/')[1];
         document.addEventListener('click', (event) => {
           if (event.target instanceof Node && !menu.contains(event.target)) disclosure.open = false;
         });
-        // A wider substitute font or text-only zoom can run out of room before 52rem.
+        // A wider substitute font or text-only zoom can outgrow the desktop row.
         const row = menu.parentElement!;
         const brand = row.querySelector<HTMLElement>('.wordmark')!;
         const links = row.querySelector<HTMLElement>('.desktop-nav')!;

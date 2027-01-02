@@ -198,7 +198,7 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 }
 /* Choose the compact layout before the font observer runs. Its JS
    measurement remains a fallback for text zoom and substitute fonts. */
-@container (width < 49.75rem) {
+@container (width < 62rem) {
   .desktop-nav { position:absolute; right:0; visibility:hidden; }
   .mobile-menu { display:block; }
   .appearance { margin-left:auto; }
@@ -257,6 +257,12 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
   .footer-inner { grid-template-columns: 1fr auto; padding-bottom: .4rem; }
   .footer-copyright { grid-area: 2 / 1 / 3 / -1; }
 }
+/* A large default font can leave too little room for the city and links side by side. */
+@media (max-width: 16.5rem) {
+  .footer-inner { grid-template-columns: 1fr; justify-items: center; padding-top: .75rem; }
+  .footer-inner > div { justify-self: center; }
+  .footer-copyright { grid-row: 3; }
+}
 @media print {
   :root, body { display: block; background: white; color: black; }
   main { display: block; }
@@ -283,6 +289,7 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
   :root[data-theme=dark] {
     color-scheme:dark; --paper:#151c26; --ink:#f2f1ed; --muted:#b7c2d1;
     --navy:#bdd5f5; --rule:#39475a; --surface:#263449; --action:#34557c;
+    --dark-image-opacity: 1;
   }
   :root[data-theme=dark] :focus-visible { outline-color:#aaceff; }
   :root[data-theme=dark] .button:hover { background-color:#446892; }
@@ -298,9 +305,10 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 @property --surface { syntax:"<color>"; inherits:true; initial-value:#e9e9e4; }
 @property --action { syntax:"<color>"; inherits:true; initial-value:#233a58; }
 @property --rule { syntax:"<color>"; inherits:true; initial-value:#d3d2ca; }
+@property --dark-image-opacity { syntax:"<number>"; inherits:true; initial-value:0; }
 @media screen and (prefers-reduced-motion: no-preference) {
   :root[data-theme-fade] {
-    transition-property: --paper, --ink, --muted, --navy, --surface, --action, --rule;
+    transition-property: --paper, --ink, --muted, --navy, --surface, --action, --rule, --dark-image-opacity;
     transition-duration: 260ms;
     transition-timing-function: ease-in-out;
   }

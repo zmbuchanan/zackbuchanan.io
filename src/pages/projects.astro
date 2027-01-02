@@ -1,0 +1,140 @@
+---
+import { getImage } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import ProjectFigure from "../components/ProjectFigure.astro";
+import ProjectScreenshot from "../components/ProjectScreenshot.astro";
+import SectionIndexLayout from "../components/SectionIndexLayout.astro";
+import { personalProjects } from "../data/personal-projects";
+
+const monthLabel = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const sections = personalProjects.map(({ id, title, diagram, screenshot }) => ({
+  id,
+  label: title,
+  children: [
+    ...(diagram ? [{ id: `${id}-architecture`, label: "Architecture" }] : []),
+    ...(screenshot ? [{ id: `${id}-dashboard`, label: "Dashboard" }] : []),
+    { id: `${id}-highlights`, label: "Engineering highlights" },
+  ],
+}));
+
+const screenshot = personalProjects.find(project => project.screenshot)?.screenshot;
+const preview = screenshot && await getImage({
+  src: screenshot.light,
+  width: Math.min(1600, screenshot.light.width),
+  format: "png",
+});
+const cover = screenshot && preview && {
+  src: preview.src, alt: screenshot.alt,
+  width: preview.attributes.width, height: preview.attributes.height,
+};
+---
+
+<Layout
+  title="Personal Projects in Software Engineering"
+  pageType="CollectionPage"
+  description="Explore Zack Buchanan’s personal projects, including Career Sync, a private job tracker built with TypeScript, Cloudflare Workers and D1."
+  keywords={["personal projects", "software engineering", "Career Sync", "job tracking", "Cloudflare Workers", "Cloudflare D1", "React", "TypeScript"]}
+  items={personalProjects.map(project => ({ name: project.title, href: `/projects/#${project.id}` }))}
+  cover={cover}
+>
+  <div class="page-shell projects">
+    <h1 class="page-title">Personal Projects</h1>
+    <SectionIndexLayout heading="Projects" label="Personal projects on this page" sections={sections}>
+      <div class="project-list">
+        {personalProjects.map(({ diagram: Diagram, ...project }) => (
+          <article id={project.id} data-scroll-target="project" tabindex="-1" aria-labelledby={`${project.id}-title`}>
+            <div class="summary">
+              <p class="eyebrow">
+                {project.category}
+                <time datetime={project.month}>{monthLabel.format(new Date(project.month))}</time>
+              </p>
+              <h2 class="section-title" id={`${project.id}-title`}>{project.title}</h2>
+              {project.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+              <ul class="tools" aria-label="Built with">
+                {project.tools.map(tool => <li>{tool}</li>)}
+              </ul>
+            </div>
+            {Diagram && (
+              <ProjectFigure id={`${project.id}-architecture`} title={project.title} kind="diagram">
+                <Diagram id={`${project.id}-desktop`} />
+                <Diagram slot="mobile" id={`${project.id}-mobile`} mobile />
+                <Diagram slot="enlarged" id={`${project.id}-enlarged`} />
+              </ProjectFigure>
+            )}
+            {project.screenshot && (
+              <ProjectFigure id={`${project.id}-dashboard`} title={project.title} kind="screenshot" note={project.screenshot.note}>
+                <ProjectScreenshot {...project.screenshot} />
+                <ProjectScreenshot slot="enlarged" {...project.screenshot} />
+              </ProjectFigure>
+            )}
+            <section class="highlights" id={`${project.id}-highlights`} tabindex="-1" aria-labelledby={`${project.id}-highlights-title`}>
+              <h3 class="eyebrow" id={`${project.id}-highlights-title`}>Engineering highlights</h3>
+              {project.highlights.map(({ title, icon, copy }) => (
+                <div>
+                  <h4>
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"
+                      stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+                      {icon === "calendar" && <>
+                        <rect x="4" y="3.8" width="16" height="17" rx="2.5" />
+                        <path d="M8 2v4m8-4v4M4 9h16m-12 6 2.4 2.2 5.1-5" />
+                      </>}
+                      {icon === "shield" && <path d="M12 2 21 6v6c0 5-5.4 8.5-9 10-3.6-1.5-9-5-9-10V6ZM8 12l2.5 2.5L16 9" />}
+                      {icon === "history" && <path d="M3 5v5h5M3.3 10a9 9 0 1 1 .8 6M12 7v5l3 1.8" />}
+                    </svg>
+                    {title}
+                  </h4>
+                  <p>{copy.map(part => typeof part === "string" ? part : <strong>{part.strong}</strong>)}</p>
+                </div>
+              ))}
+            </section>
+          </article>
+        ))}
+      </div>
+    </SectionIndexLayout>
+  </div>
+</Layout>
+
+<style>
+  article { border-top: 1px solid var(--rule); padding-top: clamp(1.6rem, 4vw, 2.8rem); scroll-margin-top: 7rem; }
+  article + article { margin-top: 3rem; }
+  p { text-wrap: pretty; }
+  .section-title { margin: .65rem 0 1rem; }
+  .summary p + p { margin-top: .8rem; }
+  .summary h2 ~ p { max-width: 68ch; line-height: 1.7; }
+  .summary .eyebrow { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+  time { font-weight: 450; color: var(--muted); }
+  time::before { content: ""; height: .8em; display: inline-block; vertical-align: -.05em; border-left: 1px solid var(--rule); margin-right: .65rem; }
+  /* Keep each tool together and clip the separator at the start of each line. */
+  .tools { margin-top: 1.06rem; font-size: .905rem; line-height: 1.85; font-weight: 650; color: var(--navy); text-wrap: balance; overflow: hidden; }
+  .tools li { display: inline-block; position: relative; max-width: 100%; }
+  .tools li:not(:last-child) { margin-right: 1.2rem; }
+  .tools li::before { content: ""; position: absolute; right: calc(100% + .5rem); top: .83em; width: .2rem; height: .2rem; border-radius: 50%; background: currentColor; }
+  .highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 1.7rem; margin-top: clamp(1.85rem, 3.2vw, 2.65rem); padding-top: clamp(1.55rem, 2.5vw, 2.1rem); border-top: 1px solid var(--rule); }
+  .highlights h3 { grid-column: 1 / -1; }
+  h4 { font-size: 1.05rem; line-height: 1.4; font-weight: 650; display: flex; align-items: center; gap: .55rem; letter-spacing: -.018em; color: var(--navy); margin-bottom: .6rem; }
+  h4 svg { width: 1.21em; height: 1.21em; flex: none; }
+  .highlights p { line-height: 1.62; color: var(--muted); }
+  strong { font-weight: 675; color: var(--ink); }
+
+  @media (max-width: 47.999rem) {
+    article { scroll-margin-top: 1rem; }
+  }
+  @container (width < 44rem) {
+    .highlights { grid-template-columns: minmax(0, 1fr); }
+    h4 { margin-bottom: .4rem; }
+  }
+  .project-list { container-type: inline-size; }
+  @media print {
+    .projects :global(.indexed-layout) { display: block; margin-top: 0; }
+    .projects :global(.index-rail) { display: none; }
+    .page-title { font-size: 28pt; margin-bottom: 11pt; }
+    article { padding-top: 12pt; }
+    .section-title { font-size: 21pt; margin: 4pt 0 6pt; }
+    .highlights { display: block; }
+    .summary h2 ~ p, .highlights p { font-size: 10pt; line-height: 1.36; }
+    .summary p + p, .tools { margin-top: 4pt; }
+    .highlights { margin-top: 10pt; padding-top: 2pt; }
+    .highlights > div { margin: 7pt auto; break-inside: avoid; }
+    h4 { font-size: 11pt; margin-bottom: 2pt; }
+  }
+</style>

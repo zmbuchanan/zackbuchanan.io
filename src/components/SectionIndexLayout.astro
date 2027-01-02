@@ -1,8 +1,13 @@
 ---
+interface IndexLink {
+  id: string;
+  label: string;
+}
+
 interface Props {
   heading: string;
   label: string;
-  sections: { id: string; label: string }[];
+  sections: (IndexLink & { children?: IndexLink[] })[];
   writing?: boolean;
 }
 
@@ -14,7 +19,16 @@ const { heading, label, sections, writing } = Astro.props;
     {sections.length > 0 && <nav class="section-index" aria-label={label}>
       <p class="eyebrow">{heading}</p>
       <ul>
-        {sections.map(section => <li><a href={`#${section.id}`}>{section.label}</a></li>)}
+        {sections.map(({ id, label, children }) => (
+          <li>
+            <a href={`#${id}`}>{label}</a>
+            {children && children.length > 0 && (
+              <ul>
+                {children.map(child => <li><a href={`#${child.id}`}>{child.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
       </ul>
     </nav>}
   </div>
@@ -156,8 +170,11 @@ const { heading, label, sections, writing } = Astro.props;
   .section-index li + li { margin-top: .65rem; }
   .section-index a { color: var(--navy); text-decoration: underline; text-decoration-color: #8d99a7; text-underline-offset: .21em; }
   .section-index a:hover { text-decoration-color: currentColor; }
+  .section-index li:has(> ul) > a { font-weight: 650; }
+  .section-index ul ul { margin: .5rem 0 0 1rem; font-size: .94rem; }
   @media (width > 60rem) {
     .section-index ul { border-left: 1px solid var(--rule); }
+    .section-index ul ul li + li { margin-top: .35rem; }
     .section-index a { display: block; margin-left: -1px; padding: .18rem 0 .18rem .875rem; border-left: 3px solid transparent; }
     .section-index a[aria-current="location"] { border-left-color: var(--navy); font-weight: 700; text-decoration: none; }
   }
@@ -169,6 +186,8 @@ const { heading, label, sections, writing } = Astro.props;
     .writing .section-index { display: none; }
     .section-index ul { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; }
     .section-index li + li { margin-top: 0; }
+    .section-index li:has(> ul) { flex-basis: 100%; }
+    .section-index ul ul { margin-left: .125rem; padding-left: .875rem; border-left: 1px solid var(--rule); }
   }
   @media (width < 52rem) {
     .writing .index-rail { top: env(safe-area-inset-top, 0px); }
