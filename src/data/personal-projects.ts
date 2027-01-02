@@ -11,9 +11,10 @@ export const personalProjects = [
     category: "Private web app",
     month: "2026-12",
     paragraphs: [
-      "I built Career Sync to avoid reviewing the same job twice. It matches postings by employer and requisition ID in Cloudflare D1, so my notes and decisions stay with each opening.",
-      "My source list has 2,701 entries, including 180 job boards checked twice a day. The December 31 morning search covered 21,402 listings across those boards.",
-      "Over the 10 days from December 23, 2026, through January 1, 2027, I applied to 52 postings across 48 organizations.",
+      "I built Career Sync to find jobs that match my experience and meet my requirements for pay and location. When an opening appears on multiple job boards, Career Sync links the listings by employer and requisition ID in Cloudflare D1 so I only review it once.",
+      "My source list has 2,701 entries, including major job boards, employer career pages and industry directories. Career Sync checks them twice a day, either directly or through web searches. My search assistant verifies when each job was posted, whether it’s still open and whether I’m eligible. It flags unclear cases for review.",
+      "For each promising role, my search assistant compares the employer’s requirements with my background and experience. I can tell it whether I agree with its assessment and explain why. That feedback helps guide future searches.",
+      "From December 23, 2026, through January 1, 2027, I tracked 113 distinct job postings across all sources, including archived postings and any awaiting verification. On January 1 alone, Career Sync ran 117,896 listing checks across job boards and employer sites during its morning and afternoon scans. I applied to 26 of the 52 new roles that appeared on my dashboard that day, bringing my 10-day total to 52 applications across 48 organizations.",
     ],
     tools: ["Cloudflare Workers", "Cloudflare D1 (serverless SQL)", "GitHub", "React", "TypeScript"],
     diagram: CareerSyncArchitecture,
@@ -25,19 +26,19 @@ export const personalProjects = [
     },
     highlights: [
       {
-        title: "Production results",
+        title: "Delivery reliability",
         icon: "calendar",
         copy: [
-          "By December 31, the GitHub exchange had delivered 12 job records covering 10 distinct openings. Two were revised assessments. By January 1, deliveries totaled ",
-          { strong: "28 records for 26 distinct openings" },
-          ". The dashboard included 25 of those openings. One was held separately for review.",
+          "The Sync Worker checks each batch of listings from GitHub before saving it in D1 and sending a receipt. When a revised assessment arrives, Career Sync updates the existing listing and ",
+          { strong: "preserves my notes and decision" },
+          ".",
         ],
       },
       {
         title: "Private reviews",
         icon: "shield",
         copy: [
-          "Cloudflare Access handles sign-in. The Web Worker verifies the signed token and checks that it belongs to me. The Sync Worker shares review status, selected reasons and comments I choose to send. My private notes stay in D1.",
+          "Cloudflare Access protects the dashboard with multi-factor authentication (MFA). The Web Worker verifies my identity. The Sync Worker sends my confirmed preferences, application status and feedback to my search assistant. I choose which comments to share. My private notes stay in D1.",
         ],
       },
       {

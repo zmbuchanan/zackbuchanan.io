@@ -170,13 +170,18 @@ const { heading, label, sections, writing } = Astro.props;
   .section-index li + li { margin-top: .65rem; }
   .section-index a { color: var(--navy); text-decoration: underline; text-decoration-color: #8d99a7; text-underline-offset: .21em; }
   .section-index a:hover { text-decoration-color: currentColor; }
-  .section-index li:has(> ul) > a { font-weight: 650; }
+  .section-index :where(li:has(> ul)) > a { font-weight: 650; }
   .section-index ul ul { margin: .5rem 0 0 1rem; font-size: .94rem; }
   @media (width > 60rem) {
     .section-index ul { border-left: 1px solid var(--rule); }
     .section-index ul ul li + li { margin-top: .35rem; }
     .section-index a { display: block; margin-left: -1px; padding: .18rem 0 .18rem .875rem; border-left: 3px solid transparent; }
-    .section-index a[aria-current="location"] { border-left-color: var(--navy); font-weight: 700; text-decoration: none; }
+    .section-index a[aria-current="location"],
+    .section-index li:has(> ul [aria-current="location"]) > a {
+      border-left-color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
   }
   @media (max-width: 60rem) {
     .indexed-layout { grid-template-columns: minmax(0, 1fr); }
