@@ -38,7 +38,7 @@ export const personalProjects = [
         title: "Private reviews",
         icon: "shield",
         copy: [
-          "Cloudflare Access protects the dashboard with multi-factor authentication (MFA). The Web Worker verifies my identity. The Sync Worker sends my confirmed preferences, application status and feedback to the AI agent. I choose which comments to share. My private notes stay in D1.",
+          "Cloudflare Access protects the dashboard with multi-factor authentication (MFA). The Web Worker verifies my identity. The Sync Worker sends application status and shared feedback through private GitHub. The AI agent reads my confirmed preferences and only the comments I choose to share. My private notes stay in D1.",
         ],
       },
       {

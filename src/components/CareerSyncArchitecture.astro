@@ -5,23 +5,37 @@ interface Props {
 }
 
 const { id, mobile = false } = Astro.props;
-const [width, height] = mobile ? [360, 464] : [860, 384];
-const [tileWidth, tileHeight] = mobile ? [156, 89] : [220, 112];
+const [width, height] = mobile ? [360, 592] : [860, 526];
+const [tileWidth, tileHeight] = mobile ? [154, 89] : [220, 112];
 
-// Transpose the same two rows on narrow screens. All routes use these centers.
-function center(column: number, row: number) {
+// The delivery chain wraps around the outside, leaving a clear route from D1 to the agent.
+type Cell = [column: number, row: number];
+function center(desktop: Cell, narrow: Cell) {
+  const [column, row] = mobile ? narrow : desktop;
   return mobile
-    ? { x: 88 + row * 184, y: 124.5 + column * 142 }
-    : { x: 137 + column * 293, y: 128 + row * 173 };
+    ? { x: 86 + column * 188, y: 124.5 + row * 136 }
+    : { x: 137 + column * 293, y: 128 + row * 160 };
 }
-const delivery = center(0, 0);
-const github = center(1, 0);
-const sync = center(2, 0);
-const access = center(0, 1);
-const web = center(1, 1);
-const database = center(2, 1);
+const sources = center([0, 0], [0, 0]);
+const agent = center([1, 0], [0, 1]);
+const delivery = center([2, 0], [0, 2]);
+const github = center([2, 1], [0, 3]);
+const sync = center([2, 2], [1, 3]);
+const database = center([1, 2], [1, 2]);
+const web = center([0, 2], [1, 1]);
+const access = center([0, 1], [1, 0]);
 
 const nodes = [
+  {
+    ...sources,
+    title: "Job Sources", detail: mobile ? "Boards and portals" : "Boards and career sites", kind: "service",
+    icon: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 8h18M7 12.5h.2m3.5 0H17M7 16.5h.2m3.5 0H17",
+  },
+  {
+    ...agent,
+    title: "AI Search Agent", detail: mobile ? "Search and screening" : "Discovery and screening", kind: "worker",
+    icon: "M18.5 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16.3 16.3 22 22M10.5 6c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5Z",
+  },
   {
     ...delivery,
     title: "Delivery Worker", detail: "D1 checkpoint", kind: "worker",
@@ -54,34 +68,46 @@ const nodes = [
   },
 ];
 
-// The arrows follow the data, including files read by polling. Parallel
-// paths use opposite offsets so each receipt points back to its sender.
+// Arrows follow the data, including files read by polling. Offset each direction
+// perpendicular to its path to keep paired arrows on separate tracks.
 type Point = ReturnType<typeof center>;
+const horizontalInset = tileWidth / 2 + (mobile ? 4 : 7);
 function connect(from: Point, to: Point, offset = 0, twoWay = false) {
   const dx = Math.sign(to.x - from.x);
   const dy = Math.sign(to.y - from.y);
-  const inset = (dx ? tileWidth : tileHeight) / 2 + (mobile && dx ? 4 : 7);
-  const x = from.x + dx * inset + Math.abs(dy) * offset;
-  const y = from.y + dy * inset + Math.abs(dx) * offset;
+  const inset = dx ? horizontalInset : tileHeight / 2 + 7;
+  const x = from.x + dx * inset + dy * offset;
+  const y = from.y + dy * inset - dx * offset;
   const length = Math.abs(dx ? to.x - from.x : to.y - from.y) - 2 * inset;
   return { d: `M${x} ${y}l${dx * length} ${dy * length}`, length, twoWay };
 }
 
 // Fit whole dashes between endpoints so the last dash reaches the arrowhead.
 const dashLength = (length: number) => Math.round((length + 6) / 12) * 12 - 6;
-const gap = mobile ? 11 : 15;
+const gap = mobile ? -11 : 15;
+// On phones the agent and D1 are diagonally opposite. Use the center gutter.
+const feedbackToAgent = mobile
+  ? {
+      d: `M${database.x - horizontalInset} ${database.y} H${width / 2} V${agent.y} H${agent.x + horizontalInset}`,
+      length: database.y - agent.y + database.x - agent.x - 2 * horizontalInset,
+      twoWay: false,
+    }
+  : connect(database, agent);
 const flows = [
   {
     kind: "jobs", label: "Jobs + feedback receipts",
     legend: mobile ? [30, 25] : [58, 32],
     sample: mobile ? "M17 11v18" : "M20 26h26",
-    paths: [connect(delivery, github, -gap), connect(github, sync, -gap), connect(sync, database, -gap)],
+    paths: [
+      connect(sources, agent), connect(agent, delivery),
+      connect(delivery, github, gap), connect(github, sync, gap), connect(sync, database, gap),
+    ],
   },
   {
     kind: "feedback", label: "Job receipts, feedback + preferences",
     legend: mobile ? [30, 51] : [338, 32],
     sample: mobile ? "M17 55V37" : "M326 26H296",
-    paths: [connect(database, sync, gap), connect(sync, github, gap), connect(github, delivery, gap)],
+    paths: [connect(database, sync, gap), connect(sync, github, gap), connect(github, delivery, gap), feedbackToAgent],
   },
   {
     kind: "access", label: "Owner access",
@@ -95,11 +121,13 @@ const flows = [
 <div class="architecture">
   <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img"
     aria-labelledby={`${id}-title`} aria-describedby={`${id}-desc`} stroke-linecap="round" stroke-linejoin="round">
-    <title id={`${id}-title`}>Career Sync delivery and review architecture</title>
+    <title id={`${id}-title`}>Career Sync job search, delivery and review architecture</title>
     <desc id={`${id}-desc`}>
-      Solid arrows show the Delivery Worker sending jobs and acknowledgments of feedback through private GitHub.
-      It keeps a separate D1 checkpoint. The Sync Worker polls GitHub, validates each batch and records the result in the application D1 database.
+      Solid arrows follow listings from job boards and employer career sites to the AI Search Agent, which sends matches and assessments to the Delivery Worker.
+      The Delivery Worker keeps a separate D1 checkpoint and publishes jobs and feedback acknowledgments to private GitHub.
+      The Sync Worker polls GitHub, validates each batch and records the result in the application D1 database.
       Dashed arrows show the Sync Worker returning delivery receipts, shared feedback and preferences from D1 through GitHub to the Delivery Worker.
+      The dashed arrow from application D1 to the agent shows the confirmed preferences and shared feedback it reads before each search.
       Dotted arrows show owner access through Cloudflare Access to the Web Worker, which reads and writes application data.
       Private notes stay in D1.
     </desc>
@@ -119,7 +147,7 @@ const flows = [
         <g class={kind}>
           <text x={legend[0]} y={legend[1]} fill="currentColor" font-size={mobile ? 15 : 17.5} font-weight="700">{label}</text>
           <path class="track" d={paths.map(path => path.d).join(" ")} fill="none" stroke-width="16" />
-          <g class="connectors" stroke="currentColor" stroke-width={mobile ? 2.1 : 2.5} marker-end={arrow}>
+          <g class="connectors" fill="none" stroke="currentColor" stroke-width={mobile ? 2.1 : 2.5} marker-end={arrow}>
             <path d={sample} />
             {paths.map(({ d, length, twoWay }) => (
               <path d={d} pathLength={kind === "feedback" ? dashLength(length) : undefined}
@@ -129,6 +157,15 @@ const flows = [
         </g>
       );
     })}
+    {!mobile && (
+      <g class="feedback" transform={`translate(${agent.x} ${github.y})`}>
+        <rect class="legend" x="-97" y="-32" width="194" height="64" rx="9" />
+        <text text-anchor="middle" fill="currentColor" font-size="17.5" font-weight="650">
+          <tspan x="0" y="-5">Shared feedback</tspan>
+          <tspan x="0" y="17">+ preferences</tspan>
+        </text>
+      </g>
+    )}
     {nodes.map(({ x, y, title, detail, kind, icon }) => (
       <g class={kind} transform={`translate(${x} ${y - tileHeight / 2})`} text-anchor="middle">
         <rect x={-tileWidth / 2} width={tileWidth} height={tileHeight} rx="9" stroke-width="1.25" />
@@ -140,8 +177,8 @@ const flows = [
     ))}
   </svg>
   <p>
-    The Sync Worker polls GitHub for jobs and confirms each delivery.
-    The Delivery Worker acknowledges feedback even when there are no new jobs.
+    The agent reads my preferences and shared feedback from D1 before each search.
+    The Sync Worker confirms job deliveries through GitHub. The Delivery Worker acknowledges feedback even when there are no new jobs.
   </p>
 </div>
 
