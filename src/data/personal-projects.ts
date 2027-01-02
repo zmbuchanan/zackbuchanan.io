@@ -12,8 +12,8 @@ export const personalProjects = [
     month: "2026-12",
     paragraphs: [
       "I built Career Sync to find jobs that match my experience and meet my requirements for pay and location. When an opening appears on multiple job boards, Career Sync links the listings by employer and requisition ID in Cloudflare D1 so I only review it once.",
-      "My source list has 2,701 entries, including major job boards, employer career pages and industry directories. Career Sync checks them twice a day, either directly or through web searches. My search assistant verifies when each job was posted, whether it’s still open and whether I’m eligible. It flags unclear cases for review.",
-      "For each promising role, my search assistant compares the employer’s requirements with my background and experience. I can tell it whether I agree with its assessment and explain why. That feedback helps guide future searches.",
+      "My source list has 2,701 entries, including major job boards, employer career pages and industry directories. Career Sync checks them twice a day, either directly or through web searches. An AI agent then verifies when each job was posted, whether it’s still open and whether I’m eligible. It flags unclear cases for review.",
+      "For each promising role, the agent compares the employer’s requirements with my background and experience. I can tell it whether I agree with its assessment and explain why. That feedback helps guide future searches.",
       "From December 23, 2026, through January 1, 2027, I tracked 113 distinct job postings across all sources, including archived postings and any awaiting verification. On January 1 alone, Career Sync ran 117,896 listing checks across job boards and employer sites during its morning and afternoon scans. I applied to 26 of the 52 new roles that appeared on my dashboard that day, bringing my 10-day total to 52 applications across 48 organizations.",
     ],
     tools: ["Cloudflare Workers", "Cloudflare D1 (serverless SQL)", "GitHub", "React", "TypeScript"],
@@ -38,7 +38,7 @@ export const personalProjects = [
         title: "Private reviews",
         icon: "shield",
         copy: [
-          "Cloudflare Access protects the dashboard with multi-factor authentication (MFA). The Web Worker verifies my identity. The Sync Worker sends my confirmed preferences, application status and feedback to my search assistant. I choose which comments to share. My private notes stay in D1.",
+          "Cloudflare Access protects the dashboard with multi-factor authentication (MFA). The Web Worker verifies my identity. The Sync Worker sends my confirmed preferences, application status and feedback to the AI agent. I choose which comments to share. My private notes stay in D1.",
         ],
       },
       {
