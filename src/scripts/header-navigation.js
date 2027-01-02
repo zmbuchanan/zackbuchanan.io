@@ -70,13 +70,10 @@
     }
   });
 
-  const isHome = location.pathname === "/";
-  const freshPage = navigationType === "navigate" || navigationType === "reload";
+  const navigating = navigationType === "navigate";
   const url = new URL(location.href);
   const parameter = ["article", "project", "role"].find(key => url.searchParams.has(key));
-  const internalLink = navigationType === "navigate" && fromSite;
-  if (motion.matches && !location.hash && freshPage &&
-      (parameter || internalLink || root.hasAttribute("data-animate-on-load"))) {
+  if (motion.matches && navigating && fromSite && !url.hash) {
     root.dataset.headerTransition = "fallback";
     if (menuExit && Number.isFinite(menuExit.duration) && typeof menuExit.clip === "string" &&
         menuExit.clip.startsWith("inset(")) {
@@ -98,7 +95,7 @@
     return target;
   }
 
-  if (parameter && !url.hash && freshPage) {
+  if (parameter && !url.hash && (navigating || navigationType === "reload")) {
     root.dataset.sectionPending = "";
     document.addEventListener("DOMContentLoaded", async () => {
       try {
@@ -124,42 +121,34 @@
     }, { once: true });
   }
 
-  if (isHome) {
+  // A direct visit or external referral gets one full entrance on its landing page.
+  // Refreshes, history restores and links within the site never replay it.
+  if (motion.matches && navigating && !fromSite) {
+    root.dataset.pageEntrance = "waiting";
     const reveal = () => {
-      delete root.dataset.homeEntrance;
-      delete root.dataset.homeFullEntrance;
+      clearTimeout(timeout);
+      delete root.dataset.pageEntrance;
     };
     const play = () => {
-      root.dataset.homeEntrance = "playing";
-      document.querySelector(".hero-intro")?.addEventListener("animationend", reveal, { once: true });
+      if (root.dataset.pageEntrance !== "waiting") return;
+      clearTimeout(timeout);
+      const main = document.getElementById("main");
+      if (!main) return reveal();
+      root.dataset.pageEntrance = "playing";
+      main.addEventListener("animationend", event => {
+        if (event.target === main) reveal();
+      });
     };
 
-    // Internal links use the page crossfade, with the hero visible in the incoming snapshot.
-    if (!internalLink && !location.hash && motion.matches && (freshPage || navigationType === "back_forward")) {
-      root.dataset.homeEntrance = "waiting";
-      if (freshPage) root.dataset.homeFullEntrance = "";
-      const playWhenReady = () => {
-        if (root.dataset.homeEntrance === "waiting") play();
-      };
-
-      // Slow or broken assets should never hold the introduction off screen.
-      const timeout = setTimeout(playWhenReady, 800);
-      document.addEventListener("DOMContentLoaded", async () => {
-        const portrait = document.querySelector(".portrait img");
-        await Promise.allSettled([portrait?.decode?.(), document.fonts.ready]);
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          clearTimeout(timeout);
-          playWhenReady();
-        }));
-      }, { once: true });
-    }
-
-    window.addEventListener("pagehide", reveal);
-    motion.addEventListener("change", reveal);
-    // A cached history entry resumes its existing document with the masthead and footer visible.
-    window.addEventListener("pageshow", event => {
-      if (event.persisted && !location.hash && motion.matches) play();
-    });
+    // Wait for the portrait or article cover, never for images farther down the page.
+    const timeout = setTimeout(play, 800);
+    document.addEventListener("DOMContentLoaded", async () => {
+      const image = document.querySelector('#main img[fetchpriority="high"]');
+      await Promise.allSettled([image?.decode?.(), document.fonts.ready]);
+      requestAnimationFrame(() => requestAnimationFrame(play));
+    }, { once: true });
+    window.addEventListener("pagehide", reveal, { once: true });
+    motion.addEventListener("change", reveal, { once: true });
   }
 
   // During a native crossfade the browser can send a header press to the

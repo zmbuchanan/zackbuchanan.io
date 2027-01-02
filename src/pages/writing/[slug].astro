@@ -39,7 +39,7 @@ const shareImage = cover && preview && {
   width: preview.attributes.width, height: preview.attributes.height,
 };
 ---
-<Layout title={data.title} description={data.description} article={data} cover={shareImage} animateOnLoad>
+<Layout title={data.title} description={data.description} article={data} cover={shareImage}>
   <div class="page-shell article-page">
     <SectionIndexLayout writing heading="In this article" label="In this article" sections={sections.length >= 3 ? sections : []}>
       <article>

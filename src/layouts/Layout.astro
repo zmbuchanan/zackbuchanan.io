@@ -8,11 +8,9 @@ import { profile } from '../data/resume';
 import appearance from '../scripts/appearance.js?url';
 import headerNavigation from '../scripts/header-navigation.js?url';
 
-type Props = ComponentProps<typeof PageMetadata> & {
-  animateOnLoad?: boolean;
-};
+type Props = ComponentProps<typeof PageMetadata>;
 
-const { animateOnLoad, ...metadata } = Astro.props;
+const metadata = Astro.props;
 const copyrightYear = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric' }).format();
 const monogramUrl = '/favicon.svg?v=3';
 // Embed the same artwork at build time so the header never waits on an image request.
@@ -29,7 +27,7 @@ const links = [
 const currentPath = '/' + Astro.url.pathname.split('/')[1];
 ---
 <!doctype html>
-<html lang="en" data-animate-on-load={animateOnLoad ? '' : undefined}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

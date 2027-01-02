@@ -47,18 +47,16 @@
   .hamburger i { transition: transform 180ms ease-in-out, opacity 140ms ease; }
   .button, .mobile-menu summary { transition: background-color 150ms ease, border-color 150ms ease; }
 
-  :root[data-home-entrance="waiting"][data-home-full-entrance] :is(.masthead, .site-footer) {
+  /* Position shared fragment links before starting the entrance. */
+  :root[data-page-entrance="waiting"] { scroll-behavior: auto; }
+  :root[data-page-entrance="waiting"] :is(.masthead, #main, .top-control, .site-footer) {
     opacity: 0;
   }
-  :root[data-home-entrance="waiting"] .hero-intro {
-    visibility: hidden;
-  }
-  :root[data-home-entrance="playing"][data-home-full-entrance] :is(.masthead, .site-footer),
-  :root[data-home-entrance="playing"] .hero-intro {
+  :root[data-page-entrance="playing"] :is(.masthead, #main, .top-control, .site-footer) {
     animation: content-fade 300ms cubic-bezier(.25, 0, .15, 1) backwards;
   }
-  :root[data-home-entrance="playing"] .hero-intro {
-    animation-name: hero-enter;
+  :root[data-page-entrance="playing"] #main {
+    animation-name: page-enter;
   }
 
   /* Keep both snapshots of the header and footer out of the viewport fade. */
@@ -105,7 +103,7 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes hero-enter {
+@keyframes page-enter {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
