@@ -23,8 +23,8 @@ const dialogId = `${id}-dialog`;
       Enlarge {kind}
     </button>
   </figcaption>
-  <div class:list={{ wide: Astro.slots.has("mobile") }}><slot /></div>
-  {Astro.slots.has("mobile") && <div class="narrow"><slot name="mobile" /></div>}
+  <div class:list={["preview", { wide: Astro.slots.has("mobile") }]}><slot /></div>
+  {Astro.slots.has("mobile") && <div class="preview narrow"><slot name="mobile" /></div>}
 </figure>
 
 <dialog class:list={["project-figure", kind]} id={dialogId} aria-labelledby={`${dialogId}-title`} closedby="any">
@@ -37,33 +37,152 @@ const dialogId = `${id}-dialog`;
   </div>
   <p class="hint">Scroll to see the full {kind}.</p>
   <div class="viewport" role="region" aria-label={`Full-size ${kind}`} tabindex="0">
-    <div class="enlarged"><slot name="enlarged" /></div>
+    <div class="enlarged">
+      <div class:list={{ wide: Astro.slots.has("enlarged-mobile") }}><slot name="enlarged" /></div>
+      {Astro.slots.has("enlarged-mobile") && <div class="narrow"><slot name="enlarged-mobile" /></div>}
+    </div>
   </div>
 </dialog>
 
 <script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function bounds(rect: DOMRect) {
+    return { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` };
+  }
+
   for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-enlarge]')) {
     const dialog = document.getElementById(trigger.getAttribute('aria-controls')!);
     if (typeof HTMLDialogElement === 'undefined' || !(dialog instanceof HTMLDialogElement)) continue;
     const viewport = dialog.querySelector<HTMLElement>('.viewport')!;
+    const enlarged = dialog.querySelector<HTMLElement>('.enlarged')!;
+    const controls = Array.from(dialog.querySelectorAll<HTMLElement>('.dialog-bar, .hint'));
+    const previews = trigger.closest('figure')!.querySelectorAll<HTMLElement>('.preview');
+    let motion: Animation[] = [];
+
+    const clearMotion = () => {
+      for (const animation of motion) animation.cancel();
+      motion = [];
+      dialog.removeAttribute('data-moving');
+    };
+
+    const zoom = (opening: boolean) => {
+      const preview = Array.from(previews).find(item => item.offsetWidth);
+      const animate = preview && !reducedMotion.matches && 'animate' in enlarged;
+      if (opening) {
+        dialog.toggleAttribute('data-collapsed', !!animate);
+        dialog.showModal();
+        viewport.scrollTo(0, 0);
+      }
+      if (!animate) {
+        if (!opening) dialog.close();
+        return;
+      }
+
+      const from = preview.getBoundingClientRect();
+      const frame = dialog.getBoundingClientRect();
+      const to = viewport.getBoundingClientRect();
+      // Grow the frame from the preview, opening up space for the controls as it moves.
+      const inset = [
+        '0px',
+        `${to.top - frame.top}px ${frame.right - to.right}px ${frame.bottom - to.bottom}px ${to.left - frame.left}px`,
+      ];
+      // Keep the artwork at its full layout width and scale it uniformly inside the crop.
+      const width = enlarged.getBoundingClientRect().width;
+      const transform = [
+        `translate(0px, 0px) scale(${from.width / width})`,
+        `translate(${-viewport.scrollLeft}px, ${-viewport.scrollTop}px) scale(1)`,
+      ];
+      const timing: KeyframeAnimationOptions = {
+        duration: 320, easing: 'cubic-bezier(.38, 0, .22, 1)', fill: 'both',
+        direction: opening ? 'normal' : 'reverse',
+      };
+      // Preserve the final line breaks and fade each row in as the image makes room.
+      const reveal = controls.filter(row => row.offsetHeight).map(row => {
+        const rect = row.getBoundingClientRect();
+        const offset = (rect.bottom - frame.top) / (to.top - frame.top);
+        const width = `${rect.width}px`;
+        const scale = 1 + (from.width - frame.width) / rect.width;
+        return row.animate([
+          { opacity: 0, width, transform: `scale(${scale})` },
+          { opacity: 0, offset },
+          { opacity: 1, width, transform: 'scale(1)' },
+        ], timing);
+      });
+      dialog.setAttribute('data-moving', '');
+      dialog.toggleAttribute('data-collapsed', !opening);
+      motion = [
+        dialog.animate([bounds(from), bounds(frame)], timing),
+        viewport.animate({ inset }, timing),
+        enlarged.animate({ width: [`${width}px`, `${width}px`], transform }, timing),
+        ...reveal,
+      ];
+      motion[0].onfinish = () => {
+        clearMotion();
+        if (dialog.hasAttribute('data-collapsed')) dialog.close();
+      };
+    };
+
+    const close = () => {
+      if (!dialog.open || dialog.hasAttribute('data-collapsed')) return;
+      if (motion.length) {
+        // Escape or Close during entry should reverse from the current frame.
+        dialog.setAttribute('data-collapsed', '');
+        for (const animation of motion) animation.reverse();
+      } else {
+        zoom(false);
+      }
+    };
+
     trigger.hidden = false;
-    trigger.addEventListener('click', () => {
-      dialog.showModal();
-      viewport.scrollTo(0, 0);
+    trigger.addEventListener('click', () => zoom(true));
+
+    // Let the browser handle panning and pinch zoom. A drag can still end in a click.
+    let press: PointerEvent | undefined;
+    const cancelTap = () => { press = undefined; };
+    enlarged.addEventListener('pointerdown', event => {
+      press = event.isPrimary && event.button === 0 ? event : undefined;
     });
-    dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+    enlarged.addEventListener('pointermove', event => {
+      if (press && Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) > 8) cancelTap();
+    });
+    enlarged.addEventListener('pointercancel', cancelTap);
+    enlarged.addEventListener('dragstart', cancelTap);
+    viewport.addEventListener('scroll', cancelTap);
+    enlarged.addEventListener('click', event => {
+      if (press || event.detail === 0) close();
+      cancelTap();
+    });
+
+    const closeButton = dialog.querySelector('button')!;
+    closeButton.addEventListener('click', close);
+    // A tap that stops inertial scrolling can release on Close without generating a click.
+    closeButton.addEventListener('touchend', event => {
+      const touch = event.changedTouches[0];
+      if (event.touches.length || document.elementFromPoint(touch.clientX, touch.clientY) !== closeButton) return;
+      event.preventDefault(); // Avoid a second click on the page after an instant close.
+      close();
+    }, { passive: false });
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      close();
+    });
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      clearMotion();
+      dialog.removeAttribute('data-collapsed');
+      trigger.focus({ preventScroll: true });
+    });
   }
 </script>
 
 <style>
-  figure { min-width: 0; margin-top: clamp(1.85rem, 3.2vw, 2.65rem); }
+  figure { position: relative; min-width: 0; margin-top: clamp(1.85rem, 3.2vw, 2.65rem); }
   figcaption, .dialog-bar { display: flex; justify-content: space-between; align-items: center; gap: .7rem; }
   figcaption { flex-wrap: wrap; min-height: 1.5rem; margin-bottom: .8rem; }
   .note { color: var(--muted); font-size: .9rem; font-weight: 450; }
   figcaption .note { flex: 1; }
-  figure.screenshot { position: relative; }
-  .screenshot .text-link::after { content: ""; position: absolute; inset: 0; z-index: 1; cursor: zoom-in; }
+  .text-link::after { content: ""; position: absolute; inset: 0; z-index: 1; cursor: zoom-in; }
   .text-link { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; cursor: pointer; }
   .text-link svg { width: 1.06em; height: 1.06em; flex: none; }
   .narrow { display: none; }
@@ -73,17 +192,35 @@ const dialogId = `${id}-dialog`;
     width: min(96vw, 78.75rem);
     max-width: 97vw;
     max-height: 96dvh;
-    padding: 1.12rem;
-    border: 1px solid var(--rule);
+    padding: calc(1.12rem + 1px);
+    border: 0;
     border-radius: .75rem;
-    background: var(--paper);
+    background: transparent;
     color: var(--ink);
+  }
+  /* Keep the window and its controls independent of the moving artwork. */
+  dialog::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    border-radius: inherit;
+    z-index: -1;
   }
   dialog[open] { display: flex; flex-direction: column; gap: .85rem; }
   dialog::backdrop { background: color-mix(in srgb, var(--action) 36%, #000a); }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog::before, dialog::backdrop { transition: opacity 220ms ease-in-out; }
+    dialog[data-collapsed]::before, dialog[data-collapsed]::backdrop { opacity: 0; }
+  }
+  dialog[data-moving] { margin: 0; max-width: none; max-height: none; overflow: clip; }
+  dialog[data-moving] .viewport { position: absolute; overflow: clip; pointer-events: none; }
+  dialog[data-moving] :is(.dialog-bar, .hint, .enlarged) { transform-origin: top left; }
+  figure:has(+ dialog[open]) .preview { opacity: 0; }
   .dialog-bar .button { padding: .4rem .88rem; cursor: pointer; transition: none; }
-  .viewport { overflow: auto; overscroll-behavior: contain; container-type: inline-size; }
-  .enlarged { min-width: 54rem; }
+  .viewport { min-height: 0; overflow: auto; overscroll-behavior: contain; container-type: inline-size; }
+  .enlarged { min-width: 54rem; cursor: zoom-out; }
   dialog.screenshot { width: min(96vw, 94rem); }
   .screenshot .enlarged { min-width: 76rem; }
   .hint { display: none; font-size: .91rem; color: var(--muted); }
@@ -92,14 +229,15 @@ const dialogId = `${id}-dialog`;
   @media screen and (max-width: 42.5rem) {
     figure.screenshot { width: min(100%, 28rem); margin-inline: auto; }
     figcaption .note { order: 1; flex-basis: 100%; margin-top: -.5rem; }
-    .screenshot .enlarged { min-width: 32rem; }
+    .enlarged, .screenshot .enlarged { min-width: 32rem; }
     .screenshot .dialog-bar > div { flex: 1; }
     dialog.screenshot[open] { gap: .55rem; }
     figcaption { min-height: 2.25rem; margin-bottom: .68rem; gap: .4rem; }
     .text-link { min-height: 2.25rem; }
     .wide { display: none; }
-    .narrow { display: block; width: min(100%, 26rem); margin-inline: auto; }
-    dialog { padding: .83rem; font-size: .94rem; width: 94vw; }
+    .narrow { display: block; }
+    .preview.narrow { width: min(100%, 26rem); margin-inline: auto; }
+    dialog { padding: calc(.83rem + 1px); font-size: .94rem; width: 94vw; }
   }
   @media screen and (max-width: 22rem) {
     figure.diagram { margin-inline: -3vw; }
